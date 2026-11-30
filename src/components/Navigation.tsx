@@ -32,10 +32,11 @@ export default function Navigation() {
   };
 
   const menuItems = [
+    { label: 'Savings', path: '#savings', type: 'anchor' },
     { label: 'Capabilities', path: '/digital-transformation', type: 'link' },
     { label: 'Industries', path: '/industries', type: 'link' },
     { label: 'Case Studies', path: '#case-studies', type: 'anchor' },
-    { label: 'Tech Talent', path: '/tech-talent', type: 'link' },
+    { label: 'Fractional Teams', path: '/tech-talent', type: 'link' },
     { label: 'About', path: '/about', type: 'link' },
   ];
 
@@ -50,7 +51,7 @@ export default function Navigation() {
               animate={{ opacity: 1, x: 0 }}
               className="font-black text-sm tracking-[0.4em] uppercase select-none whitespace-nowrap"
             >
-              BUILD<span className="text-accent ml-1">CULT</span>
+              AXIOM<span className="text-accent">™</span>
             </motion.div>
           </Link>
           
@@ -161,7 +162,7 @@ export default function Navigation() {
 
             <div className="pt-8 pb-16 border-t border-white/10 mt-6 space-y-4">
               <div className="font-mono text-[10px] text-white/40 uppercase tracking-widest">
-                BUILD CULT // AI & SOFTWARE ENGINEERING
+                AXIOM™ // AUTONOMOUS OPERATIONS
               </div>
               <a 
                 href="/#contact"

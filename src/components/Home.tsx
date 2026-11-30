@@ -1,5 +1,6 @@
 import Navigation from './Navigation';
 import Hero from './Hero';
+import AxiomSavings from './AxiomSavings';
 import ClientLogoMarquee from './ClientLogoMarquee';
 import FrontToBackModernization from './FrontToBackModernization';
 import CaseStudies from './CaseStudies';
@@ -22,6 +23,9 @@ export default function Home() {
       <Navigation />
       <main className="relative z-10">
         <Hero />
+
+        {/* Axiom™ savings: side-by-side cost calculator and the one-third guarantee */}
+        <AxiomSavings />
         
         {/* High-Contrast Client Logo Marquee (Immediate Social Proof) */}
         <ClientLogoMarquee />
