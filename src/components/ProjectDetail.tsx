@@ -187,7 +187,7 @@ export default function ProjectDetail() {
                     <div className="text-sm sm:text-base uppercase font-bold text-white">{project.servicesProvided?.join(' • ') || 'Full-Stack Engineering'}</div>
                   </div>
                   <button 
-                     onClick={() => window.open(project.liveUrl, '_blank')}
+                     onClick={() => window.open(project.liveUrl, '_blank', 'noopener,noreferrer')}
                      className="w-full mt-6 border border-white/30 py-4 text-[11px] font-bold uppercase tracking-[0.25em] hover:bg-white hover:text-black transition-all flex items-center justify-center gap-2 text-white"
                   >
                     <span>VISIT LIVE PROJECT</span> <ExternalLink size={14} />

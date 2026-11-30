@@ -27,21 +27,21 @@ describe('ProjectDetail', () => {
       renderProjectDetail('/project/non-existent-id');
 
       expect(screen.getByRole('heading', { level: 1, name: /project not found/i })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /return to base/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /back to home/i })).toBeInTheDocument();
     });
 
     it('renders "Project Not Found" state when given special characters or empty string ID', () => {
       renderProjectDetail('/project/%20');
 
       expect(screen.getByRole('heading', { level: 1, name: /project not found/i })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /return to base/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /back to home/i })).toBeInTheDocument();
     });
 
     it('navigates to home page when "Return to Base" button is clicked in Not Found view', async () => {
       const user = userEvent.setup();
       renderProjectDetail('/project/unknown-id');
 
-      const returnButton = screen.getByRole('button', { name: /return to base/i });
+      const returnButton = screen.getByRole('button', { name: /back to home/i });
       await user.click(returnButton);
 
       expect(screen.getByText('Home Page Mock')).toBeInTheDocument();
@@ -70,7 +70,7 @@ describe('ProjectDetail', () => {
       const validProject = PROJECTS[0];
       renderProjectDetail(`/project/${validProject.id}`);
 
-      const backButton = screen.getByRole('button', { name: /back to archive/i });
+      const backButton = screen.getByRole('button', { name: /back to case studies/i });
       await user.click(backButton);
 
       expect(screen.getByText('Home Page Mock')).toBeInTheDocument();
@@ -90,7 +90,7 @@ describe('ProjectDetail', () => {
       const validProject = PROJECTS[0];
       renderProjectDetail(`/project/${validProject.id}`);
 
-      const visitSiteButton = screen.getByRole('button', { name: /visit site/i });
+      const visitSiteButton = screen.getByRole('button', { name: /visit live project/i });
       await user.click(visitSiteButton);
 
       expect(windowOpenSpy).toHaveBeenCalledWith(validProject.liveUrl, '_blank', 'noopener,noreferrer');
