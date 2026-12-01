@@ -7,7 +7,11 @@ export function openExternal(url: string, win: Window = window): void {
   }
   if (opened) {
     opened.opener = null;
-  } else {
+    return;
+  }
+  try {
     win.location.assign(url);
+  } catch (error) {
+    console.error('Could not open the live site', error);
   }
 }
