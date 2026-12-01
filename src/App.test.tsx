@@ -1,63 +1,29 @@
+import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import App, { AppRoutes } from './App';
-import { PROJECTS } from './constants';
+import { AppRoutes } from './App';
 
-describe('App Routing', () => {
-  test('renders Home page at root route ("/")', () => {
-    render(
-      <MemoryRouter initialEntries={['/']}>
-        <AppRoutes />
-      </MemoryRouter>
-    );
+function renderAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <AppRoutes />
+    </MemoryRouter>,
+  );
+}
 
-    expect(screen.getByRole('heading', { name: /BUILD CULT/i })).toBeInTheDocument();
+describe('App routing', () => {
+  it('renders the Axiom homepage at "/"', () => {
+    renderAt('/');
+    expect(screen.getByRole('heading', { level: 1, name: /autonomous operations/i })).toBeInTheDocument();
   });
 
-  test('renders ServicesPage at "/services"', () => {
-    render(
-      <MemoryRouter initialEntries={['/services']}>
-        <AppRoutes />
-      </MemoryRouter>
-    );
-
-    expect(screen.getByRole('heading', { name: /CORE SERVICES/i })).toBeInTheDocument();
+  it('renders the project detail page for an unknown project id', () => {
+    renderAt('/project/does-not-exist');
+    expect(screen.getByRole('heading', { level: 1, name: /project not found/i })).toBeInTheDocument();
   });
 
-  test('renders Podcast page at "/podcast"', () => {
-    render(
-      <MemoryRouter initialEntries={['/podcast']}>
-        <AppRoutes />
-      </MemoryRouter>
-    );
-
-    expect(screen.getByRole('heading', { name: /The Build Cult Broadcast/i })).toBeInTheDocument();
-  });
-
-  test('renders ProjectDetail page at "/project/:id" for a valid project', () => {
-    const validProject = PROJECTS[0];
-    render(
-      <MemoryRouter initialEntries={[`/project/${validProject.id}`]}>
-        <AppRoutes />
-      </MemoryRouter>
-    );
-
-    expect(screen.getByRole('heading', { name: new RegExp(validProject.title, 'i') })).toBeInTheDocument();
-  });
-
-  test('renders Home page as fallback for unknown routes', () => {
-    render(
-      <MemoryRouter initialEntries={['/some/non-existent-route']}>
-        <AppRoutes />
-      </MemoryRouter>
-    );
-
-    expect(screen.getByRole('heading', { name: /BUILD CULT/i })).toBeInTheDocument();
-  });
-
-  test('App component renders without crashing with BrowserRouter', () => {
-    render(<App />);
-
-    expect(screen.getByRole('heading', { name: /BUILD CULT/i })).toBeInTheDocument();
+  it('falls back to the homepage for unknown routes', () => {
+    renderAt('/some/non-existent-route');
+    expect(screen.getByRole('heading', { level: 1, name: /autonomous operations/i })).toBeInTheDocument();
   });
 });

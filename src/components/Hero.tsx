@@ -4,11 +4,8 @@ import { ArrowDownRight, Sparkles, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function Hero() {
-  const scrollToAudit = () => {
-    const auditElem = document.getElementById('ai-audit');
-    if (auditElem) {
-      auditElem.scrollIntoView({ behavior: 'smooth' });
-    }
+  const scrollToSavings = () => {
+    document.getElementById('savings')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -23,25 +20,25 @@ export default function Hero() {
             <div className="inline-flex items-center gap-2 border border-accent/40 bg-accent/10 px-3.5 py-1.5 mb-4 sm:mb-6">
               <Sparkles size={13} className="text-accent" />
               <span className="text-accent font-mono font-bold text-[10px] sm:text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em]">
-                MODERNIZING GTM SYSTEMS, USER-FACING APPS &amp; CORE AI
+                AXIOM™ · AUTONOMOUS OPERATIONS
               </span>
             </div>
 
-            <h1 className="font-sans font-black text-6xl sm:text-7xl md:text-8xl lg:text-[105px] xl:text-[135px] leading-[0.88] tracking-[-0.05em] uppercase mb-8 sm:mb-10">
-              ROI <br />
-              <span className="text-white/20">WITH</span> <span className="text-accent">AI</span>
+            <h1 className="font-sans font-black text-[2.6rem] sm:text-6xl md:text-7xl lg:text-[64px] xl:text-[76px] leading-[0.92] tracking-[-0.04em] uppercase mb-8 sm:mb-10">
+              Autonomous <br />
+              <span className="text-accent">operations</span>
             </h1>
 
             <p className="max-w-[540px] text-white/75 mb-8 font-sans text-base sm:text-lg font-light leading-relaxed">
-              We modernize the complete operating engine of mid-market companies, enterprise leaders, and government departments—uniting <span className="text-white font-medium">GTM &amp; revenue systems</span>, <span className="text-white font-medium">user-facing web, mobile &amp; 3D apps</span>, <span className="text-white font-medium">production AI automations</span>, and <span className="text-white font-medium">embedded senior engineering squads</span>.
+              Axiom™ puts AI agents on the repetitive work in your <span className="text-white font-medium">contact centre, admin and onboarding</span>, and keeps people on the judgment calls. Autonomous operations that <span className="text-white font-medium">pay for themselves</span>: you see the sums before you commit, and the fee comes back if you don&apos;t save a third in 12 months.
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-8 sm:mb-10 max-w-[560px]">
               {[
-                { label: '01. GTM Systems', href: '#modernization-engine', isAnchor: true },
-                { label: '02. User Apps & 3D', href: '#modernization-engine', isAnchor: true },
-                { label: '03. Core AI Ops', href: '/digital-transformation', isAnchor: false },
-                { label: '04. Tech Talent', href: '/tech-talent', isAnchor: false }
+                { label: '01. AI Audits', href: '/audit', isAnchor: false },
+                { label: '02. Agents', href: '#savings', isAnchor: true },
+                { label: '03. Talent', href: '/tech-talent', isAnchor: false },
+                { label: '04. Industries', href: '/industries', isAnchor: false }
               ].map((item) => (
                 item.isAnchor ? (
                   <a
@@ -65,10 +62,10 @@ export default function Hero() {
             
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto">
               <button 
-                onClick={scrollToAudit}
+                onClick={scrollToSavings}
                 className="w-full sm:w-auto min-w-[190px] bg-white text-black px-8 sm:px-10 py-4 text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-accent hover:text-white transition-all duration-300 flex items-center justify-center shadow-[4px_4px_0px_#ff3200]"
               >
-                Run Readiness Audit
+                See Your Savings
               </button>
               
               <Link 
@@ -104,12 +101,12 @@ export default function Hero() {
           <div className="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10 sm:right-10 lg:bottom-12 lg:left-12 lg:right-12">
             <div className="flex justify-between items-end border-t border-white/15 pt-4 sm:pt-6">
               <div>
-                <div className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/60 mb-1 sm:mb-2">PRODUCTION SYSTEMS</div>
-                <div className="font-sans font-bold text-sm sm:text-lg uppercase tracking-wider text-white">ENTERPRISE AI &amp; AUTOMATION</div>
+                <div className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/60 mb-1 sm:mb-2">CONTACT CENTRE · ADMIN · ONBOARDING</div>
+                <div className="font-sans font-bold text-sm sm:text-lg uppercase tracking-wider text-white">AGENTS + PEOPLE, COSTED</div>
               </div>
               <div className="font-mono text-[9px] sm:text-[10px] text-accent font-bold tracking-tighter flex items-center gap-1.5">
                 <TrendingUp size={12} />
-                <span>3.8x AVG ROI</span>
+                <span>SAVE A THIRD OR REFUND</span>
               </div>
             </div>
           </div>

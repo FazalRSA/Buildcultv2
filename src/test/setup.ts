@@ -1,24 +1,25 @@
 import '@testing-library/jest-dom/vitest';
-import { vi } from 'vitest';
+import { cleanup } from '@testing-library/react';
+import { afterEach, vi } from 'vitest';
 
-Object.defineProperty(window, 'scrollTo', {
-  value: vi.fn(),
-  writable: true,
-});
-
-class MockIntersectionObserver implements IntersectionObserver {
-  readonly root: Element | Document | null = null;
-  readonly rootMargin: string = '';
+class IntersectionObserverStub {
+  readonly root = null;
+  readonly rootMargin = '';
   readonly thresholds: ReadonlyArray<number> = [];
-
-  constructor(private callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {}
-
-  observe(target: Element): void {}
-  unobserve(target: Element): void {}
-  disconnect(): void {}
-  takeRecords(): IntersectionObserverEntry[] {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
     return [];
   }
 }
 
-global.IntersectionObserver = MockIntersectionObserver;
+window.IntersectionObserver = IntersectionObserverStub as unknown as typeof IntersectionObserver;
+window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
+
+// jsdom has no WebGL; the 3D sections are meant to fall back to plain content.
+HTMLCanvasElement.prototype.getContext = (() => null) as unknown as HTMLCanvasElement['getContext'];
+
+afterEach(() => {
+  cleanup();
+});

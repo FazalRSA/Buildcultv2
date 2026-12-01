@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="py-10 sm:py-12 bg-brutal-black border-t border-white/5 relative z-10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-10 text-center md:text-left">
         <div className="font-sans font-black text-[9px] sm:text-[10px] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-white/40">
-          © {new Date().getFullYear()} BUILD CULT — AI & SOFTWARE ENGINEERING
+          © {new Date().getFullYear()} AXIOM™ — AUTONOMOUS OPERATIONS
         </div>
         
         <div className="flex flex-wrap justify-center gap-4 sm:gap-8 font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">
