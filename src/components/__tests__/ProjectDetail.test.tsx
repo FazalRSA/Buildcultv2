@@ -85,7 +85,7 @@ describe('ProjectDetail', () => {
     });
 
     it('opens live project URL in new tab when "VISIT SITE" button is clicked', async () => {
-      const windowOpenSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
+      const windowOpenSpy = vi.spyOn(window, 'open').mockImplementation(() => ({ opener: null }) as unknown as Window);
       const user = userEvent.setup();
       const validProject = PROJECTS[0];
       renderProjectDetail(`/project/${validProject.id}`);
@@ -93,7 +93,7 @@ describe('ProjectDetail', () => {
       const visitSiteButton = screen.getByRole('button', { name: /visit live project/i });
       await user.click(visitSiteButton);
 
-      expect(windowOpenSpy).toHaveBeenCalledWith(validProject.liveUrl, '_blank', 'noopener,noreferrer');
+      expect(windowOpenSpy).toHaveBeenCalledWith(validProject.liveUrl, '_blank');
       windowOpenSpy.mockRestore();
     });
   });

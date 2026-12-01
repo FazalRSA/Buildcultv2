@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PROJECTS } from '../constants';
+import { openExternal } from '../lib/openExternal';
 
 export default function Projects() {
   const [filter, setFilter] = useState<string>('ALL');
@@ -142,7 +143,7 @@ export default function Projects() {
                       <button
                         type="button"
                         className="font-sans font-black text-[11px] sm:text-xs uppercase tracking-widest text-[#0066cc] hover:text-accent transition-colors z-20 relative p-1"
-                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(project.liveUrl, '_blank', 'noopener,noreferrer'); }}
+                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); openExternal(project.liveUrl); }}
                       >
                         LIVE SITE <ExternalLink size={12} className="inline mb-1 ml-0.5" />
                       </button>
