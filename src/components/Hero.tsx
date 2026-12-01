@@ -30,7 +30,7 @@ export default function Hero() {
             </h1>
 
             <p className="max-w-[540px] text-white/75 mb-8 font-sans text-base sm:text-lg font-light leading-relaxed">
-              Axiom™ puts AI agents on the repetitive work in your <span className="text-white font-medium">contact centre, admin and onboarding</span>, and keeps people on the judgment calls. Autonomous operations that <span className="text-white font-medium">pay for themselves</span>: you see the sums before you commit, and the fee comes back if you don&apos;t save a third in 12 months.
+              Axiom™ puts AI agents on the repetitive work in your <span className="text-white font-medium">contact centre, admin and onboarding</span>, and keeps people on the judgment calls. Autonomous operations that <span className="text-white font-medium">pay for themselves</span>: you see the sums before you commit, and every saving is measured against a baseline you sign off.
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-8 sm:mb-10 max-w-[560px]">
@@ -106,7 +106,7 @@ export default function Hero() {
               </div>
               <div className="font-mono text-[9px] sm:text-[10px] text-accent font-bold tracking-tighter flex items-center gap-1.5">
                 <TrendingUp size={12} />
-                <span>SAVE A THIRD OR REFUND</span>
+                <span>SAVE A THIRD, MEASURED</span>
               </div>
             </div>
           </div>

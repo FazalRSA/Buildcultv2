@@ -14,7 +14,7 @@ describe('Axiom homepage', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1, name: /autonomous operations/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /what it costs now, and what it costs with agents/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /save a third in 12 months, or we refund the fee/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /save a third in 12 months, measured against your baseline/i })).toBeInTheDocument();
     expect(screen.getByRole('main')).toBeInTheDocument();
   });
 });
