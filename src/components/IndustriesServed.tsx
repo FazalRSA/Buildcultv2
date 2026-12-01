@@ -254,7 +254,7 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
     tier: 'Enterprise & Mid-Market',
     icon: Flame,
     summary: 'Led AI at Africa’s largest online casino: real-time player risk scoring, bonus abuse prevention, and high-concurrency backends.',
-    specializations: ['Real-Time Player Risk Engines', '10M+ Event Telemetry', 'Automated KYC & Payout Checks']
+    specializations: ['Real-Time Player Risk Engines', 'Real-Time Event Telemetry', 'Automated KYC & Payout Checks']
   },
   {
     id: 'tech-saas-b2b',

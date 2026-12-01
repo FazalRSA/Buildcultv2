@@ -26,7 +26,7 @@ const TALENT_ROLES: TalentRole[] = [
     experience: '7+ Years Experience',
     summary: 'Engineers who go far beyond basic API wrappers. Experienced in deploying open-weights models, fine-tuning, vector retrieval (RAG), and building reliable AI systems that run cost-effectively at scale.',
     stack: ['PyTorch', 'vLLM', 'Python', 'LangGraph', 'Qdrant', 'OpenAI / Anthropic'],
-    sampleProject: 'Built real-time risk and player analytics models processing 10M+ daily events.'
+    sampleProject: 'Built real-time risk and player analytics models for high-volume online platforms.'
   },
   {
     title: 'Senior Backend & Distributed Systems Engineer',
@@ -53,7 +53,7 @@ const TALENT_ROLES: TalentRole[] = [
     experience: '5+ Years Experience',
     summary: 'Product-minded engineers who build fast, responsive web applications, interactive data dashboards, and 3D browser experiences.',
     stack: ['TypeScript', 'React', 'Next.js', 'Three.js', 'Tailwind CSS'],
-    sampleProject: 'Engineered an interactive 3D product platform serving 500,000+ visitors in its launch week.'
+    sampleProject: 'Engineered an interactive 3D product platform for a consumer launch.'
   },
   {
     title: 'Fractional CTO & Technical Advisor',
@@ -62,7 +62,7 @@ const TALENT_ROLES: TalentRole[] = [
     experience: '12+ Years Experience',
     summary: 'Experienced technical leaders who help you set architecture standards, evaluate vendors, hire the right internal developers, and deliver complex roadmaps on time.',
     stack: ['System Architecture', 'Technical Hiring', 'Team Mentorship', 'Cloud Cost Optimization'],
-    sampleProject: 'Restructured an enterprise engineering team, cutting cloud spend by 40% while doubling release speed.'
+    sampleProject: 'Restructured an enterprise engineering team to cut cloud spend and speed up releases.'
   }
 ];
 
@@ -143,29 +143,6 @@ export default function TechTalent() {
               Most companies struggle with AI and software modernization because they can't find or vet the right people. We embed proven senior engineers directly into your team—or help you hire technical talent with confidence.
             </p>
 
-            {/* Core Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 border-y border-white/10 py-8">
-              <div className="border-l-2 border-accent pl-4 sm:pl-6">
-                <div className="font-sans font-black text-3xl sm:text-4xl text-white tracking-tight mb-1">Top 1%</div>
-                <div className="font-mono text-[10px] sm:text-xs text-white/90 font-bold uppercase tracking-wider">Vetted Engineers</div>
-                <div className="font-mono text-[9px] text-white/40 uppercase">Tested by practitioners</div>
-              </div>
-              <div className="border-l-2 border-accent pl-4 sm:pl-6">
-                <div className="font-sans font-black text-3xl sm:text-4xl text-white tracking-tight mb-1">14 Days</div>
-                <div className="font-mono text-[10px] sm:text-xs text-white/90 font-bold uppercase tracking-wider">Time to Onboarding</div>
-                <div className="font-mono text-[9px] text-white/40 uppercase">Ready to ship code</div>
-              </div>
-              <div className="border-l-2 border-accent pl-4 sm:pl-6">
-                <div className="font-sans font-black text-3xl sm:text-4xl text-white tracking-tight mb-1">Zero</div>
-                <div className="font-mono text-[10px] sm:text-xs text-white/90 font-bold uppercase tracking-wider">Recruiter Guesswork</div>
-                <div className="font-mono text-[9px] text-white/40 uppercase">Screened for real depth</div>
-              </div>
-              <div className="border-l-2 border-accent pl-4 sm:pl-6">
-                <div className="font-sans font-black text-3xl sm:text-4xl text-white tracking-tight mb-1">100%</div>
-                <div className="font-mono text-[10px] sm:text-xs text-white/90 font-bold uppercase tracking-wider">Code Ownership</div>
-                <div className="font-mono text-[9px] text-white/40 uppercase">Your IP, your repositories</div>
-              </div>
-            </div>
           </motion.div>
         </section>
 
