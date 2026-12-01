@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Home from './components/Home';
-import ProjectDetail from './components/ProjectDetail';
 import ServicesPage from './components/ServicesPage';
 import Podcast from './components/Podcast';
 import About from './components/About';
@@ -21,7 +20,6 @@ export function AppRoutes() {
       <Route path="/digital-transformation" element={<DigitalTransformation />} />
       <Route path="/tech-talent" element={<TechTalent />} />
       <Route path="/podcast" element={<Podcast />} />
-      <Route path="/project/:id" element={<ProjectDetail />} />
       <Route path="*" element={<Home />} />
     </Routes>
   );
