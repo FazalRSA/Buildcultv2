@@ -30,4 +30,17 @@ describe('openExternal', () => {
 
     expect(assign).toHaveBeenCalledWith('https://client.example');
   });
+
+  it('logs instead of throwing when this tab cannot navigate', () => {
+    const open = vi.fn(() => null);
+    const assign = vi.fn(() => {
+      throw new DOMException('invalid', 'SyntaxError');
+    });
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(() =>
+      openExternal('https://client.example', { open, location: { assign } } as unknown as Window),
+    ).not.toThrow();
+    expect(error).toHaveBeenCalledWith('Could not open the live site', expect.any(DOMException));
+    error.mockRestore();
+  });
 });
