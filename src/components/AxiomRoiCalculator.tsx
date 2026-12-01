@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { calculateDeflectionSavings, type DeflectionInput } from '../lib/axiomRoi';
 
-export const DEFAULT_INPUT: DeflectionInput = {
+const DEFAULT_INPUT: DeflectionInput = {
   seats: 100,
   costPerSeatZAR: 33000,
   deflectionRate: 0.6,

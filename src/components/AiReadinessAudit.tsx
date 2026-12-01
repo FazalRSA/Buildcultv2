@@ -359,6 +359,7 @@ export default function AiReadinessAudit() {
   const [isTransmitted, setIsTransmitted] = useState(false);
   const [briefModalOpen, setBriefModalOpen] = useState(false);
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const [copySummaryFailed, setCopySummaryFailed] = useState(false);
 
   const selectedSector =
     INDUSTRY_SECTORS.find((s) => s.id === formData.industrySector) || INDUSTRY_SECTORS[0];
@@ -445,7 +446,7 @@ export default function AiReadinessAudit() {
     setFormData((prev) => ({ ...prev, ...patch }));
   };
 
-  const handleCopySummary = () => {
+  const handleCopySummary = async () => {
     const text = [
       `BUILD CULT — EXECUTIVE AI & MODERNIZATION AUDIT`,
       `Sector: ${selectedSector.label}`,
@@ -458,11 +459,17 @@ export default function AiReadinessAudit() {
       `30-Day Entry Wedge: ${selectedLane.wedge30Day}`
     ].join('\n');
 
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(text);
-      setCopiedSummary(true);
-      setTimeout(() => setCopiedSummary(false), 2500);
+    if (!navigator.clipboard?.writeText) return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      setCopiedSummary(false);
+      setCopySummaryFailed(true);
+      return;
     }
+    setCopySummaryFailed(false);
+    setCopiedSummary(true);
+    setTimeout(() => setCopiedSummary(false), 2500);
   };
 
   const handleTransmit = (e: React.FormEvent) => {
@@ -1287,7 +1294,7 @@ export default function AiReadinessAudit() {
                           className="px-4 py-3.5 border border-white/25 text-white/85 hover:text-white hover:border-white font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer"
                         >
                           <Copy size={14} />
-                          <span>{copiedSummary ? 'Copied to Clipboard' : 'Copy Brief Summary'}</span>
+                          <span role="status">{copiedSummary ? 'Copied to Clipboard' : copySummaryFailed ? 'Clipboard blocked by browser' : 'Copy Brief Summary'}</span>
                         </button>
                       </div>
 
