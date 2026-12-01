@@ -20,4 +20,14 @@ describe('openExternal', () => {
 
     expect(assign).toHaveBeenCalledWith('https://client.example');
   });
+
+  it('falls back to this tab when opening a window throws', () => {
+    const open = vi.fn(() => {
+      throw new DOMException('blocked', 'SecurityError');
+    });
+    const assign = vi.fn();
+    openExternal('https://client.example', { open, location: { assign } } as unknown as Window);
+
+    expect(assign).toHaveBeenCalledWith('https://client.example');
+  });
 });
