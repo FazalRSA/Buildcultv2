@@ -26,19 +26,18 @@ export default function Navigation() {
 
   const handleBookAudit = () => {
     setMobileMenuOpen(false);
-    if (location.pathname !== '/audit') {
-      navigate('/audit');
+    if (location.pathname !== '/contact') {
+      navigate('/contact');
     }
   };
 
   const menuItems = [
-    { label: 'Savings', path: '#savings', type: 'anchor' },
-    { label: 'Capabilities', path: '/digital-transformation', type: 'link' },
-    { label: 'Industries', path: '/industries', type: 'link' },
-    { label: 'Fractional Teams', path: '/tech-talent', type: 'link' },
+    { label: 'Services', path: '/services', type: 'link' },
+    { label: 'Calculators', path: '/calculators', type: 'link' },
+    { label: 'Case studies', path: '/case-studies', type: 'link' },
+    { label: 'Pricing', path: '/pricing', type: 'link' },
     { label: 'About', path: '/about', type: 'link' },
   ];
-
   return (
     <>
       <nav className="fixed top-0 left-0 w-full z-50 border-b border-white/5 bg-black/80 backdrop-blur-xl">
@@ -164,7 +163,7 @@ export default function Navigation() {
                 AXIOM™ // AUTONOMOUS OPERATIONS
               </div>
               <a 
-                href="/#contact"
+                href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full bg-accent text-white py-4 font-sans font-black text-xs uppercase tracking-[0.3em] flex items-center justify-center gap-3 shadow-[4px_4px_0px_#ffffff]"
               >
