@@ -16,8 +16,8 @@ const STEPS = [
   },
   {
     step: '04. Certify',
-    title: 'Month 12 settles the guarantee',
-    body: 'If measured savings are below one third of the baseline, we refund the engagement fee.',
+    title: 'Month 12 reports the result',
+    body: 'Measured savings are compared with the agreed baseline, and the result is reported to your finance team.',
   },
 ];
 
@@ -25,9 +25,9 @@ export default function AxiomGuarantee() {
   return (
     <section aria-labelledby="axiom-guarantee-heading" className="space-y-10">
       <div className="space-y-4 max-w-3xl">
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent">The guarantee</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent">How savings are measured</p>
         <h3 id="axiom-guarantee-heading" className="font-sans font-black uppercase tracking-tight text-3xl sm:text-4xl">
-          Save a third in 12 months, or we refund the fee.
+          Save a third in 12 months, measured against your baseline.
         </h3>
         <p className="text-white/75 leading-relaxed">
           Savings are measured against the baseline you sign off at kickoff, not against a projection.
