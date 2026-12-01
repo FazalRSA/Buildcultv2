@@ -81,8 +81,8 @@ const DISCIPLINES: Discipline[] = [
     ],
     outcomeMetric: '60fps',
     outcomeLabel: 'Browser-native 3D performance engineered for desktop and mobile conversion',
-    linkTo: '/#case-studies',
-    linkText: 'View Case Studies'
+    linkTo: '/services',
+    linkText: 'Explore Digital Services'
   },
   {
     id: 'talent-sourcing',

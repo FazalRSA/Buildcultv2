@@ -35,7 +35,6 @@ export default function Navigation() {
     { label: 'Savings', path: '#savings', type: 'anchor' },
     { label: 'Capabilities', path: '/digital-transformation', type: 'link' },
     { label: 'Industries', path: '/industries', type: 'link' },
-    { label: 'Case Studies', path: '#case-studies', type: 'anchor' },
     { label: 'Fractional Teams', path: '/tech-talent', type: 'link' },
     { label: 'About', path: '/about', type: 'link' },
   ];

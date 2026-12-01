@@ -1,9 +1,7 @@
 import Navigation from './Navigation';
 import Hero from './Hero';
 import AxiomSavings from './AxiomSavings';
-import ClientLogoMarquee from './ClientLogoMarquee';
 import FrontToBackModernization from './FrontToBackModernization';
-import CaseStudies from './CaseStudies';
 import InteractiveIsometric3D from './InteractiveIsometric3D';
 import WorkflowSimulator from './WorkflowSimulator';
 import CrossingTheChasm from './CrossingTheChasm';
@@ -26,15 +24,9 @@ export default function Home() {
 
         {/* Axiom™ savings: side-by-side cost calculator and the one-third guarantee */}
         <AxiomSavings />
-        
-        {/* High-Contrast Client Logo Marquee (Immediate Social Proof) */}
-        <ClientLogoMarquee />
 
         {/* Dual-Engine Positioning: Front-Office GTM & User Apps + Back-Office AI & Talent */}
         <FrontToBackModernization />
-
-        {/* Featured Customer Case Studies & Verified ROI Metrics */}
-        <CaseStudies />
 
         {/* Live Interactive 3D WebGL Isometric Enterprise Architecture */}
         <InteractiveIsometric3D />
