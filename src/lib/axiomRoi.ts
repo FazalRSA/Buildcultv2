@@ -20,19 +20,19 @@ export interface DeflectionResult {
 
 export const ONE_THIRD = 1 / 3;
 
-function requireFinite(name: string, value: number, min: number) {
+function requireFiniteAtLeast(name: string, value: number, min: number) {
   if (!Number.isFinite(value) || value < min) {
     throw new RangeError(`${name} must be a finite number >= ${min}`);
   }
 }
 
 export function calculateDeflectionSavings(input: DeflectionInput): DeflectionResult {
-  requireFinite('seats', input.seats, 1);
-  requireFinite('costPerSeatZAR', input.costPerSeatZAR, Number.MIN_VALUE);
-  requireFinite('contactsPerSeatPerMonth', input.contactsPerSeatPerMonth, 0);
-  requireFinite('minutesPerContact', input.minutesPerContact, 0);
-  requireFinite('aiCostPerMinuteUSD', input.aiCostPerMinuteUSD, 0);
-  requireFinite('zarPerUSD', input.zarPerUSD, Number.MIN_VALUE);
+  requireFiniteAtLeast('seats', input.seats, 1);
+  requireFiniteAtLeast('costPerSeatZAR', input.costPerSeatZAR, Number.MIN_VALUE);
+  requireFiniteAtLeast('contactsPerSeatPerMonth', input.contactsPerSeatPerMonth, 0);
+  requireFiniteAtLeast('minutesPerContact', input.minutesPerContact, 0);
+  requireFiniteAtLeast('aiCostPerMinuteUSD', input.aiCostPerMinuteUSD, 0);
+  requireFiniteAtLeast('zarPerUSD', input.zarPerUSD, Number.MIN_VALUE);
   if (!Number.isFinite(input.deflectionRate) || input.deflectionRate < 0 || input.deflectionRate > 1) {
     throw new RangeError('deflectionRate must be between 0 and 1');
   }

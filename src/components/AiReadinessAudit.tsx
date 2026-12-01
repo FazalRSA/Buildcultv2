@@ -445,7 +445,7 @@ export default function AiReadinessAudit() {
     setFormData((prev) => ({ ...prev, ...patch }));
   };
 
-  const handleCopySummary = () => {
+  const handleCopySummary = async () => {
     const text = [
       `BUILD CULT — EXECUTIVE AI & MODERNIZATION AUDIT`,
       `Sector: ${selectedSector.label}`,
@@ -458,11 +458,15 @@ export default function AiReadinessAudit() {
       `30-Day Entry Wedge: ${selectedLane.wedge30Day}`
     ].join('\n');
 
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(text);
-      setCopiedSummary(true);
-      setTimeout(() => setCopiedSummary(false), 2500);
+    if (!navigator.clipboard?.writeText) return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      setCopiedSummary(false);
+      return;
     }
+    setCopiedSummary(true);
+    setTimeout(() => setCopiedSummary(false), 2500);
   };
 
   const handleTransmit = (e: React.FormEvent) => {

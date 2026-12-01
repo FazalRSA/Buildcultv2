@@ -142,7 +142,7 @@ export default function Projects() {
                       <button
                         type="button"
                         className="font-sans font-black text-[11px] sm:text-xs uppercase tracking-widest text-[#0066cc] hover:text-accent transition-colors z-20 relative p-1"
-                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(project.liveUrl, '_blank'); }}
+                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(project.liveUrl, '_blank', 'noopener,noreferrer'); }}
                       >
                         LIVE SITE <ExternalLink size={12} className="inline mb-1 ml-0.5" />
                       </button>
