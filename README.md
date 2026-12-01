@@ -1,63 +1,52 @@
-# Build Cult - Web Application
+# Axiom™
 
-This is the codebase for the Build Cult web application, built with React, Vite, Tailwind CSS, and Framer Motion.
+The Axiom™ website: autonomous operations for contact centre, admin and onboarding work, with a calculator that shows the cost of people and agents side by side.
 
-## Getting Started
+Built with React 19, TypeScript, Vite, Tailwind CSS v4, React Router and Motion.
 
-To run this project locally after exporting from Google AI Studio:
+## Getting started
 
-### Prerequisites
+Requirements: Node.js 18 or later and npm.
 
-- Node.js (v18 or higher recommended)
-- npm or pnpm
+```bash
+npm install
+npm run dev       # dev server on http://localhost:3000
+npm run lint      # type-check (tsc --noEmit)
+npm test          # unit and component tests (Vitest)
+npm run build     # production build into dist/
+npm run preview   # serve the production build locally
+```
 
-### Installation & Running Locally
+No environment variables are required. The `.env.example` file is left over from the original AI Studio export and is not read by the site code.
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+## Project layout
 
-2. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
-   The application will be available at `http://localhost:5173` (or port 3000 depending on Vite config).
+- `src/App.tsx`: routes. Unknown paths fall back to the homepage.
+- `src/components/`: page sections and shared UI. `Home.tsx` composes the homepage.
+- `src/components/AxiomSavings.tsx`: the "Show the sums" section, with the calculator and the guarantee terms.
+- `src/components/AxiomRoiCalculator.tsx`: the interactive calculator. It uses the model in `src/lib/axiomRoi.ts`.
+- `src/lib/axiomRoi.ts`: the savings model. It is a pure function with tests in `src/lib/axiomRoi.test.ts`.
+- `src/constants.ts`: service data.
+- `src/index.css`: global styles and Tailwind setup.
+- `src/test/setup.ts`: test environment setup.
 
-3. **Build for production:**
-   ```bash
-   npm run build
-   ```
-   This command will compile the application and output static files into the `dist` directory.
+## How the savings model works
 
-## Making Changes
+For a team of seats, the model compares the current monthly cost with the cost after agents take a share of contacts:
 
-- **Pages and Routing:** The main routing logic is located in `src/App.tsx`. We use `react-router-dom` (BrowserRouter).
-- **Components:** Reusable UI components are located in the `src/components/` directory.
-- **Styling:** We use Tailwind CSS. You can add Tailwind classes directly to your JSX. Global styles and Tailwind imports are in `src/index.css`.
-- **Content:** The portfolio projects and services text are managed in the `src/constants.ts` file. You can easily add or modify text content there without touching component logic.
-- **Animations:** We heavily utilize `motion/react` (Framer Motion) for page transitions and micro-interactions.
+- People still cost `(1 − deflection rate)` of the current spend.
+- Agent cost is the deflected contacts multiplied by handling minutes, the per-minute agent cost in USD, and the exchange rate.
+- Net saving is the current cost minus the remaining people cost minus the agent cost.
+
+Every figure is an input the visitor can change. The results are projections. The one-third threshold is a measurement against an agreed baseline, not a promise on the page.
 
 ## Deployment
 
-### Vercel Integration
+The site is deployed as a Render static site from the `main` branch. Render redeploys on each push to `main`.
 
-Vercel is great for single-page React applications built with Vite.
+Render static sites need a rewrite so that deep links load the app. In the Render dashboard, add a rewrite from `/*` to `/index.html`, or create it through Render's API. Without it, links such as `/services` return 404.
 
-1. Push your code to a GitHub repository.
-2. Go to [Vercel](https://vercel.com/) and create an account or log in.
-3. Click **Add New** > **Project**.
-4. Import your newly created GitHub repository.
-5. Vercel will automatically detect that you are using Vite and configure the build settings (`npm run build` and `dist` output directory).
-6. Under **Environment Variables**, add any if needed. 
-7. Click **Deploy**. Vercel will give you a live URL.
+Render settings:
 
-### Cloudflare Pages
-
-1. Go to your [Cloudflare Dashboard](https://dash.cloudflare.com/) and navigate to **Workers & Pages**.
-2. Click **Create application** > **Pages** > **Connect to Git**.
-3. Connect your GitHub account and select your repository.
-4. Set the **Framework preset** to `Vite` (or set the build command to `npm run build` and output directory to `dist`).
-5. Click **Save and Deploy**. Cloudflare Pages will build and host your site directly from edge nodes globally.
-
-> **Note on Router:** If you host on Vercel or Cloudflare Pages using `BrowserRouter`, ensure you configure rewrites to point all requests to `index.html` (e.g., using a `vercel.json` file for Vercel or a `_routes.json` for Cloudflare) to prevent 404 errors on deep links.
+- Build command: `npm install && npm run build`
+- Publish directory: `dist`
