@@ -9,14 +9,12 @@ export default function Footer() {
         </div>
         
         <div className="flex flex-wrap justify-center gap-4 sm:gap-8 font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">
-          <Link to="/about" className="hover:text-accent transition-colors">About</Link>
-          <Link to="/industries" className="hover:text-accent transition-colors">Industries</Link>
-          <Link to="/audit" className="hover:text-accent transition-colors">AI Audit</Link>
-          <Link to="/digital-transformation" className="hover:text-accent transition-colors">Transformation</Link>
-          <Link to="/tech-talent" className="hover:text-accent transition-colors">Tech Talent</Link>
           <Link to="/services" className="hover:text-accent transition-colors">Services</Link>
-          <Link to="/podcast" className="hover:text-accent transition-colors">Podcast</Link>
-          <a href="/#contact" className="hover:text-accent transition-colors">Contact</a>
+          <Link to="/calculators" className="hover:text-accent transition-colors">Calculators</Link>
+          <Link to="/guarantee" className="hover:text-accent transition-colors">Guarantee</Link>
+          <Link to="/pricing" className="hover:text-accent transition-colors">Pricing</Link>
+          <Link to="/about" className="hover:text-accent transition-colors">About</Link>
+          <Link to="/contact" className="hover:text-accent transition-colors">Contact</Link>
         </div>
 
         <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/40 flex items-center gap-2">
