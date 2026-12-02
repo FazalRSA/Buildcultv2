@@ -123,7 +123,7 @@ export interface LibraryItem {
   summary: string;
   /** Values from RESOURCE_INDUSTRIES. At least one. */
   industries: string[];
-  /** Values from RESOURCE_TECH. At least one. */
+  /** Values from RESOURCE_TECH. Empty when none of the three fits (a Power Automate build, for one). */
   tech: string[];
   /** The pipeline, in order: 4 to 6 short stages, e.g. "Supplier PDF arrives on WhatsApp". */
   stages: string[];
