@@ -32,6 +32,19 @@ describe('Axiom homepage', () => {
     }
   });
 
+  it('tells the standard hiring story in order, and says where AI belongs', () => {
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    );
+    const section = screen.getByRole('heading', { name: /how most enterprises hire for AI/i }).closest('section') as HTMLElement;
+    const steps = within(section).getAllByRole('listitem').map((li) => li.querySelector('h3')?.textContent);
+    expect(steps).toEqual(['HR writes a generic vacancy', 'An unskilled person gets hired', 'The full extent of AI is never harnessed']);
+    expect(within(section).getByRole('link', { name: /how we source talent/i })).toHaveAttribute('href', '/talent-sourcing');
+    expect(screen.getByRole('heading', { name: /woven through every touch point of the business/i })).toBeInTheDocument();
+  });
+
   it('publishes the questions it shows as structured data, and nothing else', () => {
     const { container } = render(
       <MemoryRouter>

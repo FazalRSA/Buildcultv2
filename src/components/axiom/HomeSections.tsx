@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { SERVICES } from '../../content/axiom';
-import { CLOSING, FAQ, MISTAKES, PROOF, STEPS } from '../../content/home';
+import { CLOSING, EVERYWHERE, FAQ, HIRING, MISTAKES, PROOF, STEPS } from '../../content/home';
 
 const wrap = 'max-w-7xl mx-auto px-5 sm:px-8 lg:px-10';
 const eyebrow = 'font-mono text-[11px] uppercase tracking-[0.25em] text-accent';
@@ -92,6 +92,53 @@ export function Mistakes() {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+export function HiringStory() {
+  return (
+    <section aria-labelledby="hiring-heading" className="py-20 sm:py-28 bg-[#060606] border-y border-white/10">
+      <div className={`${wrap} space-y-12`}>
+        <div className="space-y-4 max-w-3xl">
+          <p className={eyebrow}>{HIRING.eyebrow}</p>
+          <h2 id="hiring-heading" className={h2}>{HIRING.headline}</h2>
+          <p className="text-white/80 text-base sm:text-lg leading-relaxed">{HIRING.intro}</p>
+        </div>
+        <ol className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-white/15 border border-white/15">
+          {HIRING.steps.map((step, i) => (
+            <li key={step.name} className="bg-[#060606] p-6 sm:p-8 space-y-3">
+              <p className="font-mono text-xs text-accent">Step {i + 1}</p>
+              <h3 className="font-sans font-black uppercase tracking-tight text-xl">{step.name}</h3>
+              <p className="text-white/75 leading-relaxed">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="max-w-3xl text-white/85 text-base sm:text-lg leading-relaxed">
+          {HIRING.close}{' '}
+          <Link to="/talent-sourcing" className="text-accent underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            {HIRING.linkLabel}
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function Everywhere() {
+  return (
+    <section aria-labelledby="everywhere-heading" className="py-20 sm:py-28">
+      <div className={`${wrap} grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16`}>
+        <div className="space-y-4">
+          <p className={eyebrow}>{EVERYWHERE.eyebrow}</p>
+          <h2 id="everywhere-heading" className={h2}>{EVERYWHERE.headline}</h2>
+        </div>
+        <div className="space-y-5 text-white/80 text-base sm:text-lg leading-relaxed">
+          {EVERYWHERE.paragraphs.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </div>
       </div>
     </section>
   );

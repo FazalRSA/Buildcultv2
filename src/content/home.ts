@@ -71,3 +71,37 @@ export const CLOSING = {
   body: 'We show you how much time your company could save before you commit to anything else.',
   cta: 'Book a workflow audit',
 };
+
+/** The standard way enterprises hire for AI, step by step, and where it ends. */
+export const HIRING = {
+  eyebrow: 'The standard approach',
+  headline: 'How most enterprises hire for AI, and why it fails.',
+  intro: 'Most enterprises follow the same three steps. Each one looks reasonable, and together they leave the company where it started.',
+  steps: [
+    {
+      name: 'HR writes a generic vacancy',
+      text: 'The advert asks for an “AI expert”. Nobody who wrote it has built an AI team, so it lists buzzwords and asks for nothing that can be tested.',
+    },
+    {
+      name: 'An unskilled person gets hired',
+      text: 'A generic vacancy attracts generic candidates. With no one in the interview who can judge the work, the job goes to whoever talks about AI most convincingly.',
+    },
+    {
+      name: 'The full extent of AI is never harnessed',
+      text: 'One hire with the wrong skills cannot change how a company works. A few tools get switched on, and most of what AI could do for the business is left untouched.',
+    },
+  ],
+  close: 'We write the roles, source the candidates and vet them ourselves, because we have built these teams.',
+  linkLabel: 'How we source talent',
+};
+
+/** AI across the whole business, not in one corner of it. */
+export const EVERYWHERE = {
+  eyebrow: 'Where AI belongs',
+  headline: 'AI must be woven through every touch point of the business.',
+  paragraphs: [
+    'AI has a powerful role in how you go to market: how you find customers, how you answer them and how you follow up.',
+    'It has the same role in your internal processes: the admin, the reporting and the hand-offs between teams that fill your people’s days.',
+    'A company that uses AI in one corner gets one corner’s worth of benefit. We build it into both sides of the business, from go-to-market to internal operations.',
+  ],
+};
