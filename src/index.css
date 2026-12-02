@@ -304,3 +304,24 @@
     display: none !important;
   }
 }
+
+/* ---- Questions and answers ------------------------------------------------ */
+/* The plus turns to a cross as an answer opens, and the answer fades in instead of snapping the page
+   down. Opacity only, so the fade is kept under reduced motion; the turn is not. */
+.faq-item[open] > :not(summary) {
+  transition: opacity 160ms var(--ease-out-strong);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.faq-item[open] .faq-mark {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-mark {
+    transition: transform 160ms var(--ease-out-strong);
+  }
+}

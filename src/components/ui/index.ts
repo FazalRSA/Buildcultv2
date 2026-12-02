@@ -5,3 +5,6 @@ export { Section } from './Section';
 export { SectionHeader } from './SectionHeader';
 export { PipelineDiagram } from './PipelineDiagram';
 export { LeadForm } from './LeadForm';
+export { PillarIcon } from './PillarIcon';
+export { Faq } from './Faq';
+export { CtaBand } from './CtaBand';
