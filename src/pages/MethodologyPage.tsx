@@ -21,7 +21,7 @@ export default function MethodologyPage() {
           <div className="relative">
             <nav
               aria-label={M.phasesHeading}
-              className="glass sticky top-20 z-10 mb-10 hidden rounded-xl p-2 lg:block"
+              className="sticky top-20 z-10 mb-10 hidden rounded-xl border border-line bg-black p-2 lg:block"
             >
               <ol className="grid grid-cols-4 gap-2">
                 {PHASES.map((phase, n) => (

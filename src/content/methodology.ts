@@ -195,7 +195,7 @@ export const INTAKE: {
   },
   fit: {
     title: 'This looks like a fit',
-    body: 'Your answers match the kind of company a stack audit is built for. Below is the service that answers your biggest bottleneck. Add your details to take the next step.',
+    body: 'Your answers match the kind of company a stack audit is built for. Below is the service that answers your biggest bottleneck.',
     matchLabel: 'Where we would start',
   },
   detailsHeading: 'Your details',

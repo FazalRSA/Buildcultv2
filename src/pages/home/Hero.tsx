@@ -32,7 +32,7 @@ export function Hero() {
             style={rise(3).style}
           >
             <ButtonLink to={HERO.primaryCta.to}>{HERO.primaryCta.label}</ButtonLink>
-            <TextLink to={HERO.secondaryCta.to} tone="plain" className="max-w-[22rem]">
+            <TextLink to={HERO.secondaryCta.to} tone="plain" className="max-w-[20rem]">
               {HERO.secondaryCta.label}
             </TextLink>
           </div>
