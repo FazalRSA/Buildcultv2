@@ -2,25 +2,25 @@ import { Check } from 'lucide-react';
 import PageShell from '../components/axiom/PageShell';
 import { IntakeForm } from '../components/IntakeForm';
 import { GlowCard, Section, SectionHeader } from '../components/ui';
-import { METHODOLOGY_PAGE as M, PHASES } from '../content/methodology';
+import { METHODOLOGY_PAGE, PHASES } from '../content/methodology';
 
 const phaseId = (n: number) => `phase-${n + 1}`;
 
 export default function MethodologyPage() {
   return (
     <PageShell
-      eyebrow={M.eyebrow}
-      title={M.title}
-      lede={M.lede}
-      meta={{ ...M.seo, path: '/methodology' }}
+      eyebrow={METHODOLOGY_PAGE.eyebrow}
+      title={METHODOLOGY_PAGE.title}
+      lede={METHODOLOGY_PAGE.lede}
+      meta={{ ...METHODOLOGY_PAGE.seo, path: '/methodology' }}
     >
       <Section>
         <div className="space-y-10">
-          <SectionHeader title={M.phasesHeading} />
+          <SectionHeader title={METHODOLOGY_PAGE.phasesHeading} />
 
           <div className="relative">
             <nav
-              aria-label={M.phasesHeading}
+              aria-label={METHODOLOGY_PAGE.phasesHeading}
               className="sticky top-20 z-10 mb-10 hidden rounded-xl border border-line bg-black p-2 lg:block"
             >
               <ol className="grid grid-cols-4 gap-2">
@@ -53,7 +53,7 @@ export default function MethodologyPage() {
                     <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-muted">{phase.summary}</p>
                     <div className="mt-8 grid gap-8 md:grid-cols-2">
                       <div className="space-y-3">
-                        <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{M.activitiesLabel}</h4>
+                        <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{METHODOLOGY_PAGE.activitiesLabel}</h4>
                         <ul className="space-y-2.5">
                           {phase.activities.map((item) => (
                             <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-fg">
@@ -64,7 +64,7 @@ export default function MethodologyPage() {
                         </ul>
                       </div>
                       <div className="space-y-3">
-                        <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{M.outputsLabel}</h4>
+                        <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{METHODOLOGY_PAGE.outputsLabel}</h4>
                         <ul className="space-y-2.5">
                           {phase.outputs.map((item) => (
                             <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-fg">
@@ -85,9 +85,9 @@ export default function MethodologyPage() {
 
       <Section bordered>
         <div className="space-y-10">
-          <SectionHeader title={M.rulesHeading} />
+          <SectionHeader title={METHODOLOGY_PAGE.rulesHeading} />
           <ul className="grid gap-5 md:grid-cols-3">
-            {M.rules.map((rule, n) => (
+            {METHODOLOGY_PAGE.rules.map((rule, n) => (
               <li key={rule.title} className="flex">
                 <GlowCard className="w-full">
                   <div className="space-y-3">

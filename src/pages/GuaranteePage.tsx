@@ -1,11 +1,11 @@
 import PageShell from '../components/axiom/PageShell';
 import { GlowCard, Section } from '../components/ui';
 import { GUARANTEE_STEPS, GUARANTEE_TERMS } from '../content/axiom';
-import { GUARANTEE_PAGE as P } from '../content/pages';
+import { GUARANTEE_PAGE } from '../content/pages';
 
 export default function GuaranteePage() {
   return (
-    <PageShell eyebrow={P.eyebrow} title={P.title} lede={P.lede} meta={{ ...P.seo, path: '/guarantee' }}>
+    <PageShell eyebrow={GUARANTEE_PAGE.eyebrow} title={GUARANTEE_PAGE.title} lede={GUARANTEE_PAGE.lede} meta={{ ...GUARANTEE_PAGE.seo, path: '/guarantee' }}>
       <Section>
         <ol className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {GUARANTEE_STEPS.map((step) => (

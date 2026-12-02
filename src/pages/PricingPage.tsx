@@ -1,11 +1,11 @@
 import PageShell from '../components/axiom/PageShell';
 import { CtaBand, GlowCard, Section } from '../components/ui';
 import { ENGAGEMENTS, PRICING_NOTE } from '../content/axiom';
-import { PRICING_PAGE as P, SERVICE_PAGE_WORDS as W } from '../content/pages';
+import { PRICING_PAGE, SERVICE_PAGE_WORDS } from '../content/pages';
 
 export default function PricingPage() {
   return (
-    <PageShell eyebrow={P.eyebrow} title={P.title} lede={P.lede} meta={{ ...P.seo, path: '/pricing' }}>
+    <PageShell eyebrow={PRICING_PAGE.eyebrow} title={PRICING_PAGE.title} lede={PRICING_PAGE.lede} meta={{ ...PRICING_PAGE.seo, path: '/pricing' }}>
       <Section>
         <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {ENGAGEMENTS.map((engagement) => (
@@ -21,7 +21,7 @@ export default function PricingPage() {
           ))}
         </ul>
       </Section>
-      <CtaBand heading={W.ctaHeading} body={W.ctaBody} label={W.ctaLabel} />
+      <CtaBand heading={SERVICE_PAGE_WORDS.ctaHeading} body={SERVICE_PAGE_WORDS.ctaBody} label={SERVICE_PAGE_WORDS.ctaLabel} />
     </PageShell>
   );
 }

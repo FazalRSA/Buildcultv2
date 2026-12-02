@@ -4,7 +4,7 @@ import { ContrastTable } from '../components/ContrastTable';
 import { CtaBand, Faq, GlowCard, PillarIcon, Section, SectionHeader } from '../components/ui';
 import { SITE_URL } from '../config';
 import { PILLARS, pillarPath } from '../content/pillars';
-import { SERVICE_PAGE_WORDS as W } from '../content/pages';
+import { SERVICE_PAGE_WORDS } from '../content/pages';
 import type { CaseStudy, Pillar } from '../content/types';
 
 const index = (n: number) => String(n + 1).padStart(2, '0');
@@ -12,9 +12,9 @@ const index = (n: number) => String(n + 1).padStart(2, '0');
 function CaseStudyCard({ study }: { study: CaseStudy }) {
   const deployment = study.kind === 'deployment';
   const blocks: Array<[string, string]> = [
-    [W.problemLabel, study.problem],
-    [W.buildLabel, study.build],
-    [deployment ? W.resultLabel : W.holdingLabel, study.result],
+    [SERVICE_PAGE_WORDS.problemLabel, study.problem],
+    [SERVICE_PAGE_WORDS.buildLabel, study.build],
+    [deployment ? SERVICE_PAGE_WORDS.resultLabel : SERVICE_PAGE_WORDS.holdingLabel, study.result],
   ];
   return (
     <GlowCard as="article">
@@ -25,10 +25,10 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
               deployment ? 'border-cyan/50 text-cyan' : 'border-line text-muted'
             }`}
           >
-            {deployment ? W.deploymentLabel : W.workedExampleLabel}
+            {deployment ? SERVICE_PAGE_WORDS.deploymentLabel : SERVICE_PAGE_WORDS.workedExampleLabel}
           </span>
           <h3 className="h-display text-2xl text-fg sm:text-3xl">{study.title}</h3>
-          {!deployment && <p className="max-w-[65ch] text-sm leading-relaxed text-muted">{W.workedExampleNote}</p>}
+          {!deployment && <p className="max-w-[65ch] text-sm leading-relaxed text-muted">{SERVICE_PAGE_WORDS.workedExampleNote}</p>}
         </div>
         <dl className="grid gap-6 md:grid-cols-3 md:gap-8">
           {blocks.map(([label, text]) => (
@@ -40,7 +40,7 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
         </dl>
         {study.stack.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 border-t border-line pt-5">
-            <span className="mr-1 font-mono text-xs uppercase tracking-[0.14em] text-muted">{W.stackLabel}</span>
+            <span className="mr-1 font-mono text-xs uppercase tracking-[0.14em] text-muted">{SERVICE_PAGE_WORDS.stackLabel}</span>
             <ul className="flex flex-wrap gap-2">
               {study.stack.map((tool) => (
                 <li key={tool} className="rounded-md border border-line px-2.5 py-1 font-mono text-xs text-fg">
@@ -74,7 +74,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
           <span className="text-cyan">
             <PillarIcon name={pillar.icon} className="size-6" />
           </span>
-          <p className="eyebrow">{W.deliverablesHeading}</p>
+          <p className="eyebrow">{SERVICE_PAGE_WORDS.deliverablesHeading}</p>
         </div>
         <ol className="divide-y divide-line">
           {pillar.deliverables.map((item, n) => (
@@ -109,19 +109,19 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
 
       <Section>
         <div className="space-y-10">
-          <SectionHeader title={W.contrastHeading} />
+          <SectionHeader title={SERVICE_PAGE_WORDS.contrastHeading} />
           <ContrastTable
             rows={pillar.contrast}
-            caption={W.contrastHeading}
-            oldWayLabel={W.oldWayLabel}
-            axiomLabel={W.axiomLabel}
+            caption={SERVICE_PAGE_WORDS.contrastHeading}
+            oldWayLabel={SERVICE_PAGE_WORDS.oldWayLabel}
+            axiomLabel={SERVICE_PAGE_WORDS.axiomLabel}
           />
         </div>
       </Section>
 
       <Section id="deliverables" bordered>
         <div className="space-y-10">
-          <SectionHeader title={W.deliverablesHeading} />
+          <SectionHeader title={SERVICE_PAGE_WORDS.deliverablesHeading} />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {pillar.deliverables.map((item, n) => (
               <li key={item.title} className="flex">
@@ -140,7 +140,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
 
       <Section bordered>
         <div className="space-y-10">
-          <SectionHeader title={W.caseStudyHeading} />
+          <SectionHeader title={SERVICE_PAGE_WORDS.caseStudyHeading} />
           <div className="space-y-6">
             {pillar.caseStudies.map((study) => (
               <div key={study.title}>
@@ -153,15 +153,15 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
 
       <Section bordered>
         <div className="space-y-10">
-          <SectionHeader title={W.faqHeading} />
-          <Faq items={pillar.faq} label={W.faqHeading} />
+          <SectionHeader title={SERVICE_PAGE_WORDS.faqHeading} />
+          <Faq items={pillar.faq} label={SERVICE_PAGE_WORDS.faqHeading} />
         </div>
       </Section>
 
       <Section bordered>
         <div className="space-y-6">
-          <h2 className="h-display text-2xl text-fg">{W.otherServicesHeading}</h2>
-          <nav aria-label={W.otherServicesHeading}>
+          <h2 className="h-display text-2xl text-fg">{SERVICE_PAGE_WORDS.otherServicesHeading}</h2>
+          <nav aria-label={SERVICE_PAGE_WORDS.otherServicesHeading}>
             <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((item) => (
                 <li key={item.slug}>
@@ -181,7 +181,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
         </div>
       </Section>
 
-      <CtaBand heading={W.ctaHeading} body={W.ctaBody} label={W.ctaLabel} to="/audit" />
+      <CtaBand heading={SERVICE_PAGE_WORDS.ctaHeading} body={SERVICE_PAGE_WORDS.ctaBody} label={SERVICE_PAGE_WORDS.ctaLabel} to="/audit" />
     </PageShell>
   );
 }

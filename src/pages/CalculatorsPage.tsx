@@ -3,11 +3,11 @@ import PageShell from '../components/axiom/PageShell';
 import ScenarioCalculator from '../components/axiom/ScenarioCalculator';
 import { Section } from '../components/ui';
 import { SCENARIOS } from '../content/axiom';
-import { CALCULATORS_PAGE as P } from '../content/pages';
+import { CALCULATORS_PAGE } from '../content/pages';
 
 export default function CalculatorsPage() {
   return (
-    <PageShell eyebrow={P.eyebrow} title={P.title} lede={P.lede} meta={{ ...P.seo, path: '/calculators' }}>
+    <PageShell eyebrow={CALCULATORS_PAGE.eyebrow} title={CALCULATORS_PAGE.title} lede={CALCULATORS_PAGE.lede} meta={{ ...CALCULATORS_PAGE.seo, path: '/calculators' }}>
       {SCENARIOS.map((scenario, i) => (
         <Fragment key={scenario.id}>
           <Section id={scenario.id} bordered={i > 0} className="scroll-mt-16">

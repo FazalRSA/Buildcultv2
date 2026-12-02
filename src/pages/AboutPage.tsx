@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom';
 import PageShell from '../components/axiom/PageShell';
 import { CtaBand, GlowCard, Section, SectionHeader } from '../components/ui';
-import { ABOUT as A } from '../content/about';
-import { SERVICE_PAGE_WORDS as W } from '../content/pages';
+import { ABOUT } from '../content/about';
+import { SERVICE_PAGE_WORDS } from '../content/pages';
 
 export default function AboutPage() {
   return (
-    <PageShell eyebrow={A.eyebrow} title={A.title} lede={A.lede} meta={{ ...A.seo, path: '/about' }}>
+    <PageShell eyebrow={ABOUT.eyebrow} title={ABOUT.title} lede={ABOUT.lede} meta={{ ...ABOUT.seo, path: '/about' }}>
       <Section>
         <div className="max-w-[65ch] space-y-6">
-          {A.story.map((paragraph) => (
+          {ABOUT.story.map((paragraph) => (
             <p key={paragraph} className="text-[17px] leading-relaxed text-fg sm:text-lg">
               {paragraph}
             </p>
@@ -18,7 +18,7 @@ export default function AboutPage() {
       </Section>
       <Section bordered>
         <ul className="grid gap-6 md:grid-cols-3">
-          {A.principles.map((principle) => (
+          {ABOUT.principles.map((principle) => (
             <li key={principle.title} className="flex">
               <GlowCard className="w-full">
                 <div className="space-y-3">
@@ -32,9 +32,9 @@ export default function AboutPage() {
       </Section>
       <Section bordered>
         <div className="space-y-10">
-          <SectionHeader title={A.industriesHeading} lede={A.industriesIntro} />
+          <SectionHeader title={ABOUT.industriesHeading} lede={ABOUT.industriesIntro} />
           <ul className="flex flex-wrap gap-3">
-            {A.industries.map((name) => (
+            {ABOUT.industries.map((name) => (
               <li key={name}>
                 <Link
                   to={`/resources?industry=${encodeURIComponent(name)}`}
@@ -47,7 +47,7 @@ export default function AboutPage() {
           </ul>
         </div>
       </Section>
-      <CtaBand heading={W.ctaHeading} body={W.ctaBody} label={W.ctaLabel} />
+      <CtaBand heading={SERVICE_PAGE_WORDS.ctaHeading} body={SERVICE_PAGE_WORDS.ctaBody} label={SERVICE_PAGE_WORDS.ctaLabel} />
     </PageShell>
   );
 }
