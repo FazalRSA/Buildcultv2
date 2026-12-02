@@ -27,7 +27,7 @@ The site is a single-page app. Each address below is a route in `src/App.tsx`. A
 | `/methodology` | The four-phase timeline, then the intake form at `#intake`. |
 | `/audit` | "Book a stack audit": the intake form on its own. |
 | `/resources` | The architecture library, and the three blueprints at `#blueprints`. |
-| `/deployments` | Systems Axiom has built and put into production, including the Hollywoodbets work. |
+| `/deployments` | Three systems Axiom has built, and the AI department it built at Hollywoodbets. |
 | `/about` | Who Axiom is and how it works. |
 | `/contact` | How to get in touch. |
 | `/client-login` | Client sign-in. Shows a notice until a portal address is set. |
