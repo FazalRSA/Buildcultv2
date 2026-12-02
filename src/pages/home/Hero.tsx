@@ -1,7 +1,6 @@
 import CompanyGraph from '../../components/axiom/CompanyGraph';
 import { ButtonLink } from '../../components/ui';
 import { HERO } from '../../content/home';
-import { TextLink } from './TextLink';
 
 /** One subtle rise per element, 60ms apart. CSS only, and off under reduced motion. */
 const rise = (step: number) => ({
@@ -28,13 +27,13 @@ export function Hero() {
             {HERO.lede}
           </p>
           <div
-            className={`flex flex-col items-start gap-x-6 gap-y-2 pt-2 sm:flex-row sm:items-center ${rise(3).className}`}
+            className={`flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:items-center ${rise(3).className}`}
             style={rise(3).style}
           >
-            <ButtonLink to={HERO.primaryCta.to}>{HERO.primaryCta.label}</ButtonLink>
-            <TextLink to={HERO.secondaryCta.to} tone="plain" className="max-w-[20rem]">
-              {HERO.secondaryCta.label}
-            </TextLink>
+            <ButtonLink to="/audit">{HERO.primaryCta}</ButtonLink>
+            <ButtonLink href="#how" variant="secondary">
+              {HERO.secondaryCta}
+            </ButtonLink>
           </div>
         </div>
         <div className="min-w-0">

@@ -4,7 +4,7 @@ import { EVERYWHERE } from '../../content/home';
 
 export function Everywhere() {
   return (
-    <Section bordered>
+    <Section>
       <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
         <div className="space-y-8">
           <SectionHeader eyebrow={EVERYWHERE.eyebrow} title={EVERYWHERE.headline} />

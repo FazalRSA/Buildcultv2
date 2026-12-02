@@ -1,22 +1,18 @@
-import IsoShapes from '../../components/axiom/IsoShapes';
 import { Section, SectionHeader } from '../../components/ui';
 import { HIRING } from '../../content/home';
 import { pillarPath } from '../../content/pillars';
 import { TextLink } from './TextLink';
 
-export function Hiring() {
+export function HiringStory() {
   return (
-    <Section bordered>
-      <div className="flex items-end justify-between gap-10">
-        <SectionHeader eyebrow={HIRING.eyebrow} title={HIRING.headline} lede={HIRING.intro} />
-        <IsoShapes shape="stairs" className="hidden w-56 shrink-0 lg:block" />
-      </div>
+    <Section bordered className="bg-card">
+      <SectionHeader eyebrow={HIRING.eyebrow} title={HIRING.headline} lede={HIRING.intro} />
       <ol className="mt-12 grid list-none grid-cols-1 gap-5 p-0 lg:grid-cols-3">
         {HIRING.steps.map((step, index) => (
-          <li key={step.name} className="space-y-3 rounded-xl border border-line bg-card p-6">
-            <span aria-hidden="true" className="block font-mono text-sm text-cyan">
-              {String(index + 1).padStart(2, '0')}
-            </span>
+          <li key={step.name} className="space-y-3 rounded-xl border border-line bg-black p-6">
+            <p aria-hidden="true" className="font-mono text-sm text-cyan">
+              Step {index + 1}
+            </p>
             <h3 className="h-display text-balance text-xl text-fg">{step.name}</h3>
             <p className="leading-relaxed text-muted">{step.text}</p>
           </li>

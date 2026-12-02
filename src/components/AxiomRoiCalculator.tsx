@@ -15,7 +15,6 @@ const DEFAULT_INPUT: DeflectionInput = {
 const zar = new Intl.NumberFormat('en-ZA', { style: 'currency', currency: 'ZAR', maximumFractionDigits: 0 });
 const percent = new Intl.NumberFormat('en-ZA', { style: 'percent', maximumFractionDigits: 0 });
 
-
 export default function AxiomRoiCalculator() {
   const [input, setInput] = useState<DeflectionInput>(DEFAULT_INPUT);
   const headingId = useId();
@@ -23,9 +22,9 @@ export default function AxiomRoiCalculator() {
   const update = (key: keyof DeflectionInput) => (value: number) => setInput((prev) => ({ ...prev, [key]: value }));
 
   return (
-    <section aria-labelledby={headingId} className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
-      <div className="space-y-7">
-        <h3 id={headingId} className="font-sans font-black uppercase tracking-tight text-2xl sm:text-3xl">
+    <section aria-labelledby={headingId} className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
+      <div className="min-w-0 space-y-7">
+        <h3 id={headingId} className="h-display text-2xl text-fg sm:text-3xl">
           Contact centre, side by side
         </h3>
         <Slider
@@ -107,29 +106,33 @@ export default function AxiomRoiCalculator() {
         />
       </div>
 
-      <div aria-live="polite" aria-atomic="true" className="border border-white/15 bg-white/[0.03] p-6 sm:p-8 space-y-6">
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent">Projected net saving, per month</p>
-        <p className="font-sans font-black text-4xl sm:text-5xl tracking-tight text-white">
+      <div
+        aria-live="polite"
+        aria-atomic="true"
+        className="min-w-0 space-y-6 self-start rounded-xl border border-line bg-black p-6 sm:p-8 lg:sticky lg:top-24"
+      >
+        <p className="eyebrow">Projected net saving, per month</p>
+        <p className="font-mono text-4xl font-bold tracking-tight text-cyan sm:text-5xl">
           {zar.format(result.netMonthlySavingsZAR)}
         </p>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
-          <dt className="text-white/60">Annual projected saving</dt>
-          <dd className="text-right font-mono text-white">{zar.format(result.annualSavingsZAR)}</dd>
-          <dt className="text-white/60">Savings rate</dt>
-          <dd className="text-right font-mono text-white">{percent.format(result.savingsRate)}</dd>
-          <dt className="text-white/60">Current monthly cost</dt>
-          <dd className="text-right font-mono text-white">{zar.format(result.baselineMonthlyZAR)}</dd>
-          <dt className="text-white/60">Remaining people cost</dt>
-          <dd className="text-right font-mono text-white">{zar.format(result.residualHumanMonthlyZAR)}</dd>
-          <dt className="text-white/60">Agent cost</dt>
-          <dd className="text-right font-mono text-white">{zar.format(result.aiMonthlyZAR)}</dd>
+        <dl className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-4 text-sm">
+          <dt className="text-muted">Annual projected saving</dt>
+          <dd className="text-right font-mono text-fg">{zar.format(result.annualSavingsZAR)}</dd>
+          <dt className="text-muted">Savings rate</dt>
+          <dd className="text-right font-mono text-fg">{percent.format(result.savingsRate)}</dd>
+          <dt className="text-muted">Current monthly cost</dt>
+          <dd className="text-right font-mono text-fg">{zar.format(result.baselineMonthlyZAR)}</dd>
+          <dt className="text-muted">Remaining people cost</dt>
+          <dd className="text-right font-mono text-fg">{zar.format(result.residualHumanMonthlyZAR)}</dd>
+          <dt className="text-muted">Agent cost</dt>
+          <dd className="text-right font-mono text-fg">{zar.format(result.aiMonthlyZAR)}</dd>
         </dl>
-        <p className="border-t border-white/15 pt-5 text-sm text-white/75 leading-relaxed">
+        <p className="border-t border-line pt-5 text-sm leading-relaxed text-fg">
           {result.meetsOneThirdGuarantee
             ? 'These inputs clear the one-third guarantee threshold.'
             : 'These inputs fall short of the one-third guarantee threshold. Change the inputs, or talk to us about the scope.'}
         </p>
-        <p className="text-xs text-white/50 leading-relaxed">
+        <p className="text-xs leading-relaxed text-muted">
           A projection, not a promise. The guarantee is measured against the baseline agreed at kickoff.
         </p>
       </div>
