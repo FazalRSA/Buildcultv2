@@ -17,16 +17,19 @@ export function TextLink({ to, children, tone = 'accent', className = '' }: Text
   return (
     <Link
       to={to}
-      className={`group inline-flex min-h-11 items-center gap-2 py-2 text-sm font-medium transition-[color,transform] duration-150 ease-out-strong active:scale-[0.98] ${
+      className={`group inline-flex min-h-11 items-center py-2 text-sm font-medium transition-[color,transform] duration-150 ease-out-strong active:scale-[0.98] ${
         tone === 'accent' ? `text-cyan ${hoverOnly}:hover:text-fg` : `text-fg ${hoverOnly}:hover:text-cyan`
       } ${className}`.trim()}
     >
-      <span>{children}</span>
-      <ArrowRight
-        aria-hidden="true"
-        strokeWidth={1.75}
-        className={`size-4 shrink-0 transition-transform duration-150 ease-out-strong motion-reduce:transition-none ${hoverOnly}:group-hover:translate-x-0.5`}
-      />
+      {/* The arrow is inline, so on a link that wraps it follows the last word instead of floating at the far edge. */}
+      <span>
+        {children}
+        <ArrowRight
+          aria-hidden="true"
+          strokeWidth={1.75}
+          className={`ml-1.5 inline-block size-4 align-[-3px] transition-transform duration-150 ease-out-strong motion-reduce:transition-none ${hoverOnly}:group-hover:translate-x-0.5`}
+        />
+      </span>
     </Link>
   );
 }

@@ -2,8 +2,10 @@ import * as THREE from 'three';
 
 const CYAN = '#00DFD8';
 const VIOLET = '#7928CA';
-const BLOCK = '#0A0A0A';
-const EDGE = '#333333';
+/** Lighter than the card the scene sits on, so the blocks read as solid against it. */
+const BLOCK = '#171717';
+const EDGE = '#4a4a4a';
+const LINK = '#2e2e2e';
 const NODE_RADIUS = 3.7;
 /** How many small lights travel along each link, outward from the company. */
 const PULSES_PER_LINK = 2;
@@ -73,7 +75,7 @@ export function startCompanyGraph(
     world.add(node);
     const line = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.05, 0), new THREE.Vector3(at.x, 0.05, at.z)]),
-      new THREE.LineBasicMaterial({ color: EDGE }),
+      new THREE.LineBasicMaterial({ color: LINK }),
     );
     world.add(line);
     for (let n = 0; n < PULSES_PER_LINK; n += 1) {
