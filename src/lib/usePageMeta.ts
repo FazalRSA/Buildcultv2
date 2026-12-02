@@ -42,6 +42,7 @@ export function usePageMeta({ title, description, path }: PageMeta) {
       link.setAttribute('rel', 'canonical');
       return link;
     });
-    canonical.setAttribute('href', `${SITE_URL}${path ?? ''}`);
+    // A page that names no path is canonical at its own address, never at the homepage's.
+    canonical.setAttribute('href', `${SITE_URL}${path ?? window.location.pathname}`);
   }, [title, description, path]);
 }
