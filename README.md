@@ -154,7 +154,7 @@ Colour tokens, defined in `src/index.css`:
 
 Type:
 
-- Headings use Space Grotesk Bold (`font-display`).
+- Headings use Inter at weight 900 in upper case (`.h-display`). The wordmark alone uses Space Grotesk (`font-wordmark`).
 - Body text uses Inter (`font-sans`).
 - Code and small labels use JetBrains Mono (`font-mono`).
 
@@ -167,7 +167,7 @@ The named classes in `src/index.css` cover the common parts. Use them rather tha
 | `.glow-card` | A card whose border turns into a cyan-to-violet gradient on hover. Put the content inside `.glow-card-inner`. |
 | `.glass` | Translucent header bars and labels over diagrams. |
 | `.eyebrow` | A small uppercase mono label above a heading. |
-| `.h-display` | Display headings: Space Grotesk Bold, tight tracking. |
+| `.h-display` | Display headings: Inter at weight 900, upper case, tight tracking. |
 
 Three rules:
 
