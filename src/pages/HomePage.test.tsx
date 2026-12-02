@@ -1,7 +1,8 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { CLOSING, EVERYWHERE, FAQ, HERO, HIRING, HOME_SECTIONS, INDUSTRIES, MISTAKES, PROOF, STEPS } from '../content/home';
+import { DEPLOYMENTS } from '../content/deployments';
+import { CLOSING, EVERYWHERE, FAQ, HERO, HIRING, HOME_SECTIONS, INDUSTRIES, LEAD_MAGNET, MISTAKES, PROBLEMS, PROOF, STEPS } from '../content/home';
 import { PILLARS, pillarPath } from '../content/pillars';
 import HomePage from './HomePage';
 
@@ -134,5 +135,14 @@ describe('HomePage', () => {
       expect(screen.getByText(entry.name)).toBeInTheDocument();
       expect(screen.getByText(entry.acceptedAnswer.text)).toBeInTheDocument();
     }
+  });
+
+  it('carries the three problems, the deployments and the blueprint request from the specification', () => {
+    renderPage();
+    for (const item of PROBLEMS.items) expect(screen.getByRole('heading', { level: 3, name: item.name })).toBeInTheDocument();
+    for (const item of DEPLOYMENTS) expect(screen.getAllByText(item.title).length).toBeGreaterThan(0);
+    expect(screen.getByRole('heading', { name: LEAD_MAGNET.headline })).toBeInTheDocument();
+    // No delivery is configured in tests, so the form must say so and never claim success.
+    expect(screen.queryByText(LEAD_MAGNET.successText)).not.toBeInTheDocument();
   });
 });

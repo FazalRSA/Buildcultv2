@@ -3,12 +3,15 @@ import Navigation from '../components/Navigation';
 import { SITE } from '../content/site';
 import { usePageMeta } from '../lib/usePageMeta';
 import { Closing } from './home/Closing';
+import { Deployments } from './home/Deployments';
 import { Everywhere } from './home/Everywhere';
 import { Hero } from './home/Hero';
 import { HiringStory } from './home/HiringStory';
 import { HowWeWork } from './home/HowWeWork';
 import { Industries } from './home/Industries';
+import { LeadMagnet } from './home/LeadMagnet';
 import { Mistakes } from './home/Mistakes';
+import { Problems } from './home/Problems';
 import { Proof } from './home/Proof';
 import { Questions } from './home/Questions';
 import { Savings } from './home/Savings';
@@ -31,13 +34,16 @@ export default function HomePage() {
       <main id="main">
         <Hero />
         <Proof />
+        <Problems />
         <HowWeWork />
         <ServicesGrid />
+        <Deployments />
         <Industries />
         <Mistakes />
         <HiringStory />
         <Everywhere />
         <Savings />
+        <LeadMagnet />
         <Questions />
         <Closing />
       </main>

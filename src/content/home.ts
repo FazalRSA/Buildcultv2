@@ -2,7 +2,7 @@
  * The words on the Axiom homepage. Edit copy here, not in the components.
  * Every claim about client work must be one the client has agreed can be published.
  */
-import type { QuestionAnswer } from './types';
+import type { PillarSlug, QuestionAnswer } from './types';
 
 export interface NamedText {
   name: string;
@@ -260,4 +260,81 @@ export const HOME_SECTIONS: HomeSections = {
     ],
   },
   faq: { title: 'Questions', label: 'Questions about Axiom' },
+};
+
+/* ---- Sections carried over from the Axiom Operations specification ---------------- */
+
+export interface ProblemItem {
+  name: string;
+  text: string;
+  icon: 'Unplug' | 'MousePointerClick' | 'ShieldAlert';
+  pillar: PillarSlug;
+  linkLabel: string;
+}
+
+export interface Problems {
+  eyebrow: string;
+  headline: string;
+  items: ProblemItem[];
+}
+
+export const PROBLEMS: Problems = {
+  eyebrow: 'Where the money leaks',
+  headline: 'Three problems that cost mid-market and enterprise companies money',
+  items: [
+    {
+      name: 'Fragmented GTM data',
+      text: 'Go-to-market (GTM) data is the information about how you find, win and keep customers. It sits in separate sales, marketing and product tools that do not share it, so people build reports by hand and nobody trusts the numbers.',
+      icon: 'Unplug',
+      pillar: 'revops-gtm-automation',
+      linkLabel: 'Connect your revenue data',
+    },
+    {
+      name: 'UX friction',
+      text: 'UX friction is anything in your screens that makes a person give up, such as old layouts and a complicated sign-up. Every step you ask them to repeat is a place where they leave, and you pay to win them back.',
+      icon: 'MousePointerClick',
+      pillar: 'ui-ux-friction-overhaul',
+      linkLabel: 'Remove the friction',
+    },
+    {
+      name: 'Shadow AI risk',
+      text: 'Shadow AI is staff using public AI tools without telling anyone. When they paste in client lists, contracts or financials, that data leaves your company, and there are no rules to stop it.',
+      icon: 'ShieldAlert',
+      pillar: 'embedded-ai-governance',
+      linkLabel: 'Put rules in place',
+    },
+  ],
+};
+
+export interface DeploymentsTeaser {
+  eyebrow: string;
+  headline: string;
+  lede: string;
+  linkLabel: string;
+}
+
+export const DEPLOYMENTS_TEASER: DeploymentsTeaser = {
+  eyebrow: 'Deployments',
+  headline: 'What we have built',
+  lede: 'A reporting engine that replaced a 3-hour manual report, a competitor tracker that works in the background, and a supply chain system we call a Phantom API, because the suppliers it reads from have no API.',
+  linkLabel: 'See the deployments',
+};
+
+
+export interface LeadMagnetCopy {
+  eyebrow: string;
+  headline: string;
+  body: string;
+  submitLabel: string;
+  successText: string;
+  moreLabel: string;
+}
+
+export const LEAD_MAGNET: LeadMagnetCopy = {
+  eyebrow: 'Blueprint',
+  headline: 'Deploy our exact enterprise AI policy and governance blueprint',
+  body: 'Tell us where to send it. We email you the document, so there is nothing to download. It sets out the rules that keep your data safe when your staff use AI.',
+  submitLabel: 'Request the blueprint',
+  successText: 'Your request has been sent to Axiom.',
+  moreLabel: 'See all three blueprints',
 };
