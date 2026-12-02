@@ -12,15 +12,15 @@ import {
 import { LEAD_MAGNETS, RESOURCES_PAGE } from "../content/resources";
 import { SERVICE_PAGE_WORDS } from "../content/pages";
 
-const W = RESOURCES_PAGE;
+const WORDS = RESOURCES_PAGE;
 
 export default function ResourcesPage() {
   return (
     <PageShell
-      eyebrow={W.eyebrow}
-      title={W.title}
-      lede={W.lede}
-      meta={{ ...W.seo, path: "/resources" }}
+      eyebrow={WORDS.eyebrow}
+      title={WORDS.title}
+      lede={WORDS.lede}
+      meta={{ ...WORDS.seo, path: "/resources" }}
     >
       <Section>
         <LibraryGrid />
@@ -28,9 +28,9 @@ export default function ResourcesPage() {
       <Section id="blueprints" bordered>
         <div className="space-y-12">
           <SectionHeader
-            eyebrow={W.blueprints.eyebrow}
-            title={W.blueprints.heading}
-            lede={W.blueprints.lede}
+            eyebrow={WORDS.blueprints.eyebrow}
+            title={WORDS.blueprints.heading}
+            lede={WORDS.blueprints.lede}
           />
           <ul className="grid gap-5 lg:grid-cols-3">
             {LEAD_MAGNETS.map((magnet) =>
@@ -46,7 +46,7 @@ export default function ResourcesPage() {
                   </p>
                   <p className="text-sm text-muted">
                     <span className="font-mono text-xs uppercase tracking-[0.16em]">
-                      {W.blueprints.audienceLabel}
+                      {WORDS.blueprints.audienceLabel}
                     </span>
                     <span className="mt-1 block text-fg">
                       {magnet.audience}
@@ -54,7 +54,7 @@ export default function ResourcesPage() {
                   </p>
                   <div className="space-y-3">
                     <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
-                      {W.blueprints.contentsLabel}
+                      {WORDS.blueprints.contentsLabel}
                     </p>
                     <ul className="space-y-2">
                       {magnet.contents.map((line) => (
@@ -75,8 +75,8 @@ export default function ResourcesPage() {
                   <div className="mt-auto border-t border-line pt-5">
                     <LeadForm
                       source={magnet.id}
-                      submitLabel={W.blueprints.submitLabel}
-                      successText={W.blueprints.successText}
+                      submitLabel={WORDS.blueprints.submitLabel}
+                      successText={WORDS.blueprints.successText}
                       idPrefix={magnet.id}
                     />
                   </div>

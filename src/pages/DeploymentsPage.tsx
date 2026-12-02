@@ -7,13 +7,13 @@ import { LIBRARY } from '../content/resources';
 import { getPillar, pillarPath } from '../content/pillars';
 import { SERVICE_PAGE_WORDS } from '../content/pages';
 
-const W = DEPLOYMENTS_PAGE;
+const WORDS = DEPLOYMENTS_PAGE;
 const label = 'font-mono text-xs uppercase tracking-[0.16em] text-muted';
 
 function ServiceLink({ slug }: { slug: Parameters<typeof getPillar>[0] }) {
   return (
     <p className="text-sm text-muted">
-      {W.serviceLabel}{' '}
+      {WORDS.serviceLabel}{' '}
       <Link
         to={pillarPath(slug)}
         className="inline-flex min-h-11 items-center gap-1.5 font-medium text-cyan underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:underline"
@@ -27,7 +27,7 @@ function ServiceLink({ slug }: { slug: Parameters<typeof getPillar>[0] }) {
 
 export default function DeploymentsPage() {
   return (
-    <PageShell eyebrow={W.eyebrow} title={W.title} lede={W.lede} meta={{ ...W.seo, path: '/deployments' }}>
+    <PageShell eyebrow={WORDS.eyebrow} title={WORDS.title} lede={WORDS.lede} meta={{ ...WORDS.seo, path: '/deployments' }}>
       <Section>
         <div className="space-y-6">
           {DEPLOYMENTS.map((deployment) => {
@@ -39,11 +39,11 @@ export default function DeploymentsPage() {
                     <h2 className="h-display text-2xl text-fg sm:text-4xl">{deployment.title}</h2>
                     <div className="grid gap-6 md:grid-cols-2 md:gap-10">
                       <div className="space-y-2">
-                        <p className={label}>{W.beforeLabel}</p>
+                        <p className={label}>{WORDS.beforeLabel}</p>
                         <p className="text-base leading-relaxed text-muted">{deployment.before}</p>
                       </div>
                       <div className="space-y-2">
-                        <p className={label}>{W.howLabel}</p>
+                        <p className={label}>{WORDS.howLabel}</p>
                         <p className="text-base leading-relaxed text-fg">{deployment.how}</p>
                       </div>
                     </div>
@@ -54,7 +54,7 @@ export default function DeploymentsPage() {
                     )}
                     <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
                       <div className="space-y-2">
-                        <p className={label}>{W.stackLabel}</p>
+                        <p className={label}>{WORDS.stackLabel}</p>
                         <ul className="flex flex-wrap gap-2">
                           {deployment.stack.map((tool) => (
                             <li key={tool} className="rounded-md border border-line bg-black px-2.5 py-1 font-mono text-xs text-fg">

@@ -10,7 +10,7 @@ import {
 } from "../content/resources";
 import { getPillar, pillarPath } from "../content/pillars";
 
-const W = RESOURCES_PAGE;
+const WORDS = RESOURCES_PAGE;
 
 const chipBase =
   "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md border px-4 text-sm " +
@@ -47,7 +47,7 @@ function FilterGroup({ label, options, value, onChange }: FilterGroupProps) {
               onClick={() => onChange(choice)}
               className={`${chipBase} ${pressed ? chipOn : chipOff}`}
             >
-              {choice || W.allLabel}
+              {choice || WORDS.allLabel}
             </button>
           );
         })}
@@ -83,19 +83,19 @@ export default function LibraryGrid() {
 
   return (
     <div className="space-y-8">
-      <h2 className="h-display text-2xl text-fg sm:text-3xl">{W.libraryHeading}</h2>
+      <h2 className="h-display text-2xl text-fg sm:text-3xl">{WORDS.libraryHeading}</h2>
       <p className="max-w-[65ch] text-sm leading-relaxed text-muted">
-        {W.tagNote}
+        {WORDS.tagNote}
       </p>
       <div className="space-y-5">
         <FilterGroup
-          label={W.industryLabel}
+          label={WORDS.industryLabel}
           options={RESOURCE_INDUSTRIES}
           value={industry}
           onChange={(v) => update({ industry: v })}
         />
         <FilterGroup
-          label={W.techLabel}
+          label={WORDS.techLabel}
           options={RESOURCE_TECH}
           value={tech}
           onChange={(v) => update({ tech: v })}
@@ -108,7 +108,7 @@ export default function LibraryGrid() {
           className="font-mono text-sm text-fg"
         >
           {items.length}{" "}
-          {items.length === 1 ? W.countLabel.one : W.countLabel.other}
+          {items.length === 1 ? WORDS.countLabel.one : WORDS.countLabel.other}
         </p>
         {filtered && (
           <button
@@ -116,23 +116,23 @@ export default function LibraryGrid() {
             onClick={clear}
             className="inline-flex min-h-11 items-center text-sm text-cyan underline underline-offset-4 transition-transform duration-150 ease-out-strong active:scale-[0.97]"
           >
-            {W.clearLabel}
+            {WORDS.clearLabel}
           </button>
         )}
       </div>
 
       {items.length === 0 ? (
         <div className="rounded-xl border border-line bg-card p-8 text-center sm:p-12">
-          <h3 className="h-display text-2xl text-fg">{W.emptyTitle}</h3>
+          <h3 className="h-display text-2xl text-fg">{WORDS.emptyTitle}</h3>
           <p className="mx-auto mt-3 max-w-[50ch] text-base leading-relaxed text-muted">
-            {W.emptyBody}
+            {WORDS.emptyBody}
           </p>
           <button
             type="button"
             onClick={clear}
             className="btn btn-secondary mt-6"
           >
-            {W.clearLabel}
+            {WORDS.clearLabel}
           </button>
         </div>
       ) : (
@@ -150,7 +150,7 @@ export default function LibraryGrid() {
                       : "border-line text-muted"
                   }`}
                 >
-                  {W.kindLabels[item.kind]}
+                  {WORDS.kindLabels[item.kind]}
                 </span>
                 <h3 className="font-display text-xl font-bold tracking-[-0.04em] text-fg">
                   {item.title}
@@ -160,7 +160,7 @@ export default function LibraryGrid() {
                 </p>
                 <ul
                   className="flex flex-wrap gap-2"
-                  aria-label={`${W.industryLabel}, ${W.techLabel}`}
+                  aria-label={`${WORDS.industryLabel}, ${WORDS.techLabel}`}
                 >
                   {item.industries.map((tag) => (
                     <li
@@ -181,7 +181,7 @@ export default function LibraryGrid() {
                 </ul>
                 <div className="mt-auto space-y-3 pt-1">
                   <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
-                    {W.stagesLabel}
+                    {WORDS.stagesLabel}
                   </p>
                   <ol className="list-none p-0">
                     {item.stages.map((stage, index) => (
@@ -197,7 +197,7 @@ export default function LibraryGrid() {
                     ))}
                   </ol>
                   <p className="border-t border-line pt-4 text-sm text-muted">
-                    {W.serviceLabel}{" "}
+                    {WORDS.serviceLabel}{" "}
                     <Link
                       to={pillarPath(pillar.slug)}
                       className="inline-flex min-h-11 items-center gap-1.5 font-medium text-cyan underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:underline"
