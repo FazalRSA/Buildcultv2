@@ -31,7 +31,8 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
 /** Sets the document title, description, Open Graph text and canonical link for a page. */
 export function usePageMeta({ title, description, path }: PageMeta) {
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${SITE.name}` : DEFAULT_TITLE;
+    // A title that already names the site is not given the name a second time.
+    const fullTitle = !title ? DEFAULT_TITLE : title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
     document.title = fullTitle;
     const text = description ?? SITE.description;
     setMeta('name', 'description', text);

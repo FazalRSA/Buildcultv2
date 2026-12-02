@@ -83,6 +83,7 @@ export default function LibraryGrid() {
 
   return (
     <div className="space-y-8">
+      <h2 className="h-display text-2xl text-fg sm:text-3xl">{W.libraryHeading}</h2>
       <p className="max-w-[65ch] text-sm leading-relaxed text-muted">
         {W.tagNote}
       </p>

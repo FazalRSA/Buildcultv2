@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { FORM_WORDS } from '../../content/site';
 import { leadDelivery, submitLead, type LeadEnv, type LeadStatus } from '../../lib/submitLead';
 import { Button } from './ButtonLink';
@@ -37,6 +37,8 @@ export function LeadForm({
   idPrefix,
   env,
 }: LeadFormProps) {
+  // On the contact page itself, the note does not send the visitor to the page they are on.
+  const onContactPage = useLocation().pathname === '/contact';
   const generated = useId();
   const prefix = idPrefix ?? generated;
   const [values, setValues] = useState<Record<FieldName, string>>({ name: '', company: '', email: '' });
@@ -75,7 +77,7 @@ export function LeadForm({
             : state === 'failed'
               ? FORM_WORDS.failed
               : '';
-  const showContactLink = !connected || state === 'not-connected' || state === 'failed';
+  const showContactLink = !onContactPage && (!connected || state === 'not-connected' || state === 'failed');
 
   return (
     <form onSubmit={onSubmit} className="space-y-3">

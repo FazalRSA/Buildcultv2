@@ -306,6 +306,8 @@ export const RESOURCES_PAGE: {
   clearLabel: string;
   countLabel: { one: string; other: string };
   kindLabels: { deployment: string; reference: string };
+  /** Heading over the grid; it gives the cards' headings a parent in the page outline. */
+  libraryHeading: string;
   tagNote: string;
   emptyTitle: string;
   emptyBody: string;
@@ -335,6 +337,7 @@ export const RESOURCES_PAGE: {
   clearLabel: 'Clear filters',
   countLabel: { one: 'architecture', other: 'architectures' },
   kindLabels: { deployment: 'Deployed', reference: 'Reference architecture' },
+  libraryHeading: 'The library',
   tagNote:
     'Industry tags show where a pattern applies. Reference architectures are patterns we would build, and they claim no client. A deployment with no industry tag is one whose industry we have not confirmed. RAG means the AI looks up your own documents before it answers.',
   emptyTitle: 'Nothing matches those filters',

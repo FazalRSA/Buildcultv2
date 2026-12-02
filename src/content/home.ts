@@ -195,7 +195,7 @@ export interface Everywhere {
 
 export const EVERYWHERE: Everywhere = {
   eyebrow: 'Where AI belongs',
-  headline: 'AI belongs at every touch point of the business',
+  headline: 'AI must be woven through every touch point of the business',
   paragraphs: [
     'Our view is simple: companies that use AI will beat the ones that do not. Companies that approach it timidly will miss the wave while competitors that committed early pull ahead.',
     'AI has a role in how you go to market: how you find customers, answer them and follow up. It has the same role inside the company, in the admin, the reporting and the hand-offs between teams.',

@@ -22,7 +22,7 @@ export const DEPLOYMENTS: Deployment[] = [
   },
   {
     id: 'phantom-api',
-    title: 'Autonomous Supply Chain (the "Phantom API")',
+    title: 'Autonomous Supply Chain: the Phantom API',
     before: 'Suppliers send PDFs by WhatsApp and email.',
     how: 'We call it a Phantom API because the suppliers have no API of their own. The tool n8n catches each PDF as it arrives, and OCR (software that reads text from a picture or scan) reads it. Purchasing is then automated. It was built for high-volume Cash & Carry retailers.',
     stack: ['n8n', 'OCR', 'WhatsApp', 'Email'],
