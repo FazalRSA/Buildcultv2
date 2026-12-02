@@ -108,7 +108,8 @@ describe('resources', () => {
   });
 
   it.each(LIBRARY)('$id: industries, tech, stages and pillar are valid', (item) => {
-    expect(item.industries.length).toBeGreaterThanOrEqual(1);
+    // A deployment whose client's industry is not confirmed carries no industry tag.
+    if (item.kind === 'reference') expect(item.industries.length).toBeGreaterThanOrEqual(1);
     for (const industry of item.industries) {
       expect(RESOURCE_INDUSTRIES).toContain(industry);
     }

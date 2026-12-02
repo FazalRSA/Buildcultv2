@@ -121,7 +121,7 @@ export interface LibraryItem {
   kind: LibraryKind;
   title: string;
   summary: string;
-  /** Values from RESOURCE_INDUSTRIES. At least one. */
+  /** Values from RESOURCE_INDUSTRIES. A reference has at least one; a deployment has only those the business has confirmed. */
   industries: string[];
   /** Values from RESOURCE_TECH. Empty when none of the three fits (a Power Automate build, for one). */
   tech: string[];
