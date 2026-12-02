@@ -13,7 +13,7 @@ export default function GuaranteePage() {
               <GlowCard className="w-full">
                 <div className="space-y-3">
                   <p className="font-mono text-xs uppercase tracking-[0.14em] text-cyan">{step.step}</p>
-                  <h2 className="font-display text-xl font-bold tracking-[-0.04em] text-fg">{step.title}</h2>
+                  <h2 className="h-display text-xl text-fg">{step.title}</h2>
                   <p className="text-[15px] leading-relaxed text-muted">{step.body}</p>
                 </div>
               </GlowCard>

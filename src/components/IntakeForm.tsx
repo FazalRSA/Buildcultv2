@@ -305,7 +305,7 @@ export function IntakeForm({ env, bookingUrl = BOOKING_URL }: IntakeFormProps) {
               <PillarIcon name={match.icon} className="size-6" />
             </span>
             <div className="min-w-0 space-y-1.5">
-              <h3 className="font-display text-xl font-bold tracking-[-0.03em] text-fg">{match.name}</h3>
+              <h3 className="h-display text-xl text-fg">{match.name}</h3>
               <p className="text-[15px] leading-relaxed text-muted">{match.teaser}</p>
             </div>
           </div>
@@ -326,7 +326,7 @@ export function IntakeForm({ env, bookingUrl = BOOKING_URL }: IntakeFormProps) {
         </div>
       ) : (
         <form noValidate onSubmit={onDetails} className="space-y-5">
-          <h3 className="font-display text-xl font-bold tracking-[-0.03em] text-fg">{INTAKE.detailsHeading}</h3>
+          <h3 className="h-display text-xl text-fg">{INTAKE.detailsHeading}</h3>
           <Field id={id('name')} label={FORM_WORDS.name} error={errors.name}>
             <input
               ref={nameRef}

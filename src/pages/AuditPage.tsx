@@ -11,7 +11,7 @@ export default function AuditPage() {
       <Section>
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="space-y-8">
-            <h2 className="font-display text-2xl font-bold tracking-[-0.04em] text-fg sm:text-3xl">
+            <h2 className="h-display text-2xl text-fg sm:text-3xl">
               {A.includesHeading}
             </h2>
             <ul className="space-y-4">

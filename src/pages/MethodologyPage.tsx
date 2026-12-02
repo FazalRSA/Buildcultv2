@@ -47,7 +47,7 @@ export default function MethodologyPage() {
                   />
                   <div className="rounded-xl border border-line bg-card p-6 sm:p-8">
                     <p className="font-mono text-sm uppercase tracking-[0.14em] text-cyan">{phase.weeks}</p>
-                    <h3 className="mt-3 max-w-[40ch] font-display text-2xl font-bold tracking-[-0.04em] text-fg sm:text-3xl">
+                    <h3 className="mt-3 max-w-[40ch] h-display text-2xl text-fg sm:text-3xl">
                       {phase.name}
                     </h3>
                     <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-muted">{phase.summary}</p>
@@ -92,7 +92,7 @@ export default function MethodologyPage() {
                 <GlowCard className="w-full">
                   <div className="space-y-3">
                     <span className="font-mono text-sm text-cyan">{String(n + 1).padStart(2, '0')}</span>
-                    <h3 className="font-display text-xl font-bold tracking-[-0.03em] text-fg">{rule.title}</h3>
+                    <h3 className="h-display text-xl text-fg">{rule.title}</h3>
                     <p className="text-[15px] leading-relaxed text-muted">{rule.text}</p>
                   </div>
                 </GlowCard>

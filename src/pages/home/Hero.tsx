@@ -19,7 +19,7 @@ export function Hero() {
             {HERO.eyebrow}
           </p>
           <h1
-            className={`h-display text-balance break-words text-[2.6rem] text-fg sm:text-6xl xl:text-7xl ${rise(1).className}`}
+            className={`h-display text-balance break-words text-[2.4rem] text-fg sm:text-5xl lg:text-6xl ${rise(1).className}`}
             style={rise(1).style}
           >
             {HERO.headline}

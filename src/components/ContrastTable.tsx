@@ -44,7 +44,7 @@ export function ContrastTable({ rows, caption, oldWayLabel, axiomLabel, topicLab
             <th
               role="rowheader"
               scope="row"
-              className="block pb-3 text-left font-display text-lg font-bold tracking-[-0.03em] text-fg md:table-cell md:py-6 md:pr-6 md:align-top"
+              className="block pb-3 text-left h-display text-lg text-fg md:table-cell md:py-6 md:pr-6 md:align-top"
             >
               {row.topic}
             </th>

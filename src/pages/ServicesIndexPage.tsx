@@ -24,7 +24,7 @@ export default function ServicesIndexPage() {
                       <PillarIcon name={pillar.icon} className="size-6" />
                     </span>
                   </div>
-                  <h2 className="font-display text-2xl font-bold tracking-[-0.04em] text-fg">{pillar.name}</h2>
+                  <h2 className="h-display text-2xl text-fg">{pillar.name}</h2>
                   <p className="flex-1 text-[15px] leading-relaxed text-muted">{pillar.teaser}</p>
                   <span className="inline-flex items-center gap-2 text-sm font-medium text-cyan">
                     {SERVICES_INDEX.readMore}

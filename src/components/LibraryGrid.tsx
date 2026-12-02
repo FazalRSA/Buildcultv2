@@ -152,7 +152,7 @@ export default function LibraryGrid() {
                 >
                   {WORDS.kindLabels[item.kind]}
                 </span>
-                <h3 className="font-display text-xl font-bold tracking-[-0.04em] text-fg">
+                <h3 className="h-display text-xl text-fg">
                   {item.title}
                 </h3>
                 <p className="text-[15px] leading-relaxed text-muted">

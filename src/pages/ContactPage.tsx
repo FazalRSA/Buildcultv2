@@ -31,7 +31,7 @@ export default function ContactPage() {
           </div>
           <GlowCard>
             <div className="space-y-6">
-              <h2 className="font-display text-2xl font-bold tracking-[-0.04em] text-fg sm:text-3xl">{C.formHeading}</h2>
+              <h2 className="h-display text-2xl text-fg sm:text-3xl">{C.formHeading}</h2>
               <LeadForm
                 source="contact"
                 fields={['name', 'company', 'email']}

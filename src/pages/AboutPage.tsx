@@ -22,7 +22,7 @@ export default function AboutPage() {
             <li key={principle.title} className="flex">
               <GlowCard className="w-full">
                 <div className="space-y-3">
-                  <h2 className="font-display text-2xl font-bold tracking-[-0.04em] text-fg">{principle.title}</h2>
+                  <h2 className="h-display text-2xl text-fg">{principle.title}</h2>
                   <p className="text-[15px] leading-relaxed text-muted">{principle.text}</p>
                 </div>
               </GlowCard>

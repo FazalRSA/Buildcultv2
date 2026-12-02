@@ -91,7 +91,7 @@ export default function CompanyGraph() {
         <div className={live ? '' : 'm-auto w-full space-y-4'}>
         <p
           ref={centre}
-          className={`${placed} rounded-md border-2 border-cyan bg-black px-3 py-2 text-center font-display text-xs font-bold tracking-tight whitespace-nowrap text-fg sm:px-4 sm:text-[1rem]`}
+          className={`${placed} !max-w-none rounded-md border-2 border-cyan bg-black px-3 py-2 text-center h-display text-xs whitespace-nowrap text-fg sm:px-4 sm:text-[1rem]`}
         >
           Your company
         </p>

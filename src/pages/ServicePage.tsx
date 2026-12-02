@@ -27,7 +27,7 @@ function CaseStudyCard({ study }: { study: CaseStudy }) {
           >
             {deployment ? W.deploymentLabel : W.workedExampleLabel}
           </span>
-          <h3 className="font-display text-2xl font-bold tracking-[-0.04em] text-fg sm:text-3xl">{study.title}</h3>
+          <h3 className="h-display text-2xl text-fg sm:text-3xl">{study.title}</h3>
           {!deployment && <p className="max-w-[65ch] text-sm leading-relaxed text-muted">{W.workedExampleNote}</p>}
         </div>
         <dl className="grid gap-6 md:grid-cols-3 md:gap-8">
@@ -128,7 +128,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
                 <GlowCard className="w-full">
                   <div className="space-y-3">
                     <span className="font-mono text-sm text-cyan">{index(n)}</span>
-                    <h3 className="font-display text-xl font-bold tracking-[-0.03em] text-fg">{item.title}</h3>
+                    <h3 className="h-display text-xl text-fg">{item.title}</h3>
                     <p className="text-[15px] leading-relaxed text-muted">{item.text}</p>
                   </div>
                 </GlowCard>
@@ -160,7 +160,7 @@ export default function ServicePage({ pillar }: { pillar: Pillar }) {
 
       <Section bordered>
         <div className="space-y-6">
-          <h2 className="font-display text-2xl font-bold tracking-[-0.04em] text-fg">{W.otherServicesHeading}</h2>
+          <h2 className="h-display text-2xl text-fg">{W.otherServicesHeading}</h2>
           <nav aria-label={W.otherServicesHeading}>
             <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((item) => (

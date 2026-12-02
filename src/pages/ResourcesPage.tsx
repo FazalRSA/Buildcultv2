@@ -38,7 +38,7 @@ export default function ResourcesPage() {
                 GlowCard,
                 { key: magnet.id, as: "li", className: "flex" },
                 <div className="flex h-full flex-col gap-5">
-                  <h3 className="font-display text-xl font-bold tracking-[-0.04em] text-fg">
+                  <h3 className="h-display text-xl text-fg">
                     {magnet.title}
                   </h3>
                   <p className="text-[15px] leading-relaxed text-muted">

@@ -58,8 +58,7 @@ Rebuild the existing Axiom site around the new positioning:
 | Primary accent | `#00DFD8` | `cyan` (also `accent`, so older components recolour) |
 | Secondary accent | `#7928CA` | `violet` |
 
-- **Type:** headings in Space Grotesk Bold, tracking `-0.05em` (`font-display`). Body in Inter
-  (`font-sans`). Code and labels in JetBrains Mono (`font-mono`).
+- **Type:** headings in Inter at weight 900, upper case, tracking `-0.03em` (`.h-display`), as on the earlier site; the owner preferred it to Space Grotesk. Body in Inter (`font-sans`). Code and labels in JetBrains Mono (`font-mono`). Space Grotesk is kept for the wordmark only (`font-wordmark`).
 - **Violet is never text.** `#7928CA` on black is about 2.9:1. Use it only in borders and gradients.
 - **Muted text** `#888888` is for secondary lines only, at 14px or larger.
 - **Logo:** the lowercase wordmark `axiom.` in Space Grotesk Bold, white, tracking `-0.06em`, with
