@@ -9,7 +9,7 @@ export const aiProductDevelopment: Pillar = {
   hero: {
     eyebrow: 'AI product development',
     headline: 'AI inside your product, doing real work for customers',
-    lede: 'We build AI into your software product, not a chat box beside it. The feature uses your product’s own data through RAG: the model looks up the right records before it answers. It does a job your customers already pay for.',
+    lede: 'We build AI into your software product, so it does a job inside the product. The feature looks up the right records in your own data before it answers, a method called RAG. It is a job your customers already pay for.',
   },
   contrast: [
     {
@@ -40,15 +40,15 @@ export const aiProductDevelopment: Pillar = {
   ],
   deliverables: [
     {
-      title: 'RAG orchestration',
-      text: 'The lookup that finds the right passages in your data before the model answers. We build it, tune it and test it, so answers rest on your records and not on guesswork.',
+      title: 'Lookup before answering',
+      text: 'The lookup that finds the right passages in your data before the model answers. We build it, tune it and test it, so answers rest on your records.',
     },
     {
-      title: 'Vector database',
+      title: 'Search by meaning',
       text: 'We choose and set up the store that lets the model search by meaning, load your data into it, and put in place the process that keeps it current as your data changes.',
     },
     {
-      title: 'Token cost control',
+      title: 'Cost per answer, capped',
       text: 'We measure what each feature costs per call, set limits, and match the model to the task. You can see the cost beside the usage, so growth does not bring surprises.',
     },
     {
@@ -77,7 +77,7 @@ export const aiProductDevelopment: Pillar = {
   faq: [
     {
       q: 'Can our own engineers run it afterwards?',
-      a: 'Yes. An engagement starts with a stack audit of your product and data. Axiom builds alongside your engineers and trains them. From week 10 comes the 30-day sovereign handover: you own and run everything.',
+      a: 'Yes. The engagement starts with a stack audit of your product and data, and Axiom builds alongside your engineers and trains them. The 30-day sovereign handover begins in week 10, and after it you own and run everything.',
     },
     {
       q: 'Why not just add a chat assistant?',

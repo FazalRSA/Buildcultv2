@@ -38,13 +38,13 @@ export const LIBRARY: LibraryItem[] = [
     title: 'End-of-day reporting engine',
     summary:
       'Power Automate and SharePoint replaced a manual end-of-day report that took three hours. It was built in Power Automate, a Microsoft tool that links apps and runs steps for you, so it sits outside the technology filters.',
-    industries: ['Cash & Carry and Retail', 'Logistics', 'Call Centres'],
+    industries: [],
     tech: [],
     stages: [
-      'Day’s figures gathered',
-      'Power Automate builds the report',
-      'Report stored in SharePoint',
-      'Report shared with the people who need it',
+      'Figures gathered by Power Automate',
+      'Report assembled',
+      'Report saved to SharePoint',
+      'Manual 3-hour report retired',
     ],
     pillar: 'revops-gtm-automation',
   },
@@ -54,13 +54,13 @@ export const LIBRARY: LibraryItem[] = [
     title: 'Asynchronous competitor analysis',
     summary:
       'A web scraper collects competitor pages, a language model reads and compares them, and a custom Streamlit front end shows the results. Streamlit builds simple data screens in Python. The work runs in the background, so people carry on while it finishes.',
-    industries: ['Financial Services', 'Venture Studios', 'Cash & Carry and Retail'],
+    industries: [],
     tech: ['UI/UX'],
     stages: [
-      'Competitor pages queued',
-      'Web scraper collects the pages',
+      'Web scraper gathers competitor pages',
       'Language model reads and compares them',
-      'Results shown in a Streamlit screen',
+      'Results held for later',
+      'Team reads them in a Streamlit front end',
     ],
     pillar: 'ai-product-development',
   },
@@ -69,7 +69,7 @@ export const LIBRARY: LibraryItem[] = [
     kind: 'reference',
     title: 'Policy and procedures assistant',
     summary:
-      'Staff search long policy manuals, and answers vary from person to person. A RAG assistant looks up the firm’s own documents first, then answers from them and names its source. RAG is short for retrieval-augmented generation. A compliance officer approves which documents it may read.',
+      'Staff search long policy manuals, and answers vary from person to person. A RAG assistant looks up the firm’s own documents first, then answers from them and names its source. RAG is a way of making an AI tool look up your own documents before it answers. A compliance officer approves which documents it may read.',
     industries: ['Financial Services', 'Law Firms'],
     tech: ['RAG'],
     stages: [
@@ -323,7 +323,7 @@ export const RESOURCES_PAGE: {
 } = {
   eyebrow: 'Resources',
   title: 'Architecture library',
-  lede: 'Browse how this kind of work is built. Three entries are things Axiom built. The rest are reference architectures: patterns we would build for the industry shown.',
+  lede: 'Browse how this kind of work is built. Each entry is a pipeline drawn as a step-by-step diagram. Three entries are things Axiom built. The rest are reference architectures: patterns we would build for the industry shown.',
   seo: {
     title: 'Architecture library for AI and automation',
     description:
@@ -336,7 +336,7 @@ export const RESOURCES_PAGE: {
   countLabel: { one: 'architecture', other: 'architectures' },
   kindLabels: { deployment: 'Deployed', reference: 'Reference architecture' },
   tagNote:
-    'Industry tags show where a pattern applies, not who it was built for. Reference architectures are patterns we would build, not client work.',
+    'Industry tags show where a pattern applies. Reference architectures are patterns we would build, and they claim no client. A deployment with no industry tag is one whose industry we have not confirmed. RAG means the AI looks up your own documents before it answers.',
   emptyTitle: 'Nothing matches those filters',
   emptyBody: 'Try a different industry or technology, or clear the filters to see every architecture.',
   stagesLabel: 'How it runs',
@@ -348,6 +348,6 @@ export const RESOURCES_PAGE: {
     contentsLabel: 'What is inside',
     audienceLabel: 'Written for',
     submitLabel: 'Request',
-    successText: 'Request sent. The document will arrive by email.',
+    successText: 'Request sent.',
   },
 };

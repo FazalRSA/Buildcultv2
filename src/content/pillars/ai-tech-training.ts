@@ -34,7 +34,7 @@ export const aiTechTraining: Pillar = {
     },
     {
       topic: 'Academic',
-      oldWay: 'Curricula change slowly, so students often meet the tools employers use only after they graduate.',
+      oldWay: 'Curricula take time to change, so course content can lag behind the tools in use.',
       axiom: 'The academic track helps programme heads bring current tooling into the curriculum, so students practise on what employers use.',
     },
   ],
@@ -68,20 +68,20 @@ export const aiTechTraining: Pillar = {
     {
       kind: 'deployment',
       title: '100 heads of department trained at Hollywoodbets',
-      problem: 'A company can buy AI tools and still see little change if only a few people know how to use them. The skill has to sit inside each department, in its own work.',
-      build: 'Axiom trained 100 heads of department at Hollywoodbets to use AI in their own work. The training formed part of building the company’s AI department, alongside automations put into production.',
-      result: '100 heads of department trained to use AI in their own work. The people who run each area of the business have the skill to apply AI themselves.',
+      problem: 'Buying AI tools does not teach anyone to use them. The skill has to be taught on the tools and tasks people use in their own work.',
+      build: 'Axiom trained 100 heads of department at Hollywoodbets to use AI in their own work. Axiom also built the AI department there and put automations into production.',
+      result: '100 heads of department trained to use AI in their own work. A head of department is the person who runs one area of the company.',
       stack: [],
     },
   ],
   faq: [
     {
       q: 'Is the training SETA-accredited?',
-      a: 'No. Axiom’s training is not SETA-accredited and does not replace accreditation. Keep accredited courses where you need the certificate. Ours adds what they are not built to give: your own tools and procedures.',
+      a: 'No. Axiom’s training is not SETA-accredited and does not replace accreditation. Keep accredited courses where you need the certificate. Ours adds your own tools and procedures to the training.',
     },
     {
       q: 'Who is trained, and in what order?',
-      a: 'Heads of department first, then their teams, with a champion in each team. Training sits in weeks 7 to 9, after the stack audit and the prototype build, so it uses the tools your company actually runs.',
+      a: 'Heads of department first, then their teams, with a champion in each team. Training sits in weeks 7 to 9 of an engagement, and it uses the tools your company actually runs.',
     },
     {
       q: 'What does the academic track involve?',

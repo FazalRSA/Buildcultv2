@@ -9,7 +9,7 @@ export const embeddedAiGovernance: Pillar = {
   hero: {
     eyebrow: 'Your AI department, on loan',
     headline: 'Your company gets an AI department it owns',
-    lede: 'Axiom embeds in your company and acts as its AI department until you have your own. We write the rules for staff, build the first systems, train your people and hand everything over. Companies that commit to AI properly pull ahead of the ones that dabble.',
+    lede: 'Axiom embeds in your company and acts as its AI department until you have your own. We write the rules for staff, build the first systems, train your people and hand everything over.',
   },
   contrast: [
     {
@@ -20,7 +20,7 @@ export const embeddedAiGovernance: Pillar = {
     {
       topic: 'Company knowledge',
       oldWay: 'Answers about company documents live in people’s heads or in shared folders nobody can search.',
-      axiom: 'A RAG pipeline: the model answers from your own documents, which stay on your own systems.',
+      axiom: 'An AI tool looks up the passage in your own documents before it answers, and they stay on your systems.',
     },
     {
       topic: 'Oversight',
@@ -35,7 +35,7 @@ export const embeddedAiGovernance: Pillar = {
     {
       topic: 'The ending',
       oldWay: 'The consultants leave, and the company cannot run, change or explain what they built.',
-      axiom: 'Sovereign handover: you own and run everything. Over 30 days we hand each system, document and login to your people.',
+      axiom: 'Sovereign handover: over 30 days, each system, document and login passes to your people, who own and run it.',
     },
   ],
   deliverables: [
@@ -49,7 +49,7 @@ export const embeddedAiGovernance: Pillar = {
     },
     {
       title: 'Answers from your documents',
-      text: 'A RAG pipeline for internal questions. The model answers from your own policies, contracts and manuals, which stay on your own systems.',
+      text: 'An AI tool that looks up the right passage in your policies, contracts and manuals before it replies, a method called RAG. The documents stay on your own systems.',
     },
     {
       title: 'Human checkpoints',
@@ -61,15 +61,15 @@ export const embeddedAiGovernance: Pillar = {
     },
     {
       title: 'Handover pack',
-      text: 'A 30-day sovereign handover, which means you own and run everything. You receive the systems, the documents, the logins and people trained to maintain them.',
+      text: 'A written pack for your people: the systems, the documents, the logins and a runbook, a plain step-by-step guide to keeping it all running. It is handed over during the 30-day sovereign handover.',
     },
   ],
   caseStudies: [
     {
       kind: 'deployment',
       title: 'Hollywoodbets: building the AI department',
-      problem: 'Hollywoodbets needed an AI department, not a pilot in one team. AI had to reach the heads of department and the work they run, and automations had to run in production.',
-      build: 'Axiom built the AI department inside the company. We trained 100 heads of department to use AI in their own work, and we put automations into production.',
+      problem: 'Hollywoodbets needed an AI department: a team that decides how a company uses AI, builds its systems and trains its staff.',
+      build: 'Axiom built the AI department. We trained 100 heads of department to use AI in their own work and put automations into production.',
       result: 'Hollywoodbets has an AI department, 100 heads of department trained to use AI in their own work, and automations running in production.',
       stack: [],
     },
@@ -77,19 +77,19 @@ export const embeddedAiGovernance: Pillar = {
   faq: [
     {
       q: 'Who owns it at the end?',
-      a: 'You do. Over a 30-day sovereign handover, the systems, documents and logins pass to your people, who we have trained to run them. Nothing depends on Axiom staying on.',
+      a: 'You do. Over a 30-day sovereign handover, the systems, documents and logins pass to your people, who we have trained to run them. After the 30-day handover, nothing depends on Axiom.',
     },
     {
       q: 'What happens to our data?',
-      a: 'The RAG pipeline answers from your own documents, which stay on your own systems. The AI policy we write also sets what staff may and may not put into any tool. We settle the detail in the stack audit.',
+      a: 'The tool that answers from your documents keeps them on your own systems. The AI policy we write also sets what staff may and may not put into any tool. We settle the detail in the stack audit.',
     },
     {
       q: 'Do we need to replace our systems?',
-      a: 'No. We start with a stack audit of what you already run and build around it. The aim is for your current systems to work with AI, not to be swapped out for new ones.',
+      a: 'No. We start with a stack audit of what you already run and build around it, so your current systems work with AI and stay in place.',
     },
     {
       q: 'How does it start?',
-      a: 'With a stack audit in weeks 1 and 2: we map your tools, your data rules and where AI would help most. We ask for an executive sponsor on your side. We then build, train your teams and finish with the 30-day handover.',
+      a: 'With a stack audit: a first look at the tools you run, how your data is handled and where AI would help most. If you go ahead, weeks 1 to 2 are discovery, then we build, train your teams and finish with the 30-day handover. We ask for an executive sponsor on your side.',
     },
   ],
   seo: {

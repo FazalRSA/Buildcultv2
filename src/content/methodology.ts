@@ -13,7 +13,7 @@ export const METHODOLOGY_PAGE: {
 } = {
   eyebrow: 'Methodology',
   title: 'Four phases, then we leave',
-  lede: 'Every engagement runs in the same four phases. You can see what we do, what you hold at the end of each phase, and the point where your own people take over.',
+  lede: 'An engagement runs in four phases. Recruitment in phase four is optional. You can see what we do, what you hold at the end of each phase, and the point where your own people take over. Before week 1 comes the stack audit: a first look that tells us both whether to go ahead.',
   seo: {
     title: 'How an Axiom engagement runs, week by week',
     description:
@@ -30,7 +30,7 @@ export const METHODOLOGY_PAGE: {
     },
     {
       title: 'You own everything we build',
-      text: 'Documents, pipelines, accounts and code belong to you from the day they are made.',
+      text: 'Documents, pipelines, accounts and code are yours from the day they are made. The handover moves the running of them to your people.',
     },
     {
       title: 'Nothing ships without a written baseline',
@@ -59,19 +59,19 @@ export const PHASES: Phase[] = [
   },
   {
     weeks: 'Weeks 3–6',
-    name: 'Prototype, modernise and write the approval rules',
+    name: 'Build, modernise and write the approval rules',
     summary:
-      'We build working pipelines in n8n, a tool that connects your systems and moves data between them. We modernise the screens people use, and write HITL SOPs: written procedures that say where a person must approve what the system does.',
+      'We build working pipelines in n8n, a tool that connects your systems and moves data between them. We rebuild the screens people use. We also write approval procedures: written steps saying where a person must approve what the system does.',
     activities: [
       'Build working pipelines in n8n and test them on real cases',
       'Rebuild the screens that slow people down',
-      'Write the HITL SOPs with the people who will follow them',
+      'Write the approval procedures with the people who will follow them',
       'Track each change against its written baseline',
     ],
     outputs: [
       'Working pipelines your team can watch running',
       'Modernised screens for the processes we agreed',
-      'A set of written HITL SOPs',
+      'A set of written approval procedures',
     ],
   },
   {
@@ -87,7 +87,7 @@ export const PHASES: Phase[] = [
     ],
     outputs: [
       'Trained staff in each affected department',
-      'SOPs updated with what staff learned',
+      'Approval procedures updated with what staff learned',
       'Named staff who can train new joiners',
     ],
   },
@@ -95,7 +95,7 @@ export const PHASES: Phase[] = [
     weeks: 'Week 10+',
     name: 'Recruitment and the 30-day handover',
     summary:
-      'We help you hire the technical people who will run the systems, then hand over. In the sovereign handover, your own people run everything. Axiom stays on call for 30 days, then leaves.',
+      'Where you choose to recruit, we help you hire the technical people who will run the systems, alongside the handover from week 10. In the sovereign handover, your own people run everything. Axiom stays on call for 30 days, then leaves.',
     activities: [
       'Write role descriptions and interview rubrics for technical roles',
       'Source and vet candidates for those roles',
@@ -104,7 +104,7 @@ export const PHASES: Phase[] = [
     ],
     outputs: [
       'Hired technical roles, where you chose to recruit',
-      'Full ownership of every pipeline, document and account',
+      'Every pipeline, document and account handed over, with your people running it',
       'A written runbook your team can follow',
     ],
   },
@@ -201,7 +201,7 @@ export const INTAKE: {
   detailsHeading: 'Your details',
   bookLabel: 'Choose a time',
   requestLabel: 'Request a stack audit',
-  requestSent: 'Your request has been sent to Axiom, and we will reply to your work email.',
+  requestSent: 'Your request has been sent to Axiom.',
   restartLabel: 'Change my answers',
 };
 

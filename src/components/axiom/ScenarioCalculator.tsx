@@ -20,11 +20,11 @@ export default function ScenarioCalculator({ title, blurb, defaults }: ScenarioC
   const prefix = useId();
 
   return (
-    <section aria-labelledby={headingId} className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 border-t-2 border-white/15 pt-14">
-      <div className="space-y-8">
+    <section aria-labelledby={headingId} className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
+      <div className="min-w-0 space-y-8">
         <div className="space-y-3">
-          <h2 id={headingId} className="font-sans font-black uppercase tracking-tight text-2xl sm:text-3xl">{title}</h2>
-          <p className="text-white/70 leading-relaxed">{blurb}</p>
+          <h2 id={headingId} className="h-display text-3xl text-fg sm:text-4xl">{title}</h2>
+          <p className="max-w-[60ch] leading-relaxed text-muted">{blurb}</p>
         </div>
         <Slider id={`${prefix}-seats`} label="Seats in scope" hint="People doing this work today." value={input.seats} min={1} max={500} step={1} display={String(input.seats)} onChange={set('seats')} />
         <Slider id={`${prefix}-cost`} label="Fully loaded cost per seat (ZAR, monthly)" hint="Salary, benefits, premises and management. Replace the default with your own figure." value={input.costPerSeatZAR} min={5000} max={150000} step={1000} display={zar.format(input.costPerSeatZAR)} onChange={set('costPerSeatZAR')} />
@@ -34,18 +34,18 @@ export default function ScenarioCalculator({ title, blurb, defaults }: ScenarioC
         <Slider id={`${prefix}-ai`} label="Agent cost per minute (USD)" hint="All-in cost of an AI agent per minute. Vendor prices vary." value={input.aiCostPerMinuteUSD} min={0} max={1} step={0.01} display={`$${input.aiCostPerMinuteUSD.toFixed(2)}`} onChange={set('aiCostPerMinuteUSD')} />
         <Slider id={`${prefix}-fx`} label="Exchange rate (ZAR per USD)" hint="An assumption used to convert agent costs into rand. Update it to the current rate." value={input.zarPerUSD} min={10} max={30} step={0.1} display={input.zarPerUSD.toFixed(1)} onChange={set('zarPerUSD')} />
       </div>
-      <div className="bg-[#0a0a0a] border-2 border-white p-6 sm:p-8 space-y-6 self-start">
-        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent">Projected, per month</p>
+      <div className="min-w-0 space-y-6 self-start rounded-xl border border-line bg-card p-6 sm:p-8 lg:sticky lg:top-24">
+        <p className="eyebrow">Projected, per month</p>
         <dl className="space-y-4">
-          <div className="flex justify-between gap-4"><dt className="text-white/70">Today</dt><dd className="font-mono font-bold">{zar.format(result.baselineMonthlyZAR)}</dd></div>
-          <div className="flex justify-between gap-4"><dt className="text-white/70">People kept</dt><dd className="font-mono font-bold">{zar.format(result.residualHumanMonthlyZAR)}</dd></div>
-          <div className="flex justify-between gap-4"><dt className="text-white/70">Agents</dt><dd className="font-mono font-bold">{zar.format(result.aiMonthlyZAR)}</dd></div>
-          <div className="flex justify-between gap-4 border-t border-white/20 pt-4"><dt className="font-bold">Net saving</dt><dd className="font-mono font-black text-accent">{zar.format(result.netMonthlySavingsZAR)}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="text-muted">Today</dt><dd className="font-mono text-fg">{zar.format(result.baselineMonthlyZAR)}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="text-muted">People kept</dt><dd className="font-mono text-fg">{zar.format(result.residualHumanMonthlyZAR)}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="text-muted">Agents</dt><dd className="font-mono text-fg">{zar.format(result.aiMonthlyZAR)}</dd></div>
+          <div className="flex items-baseline justify-between gap-4 border-t border-line pt-4"><dt className="font-medium text-fg">Net saving</dt><dd className="font-mono text-2xl font-bold text-cyan">{zar.format(result.netMonthlySavingsZAR)}</dd></div>
         </dl>
-        <p className="text-white/75">
+        <p className="leading-relaxed text-fg">
           {percent.format(result.savingsRate)} saving, {result.meetsOneThirdGuarantee ? 'which clears' : 'which is below'} the one-third threshold of {percent.format(ONE_THIRD)}.
         </p>
-        <p className="text-xs text-white/50 leading-relaxed">Projections, not promises. Savings are certified against a baseline you sign off.</p>
+        <p className="text-sm leading-relaxed text-muted">Projections, not promises. Savings are certified against a baseline you sign off.</p>
       </div>
     </section>
   );

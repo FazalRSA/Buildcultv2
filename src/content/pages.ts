@@ -52,7 +52,7 @@ export const SERVICE_PAGE_WORDS: ServicePageWords = {
   oldWayLabel: 'The usual way',
   axiomLabel: 'With Axiom',
   deliverablesHeading: 'What you get',
-  caseStudyHeading: 'In practice',
+  caseStudyHeading: 'The work',
   deploymentLabel: 'Deployment',
   workedExampleLabel: 'Worked example',
   workedExampleNote:
@@ -65,7 +65,7 @@ export const SERVICE_PAGE_WORDS: ServicePageWords = {
   faqHeading: 'Questions we are asked',
   ctaHeading: 'Start with a stack audit',
   ctaBody:
-    'We look at what you pay for, how it connects and where the money leaks. You get a clear view of what to fix first.',
+    'You receive a written list of what you pay for, where staff retype data and where AI is used without rules, ranked by what to fix first.',
   ctaLabel: 'Book a Stack Audit',
   otherServicesHeading: 'Other services',
 };
@@ -91,11 +91,11 @@ export const CONTACT_PAGE: ContactPage = {
   },
   emailLabel: 'Email us',
   noEmail: 'Our email address is being set up. Please check back soon.',
-  auditPrompt: 'Want a first look at your systems and where money leaks?',
+  auditPrompt: 'For a first look at your systems and where money leaks, book a stack audit.',
   auditLabel: 'Book a Stack Audit',
   formHeading: 'Send us a message',
   submitLabel: 'Send message',
-  successText: 'Thank you. We have your message and will reply by email.',
+  successText: 'Thank you. Your message has been sent.',
 };
 
 export interface ClientLoginPage extends PageIntro {
@@ -111,18 +111,18 @@ export const CLIENT_LOGIN_PAGE: ClientLoginPage = {
   seo: {
     title: 'Client login: Axiom Operations',
     description:
-      'Axiom Operations clients reach their dashboards through the link in their engagement documents. Contact us if you cannot find yours or need help.',
+      'Client login for Axiom Operations. There is no public sign-in yet. Contact us if you work with Axiom and need help with anything.',
   },
   portalLabel: 'Go to your dashboard',
   noPortal:
-    'There is no public sign-in yet. Clients reach their dashboards through the link in their engagement documents.',
-  helpLabel: 'Cannot find your link? Contact us',
+    'There is no public sign-in yet. If you work with Axiom and need access to something, contact us.',
+  helpLabel: 'Need help? Contact us',
 };
 
 export const CALCULATORS_PAGE: PageIntro = {
   eyebrow: 'Calculators',
-  title: 'What it costs now, and with agents',
-  lede: 'Change the inputs to match your operation. The people you keep and the agents you add are both counted. The starting figures are assumptions, so replace them with your own.',
+  title: 'What it costs now, and with AI doing part of the work',
+  lede: 'Change the inputs to match your operation. The people you keep and the AI tools you add are both counted. The starting figures are assumptions, so replace them with your own.',
   seo: {
     title: 'Calculators: what your operation costs with AI',
     description:

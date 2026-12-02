@@ -9,7 +9,7 @@ export const revopsGtmAutomation: Pillar = {
   hero: {
     eyebrow: 'RevOps and go-to-market',
     headline: 'Your tools share data, so nobody retypes it',
-    lede: 'Sales, marketing and product tools rarely share data, so people build reports by hand. Axiom connects them through small, replaceable links built in n8n, Make or Power Automate, so the numbers arrive on their own and a vendor change breaks one link, not everything.',
+    lede: 'Sales, marketing and product tools rarely share data, so people build reports by hand. Axiom connects them with small, replaceable links, built in tools such as n8n, Make or Power Automate. The numbers arrive on their own, and a vendor change breaks one link.',
   },
   contrast: [
     {
@@ -24,8 +24,8 @@ export const revopsGtmAutomation: Pillar = {
     },
     {
       topic: 'Supplier paperwork',
-      oldWay: 'Price lists and order confirmations arrive as PDFs over WhatsApp and email, and a buyer retypes them.',
-      axiom: 'A Phantom API catches those PDFs, reads them and passes the figures to purchasing without retyping.',
+      oldWay: 'Supplier PDFs arrive over WhatsApp and email, and the suppliers offer no API to connect to.',
+      axiom: 'A Phantom API catches those PDFs, reads them and automates purchasing.',
     },
     {
       topic: 'Documentation',
@@ -45,7 +45,7 @@ export const revopsGtmAutomation: Pillar = {
     },
     {
       title: 'Decoupled links',
-      text: 'Decoupled means each tool connects through a small, replaceable link, built in n8n, Make or Power Automate, not one giant integration. If a vendor changes, you replace one link.',
+      text: 'Decoupled means each tool connects through a small, replaceable link, built in n8n, Make or Power Automate. If a vendor changes, you replace one link.',
     },
     {
       title: 'Automatic reporting',
@@ -61,14 +61,14 @@ export const revopsGtmAutomation: Pillar = {
     },
     {
       title: 'Handover and training',
-      text: 'Documented workflows, plus training for the people who will maintain them. In the 30-day sovereign handover you own and run every link.',
+      text: 'Documented workflows, plus training for the people who will maintain them. In the 30-day sovereign handover the links pass to those people.',
     },
   ],
   caseStudies: [
     {
       kind: 'deployment',
       title: 'Autonomous supply chain: the Phantom API',
-      problem: 'High-volume Cash & Carry retailers receive supplier price lists and order confirmations as PDFs over WhatsApp and email. Suppliers have no API, so purchasing depends on people reading and retyping them.',
+      problem: 'High-volume Cash & Carry retailers receive supplier PDFs over WhatsApp and email. Suppliers have no API, which is the way software normally passes information to other software.',
       build: 'Axiom built a phantom API. n8n intercepts the PDFs as they arrive, and OCR, software that reads text in documents, pulls out the figures. Together they automate purchasing.',
       result: 'Purchasing for high-volume Cash & Carry retailers is automated. It is called a phantom API because the suppliers have no API at all.',
       stack: ['n8n', 'OCR'],
@@ -76,28 +76,28 @@ export const revopsGtmAutomation: Pillar = {
     {
       kind: 'deployment',
       title: 'End-of-Day Reporting Engine',
-      problem: 'The end-of-day report was a 3-hour manual report. Someone had to gather the figures and assemble them by hand, and the work came back every time the report was due.',
-      build: 'Axiom built the End-of-Day Reporting Engine using Power Automate, Microsoft’s tool for moving data between systems, and SharePoint, so the report is produced by the tools rather than by a person.',
-      result: 'The 3-hour manual report was replaced by the End-of-Day Reporting Engine, so the people who used to build it by hand can spend that time on other work.',
+      problem: 'The end-of-day report was a manual job that took 3 hours. An end-of-day report sums up the day’s figures for the business, and a manual one is put together by hand.',
+      build: 'Axiom built the End-of-Day Reporting Engine with Power Automate, Microsoft’s tool for linking apps and running steps for you, and SharePoint, where Microsoft keeps shared files.',
+      result: 'The 3-hour manual report was replaced by the End-of-Day Reporting Engine, built with Power Automate and SharePoint. The report that took 3 hours by hand now comes from that engine.',
       stack: ['Power Automate', 'SharePoint'],
     },
   ],
   faq: [
     {
       q: 'Do we need to replace our systems?',
-      a: 'No. We connect the tools you already run through small links and leave them in place. If you later swap one tool, you replace one link, not the whole arrangement.',
+      a: 'No. We connect the tools you already run through small links and leave them in place. If you later swap one tool, you replace one link and the rest carry on.',
     },
     {
       q: 'Who owns it at the end?',
-      a: 'You do. Everything is documented and passes to your own people in a 30-day sovereign handover, which means you own and run all of it. Nothing depends on Axiom staying on.',
+      a: 'You do. Everything is documented and passes to your own people in a 30-day sovereign handover, which means you own and run all of it. After the 30-day handover, nothing depends on Axiom.',
     },
     {
       q: 'What happens to our data?',
-      a: 'Your data stays in the systems that already hold it. The links only move it between them. We set out exactly what moves where during the stack audit, before anything is built.',
+      a: 'We agree in writing what data moves where, and who can see it, before anything is built. The stack audit settles the detail, including which of the tools run in the cloud.',
     },
     {
       q: 'How does it start?',
-      a: 'With a stack audit in the first two weeks. We map your tools and where people retype data, then prototype the first pipelines in n8n from weeks 3 to 6. We ask for an executive sponsor on your side.',
+      a: 'With a stack audit: we map your tools and where people retype data. If you go ahead, discovery runs in weeks 1 to 2 and we prototype the first pipelines in n8n, a tool that connects systems, from weeks 3 to 6. We ask for an executive sponsor on your side.',
     },
   ],
   seo: {

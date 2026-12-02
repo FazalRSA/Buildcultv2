@@ -15,16 +15,16 @@ export const aiRecruitingChangeManagement: Pillar = {
     {
       topic: 'The vacancy',
       oldWay: 'HR writes a generic vacancy asking for an AI expert, and nobody who wrote it has built an AI team.',
-      axiom: 'Axiom writes the role from the work to be done, drawing on experience of building these teams.',
+      axiom: 'Axiom writes the role from the work your company needs done.',
     },
     {
       topic: 'The interview',
       oldWay: 'Interviewers who cannot judge the work hire whoever talks about AI most convincingly.',
-      axiom: 'A technical rubric, a scoring sheet of practical tasks, tests the work instead of the talk.',
+      axiom: 'A technical rubric, a scoring sheet of practical tasks, tests the work itself.',
     },
     {
       topic: 'Sourcing',
-      oldWay: 'The vacancy goes to a general job board, and an agency forwards whatever CVs mention AI.',
+      oldWay: 'The vacancy goes to a general job board, and the shortlist is whoever happens to apply.',
       axiom: 'Axiom sources and vets permanent Heads of AI and Automation Engineers before you meet them.',
     },
     {
@@ -41,11 +41,11 @@ export const aiRecruitingChangeManagement: Pillar = {
   deliverables: [
     {
       title: 'Role definition',
-      text: 'A written role for a Head of AI or an Automation Engineer, built from the work your company needs done, not a list of buzzwords. HR and the hiring manager sign it off together.',
+      text: 'A written role for a Head of AI or an Automation Engineer, built from the work your company needs done and the tasks the person will own. HR and the hiring manager sign it off.',
     },
     {
       title: 'Technical interview rubric',
-      text: 'A scoring sheet of practical tasks, so the interview tests the work and not the talk. Your interviewers get the tasks, a picture of a good answer and a way to score it.',
+      text: 'A scoring sheet of practical tasks, so the interview tests the work. Your interviewers get the tasks, a picture of a good answer and a way to score it.',
     },
     {
       title: 'Sourcing and vetting',
@@ -61,7 +61,7 @@ export const aiRecruitingChangeManagement: Pillar = {
     },
     {
       title: 'Hiring guide for HR',
-      text: 'A short guide for your HR team on recruiting for AI roles, so the next hire starts from a tested role and rubric and not from a blank vacancy template.',
+      text: 'A short guide for your HR team on recruiting for AI roles, so the next hire starts from a tested role and rubric.',
     },
   ],
   caseStudies: [
@@ -77,7 +77,7 @@ export const aiRecruitingChangeManagement: Pillar = {
   faq: [
     {
       q: 'Do you place permanent staff or contractors?',
-      a: 'Permanent. Axiom sources and vets permanent Heads of AI and Automation Engineers. Recruitment starts from week 10, after the stack audit and the build, so the role is written around what your company actually needs.',
+      a: 'Permanent. Axiom sources and vets permanent Heads of AI and Automation Engineers. Recruitment, where you choose it, runs alongside from week 10, so the role is written around the work your company needs done.',
     },
     {
       q: 'Why does our interview need a rubric?',

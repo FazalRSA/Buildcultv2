@@ -9,7 +9,7 @@ export const uiUxFrictionOverhaul: Pillar = {
   hero: {
     eyebrow: 'UI/UX and friction',
     headline: 'Find where users give up, then fix it',
-    lede: 'Axiom watches how real people use your product, through session recordings and funnels, to find the exact steps where they give up. Then we modernise the old interface and rebuild onboarding so new users reach value. You keep the findings and the designs.',
+    lede: 'Axiom watches how real people use your product. Session recordings show what they do on screen, and funnels count how many people reach each step. We use tools such as Hotjar and LogRocket to find the exact steps where people give up. Then we modernise the old interface and rebuild onboarding.',
   },
   contrast: [
     {
@@ -61,7 +61,7 @@ export const uiUxFrictionOverhaul: Pillar = {
     },
     {
       title: 'Design and handover pack',
-      text: 'The designs, the reusable screen parts and the measurement set-up, documented and handed to your team in the 30-day sovereign handover, so you own and run them.',
+      text: 'The designs, the reusable screen parts and the measurement set-up, documented and handed to your team in the 30-day sovereign handover.',
     },
   ],
   caseStudies: [
@@ -77,11 +77,11 @@ export const uiUxFrictionOverhaul: Pillar = {
   faq: [
     {
       q: 'How does it start?',
-      a: 'With a stack audit. In the first two weeks we map your product and the tools around it, and set up recordings and funnels so we watch real usage before changing anything. We ask for an executive sponsor.',
+      a: 'With a stack audit of your product and the tools around it. If you go ahead, weeks 1 to 2 set up recordings and funnels, so we watch real usage before changing anything. We ask for an executive sponsor.',
     },
     {
       q: 'Do we need to replace our product?',
-      a: 'No. We modernise the interface you have, screen by screen, and build onboarding on top of it. The aim is a better version of your product, not a rebuild from nothing.',
+      a: 'No. We modernise the interface you have, screen by screen, and build onboarding on top of it, starting with the screens where recordings show the most people leaving.',
     },
     {
       q: 'What happens to our users’ data?',

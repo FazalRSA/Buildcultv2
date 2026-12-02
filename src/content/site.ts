@@ -35,7 +35,7 @@ const SERVICES_MENU: NavLinkItem[] = [
 const RESOURCES_MENU: NavLinkItem[] = [
   { label: 'Architecture library', to: '/resources', description: 'Pipelines we have built and patterns we would build.' },
   { label: 'Blueprints', to: '/resources#blueprints', description: 'Three documents you can request by email.' },
-  { label: 'Deployments', to: '/deployments', description: 'The systems Axiom has put into production.' },
+  { label: 'Deployments', to: '/deployments', description: 'The systems Axiom has built.' },
   { label: 'Calculators', to: '/calculators', description: 'Work out what a manual process costs you.' },
 ];
 

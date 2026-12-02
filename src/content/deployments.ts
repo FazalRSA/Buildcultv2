@@ -7,15 +7,15 @@ export const DEPLOYMENTS: Deployment[] = [
   {
     id: 'end-of-day-reporting',
     title: 'End-of-Day Reporting Engine',
-    before: 'A person spent 3 hours every day building the end-of-day report by hand.',
-    how: 'The report now builds itself. Microsoft Power Automate collects the numbers and SharePoint holds the finished report where the team can read it.',
+    before: 'The end-of-day report was a manual job that took 3 hours.',
+    how: 'Power Automate and SharePoint replaced the manual report. Power Automate is the Microsoft tool for linking apps and running steps for you. SharePoint is where Microsoft keeps shared files.',
     stack: ['Power Automate', 'SharePoint'],
     pillar: 'revops-gtm-automation',
   },
   {
     id: 'competitor-analysis',
     title: 'Asynchronous Competitor Analysis',
-    before: 'Watching what competitors do meant someone checking their sites by hand.',
+    before: 'Checking competitors page by page takes time, and it waits until someone is free.',
     how: 'A web scraper reads competitor sites in the background. A language model reads what it finds and writes it up, and the answer waits in a custom front end built with Streamlit.',
     stack: ['Web scraper', 'Language model', 'Streamlit'],
     pillar: 'ai-product-development',
@@ -23,8 +23,8 @@ export const DEPLOYMENTS: Deployment[] = [
   {
     id: 'phantom-api',
     title: 'Autonomous Supply Chain (the "Phantom API")',
-    before: 'Suppliers send price lists and orders as PDFs on WhatsApp and email, and someone has to retype them.',
-    how: 'We call it a Phantom API because the suppliers have no API of their own. The tool n8n catches each PDF as it arrives, and OCR (software that reads text from a picture or scan) reads it. Purchasing then runs without retyping. It was built for high-volume Cash & Carry retailers.',
+    before: 'Suppliers send PDFs by WhatsApp and email.',
+    how: 'We call it a Phantom API because the suppliers have no API of their own. The tool n8n catches each PDF as it arrives, and OCR (software that reads text from a picture or scan) reads it. Purchasing is then automated. It was built for high-volume Cash & Carry retailers.',
     stack: ['n8n', 'OCR', 'WhatsApp', 'Email'],
     pillar: 'revops-gtm-automation',
   },
@@ -61,9 +61,9 @@ export interface DeploymentsPage {
 export const DEPLOYMENTS_PAGE: DeploymentsPage = {
   eyebrow: 'Deployments',
   title: 'What we have built',
-  lede: 'Three systems we built and run in production, and the AI department we built at Hollywoodbets. Each one started with a piece of work that people were doing by hand.',
+  lede: 'Three systems we built, and the AI department we built at Hollywoodbets.',
   seo: {
-    title: 'Deployments: AI systems built and in production',
+    title: 'Deployments: AI systems we have built',
     description:
       'Three AI and automation systems Axiom Operations has built, plus the AI department we built at Hollywoodbets, with the tools behind each one.',
   },
