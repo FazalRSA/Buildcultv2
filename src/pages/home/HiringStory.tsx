@@ -11,7 +11,7 @@ export function HiringStory() {
         {HIRING.steps.map((step, index) => (
           <li key={step.name} className="space-y-3 rounded-xl border border-line bg-black p-6">
             <p aria-hidden="true" className="font-mono text-sm text-cyan">
-              Step {index + 1}
+              {String(index + 1).padStart(2, '0')}
             </p>
             <h3 className="h-display text-balance text-xl text-fg">{step.name}</h3>
             <p className="leading-relaxed text-muted">{step.text}</p>
