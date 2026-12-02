@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import IsoShapes from './IsoShapes';
 import { SERVICES } from '../../content/axiom';
 import { CLOSING, EVERYWHERE, FAQ, HIRING, INDUSTRIES, MISTAKES, PROOF, STEPS } from '../../content/home';
 
@@ -32,9 +33,12 @@ export function HowWeWork() {
   return (
     <section id="how" aria-labelledby="how-heading" className="py-20 sm:py-28 scroll-mt-24">
       <div className={`${wrap} space-y-12`}>
-        <div className="space-y-4 max-w-3xl">
-          <p className={eyebrow}>How we work</p>
-          <h2 id="how-heading" className={h2}>We embed in your company and build AI from the ground up.</h2>
+        <div className="flex items-end justify-between gap-10">
+          <div className="space-y-4 max-w-3xl">
+            <p className={eyebrow}>How we work</p>
+            <h2 id="how-heading" className={h2}>We embed in your company and build AI from the ground up.</h2>
+          </div>
+          <IsoShapes shape="stairs" className="hidden lg:block w-56 shrink-0" />
         </div>
         <ol className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-px bg-white/15 border border-white/15">
           {STEPS.map((step, i) => (
@@ -81,10 +85,13 @@ export function Industries() {
   return (
     <section aria-labelledby="industries-heading" className="py-20 sm:py-28">
       <div className={`${wrap} space-y-12`}>
-        <div className="space-y-4 max-w-3xl">
-          <p className={eyebrow}>{INDUSTRIES.eyebrow}</p>
-          <h2 id="industries-heading" className={h2}>{INDUSTRIES.headline}</h2>
-          <p className="text-white/80 text-base sm:text-lg leading-relaxed">{INDUSTRIES.intro}</p>
+        <div className="flex items-end justify-between gap-10">
+          <div className="space-y-4 max-w-3xl">
+            <p className={eyebrow}>{INDUSTRIES.eyebrow}</p>
+            <h2 id="industries-heading" className={h2}>{INDUSTRIES.headline}</h2>
+            <p className="text-white/80 text-base sm:text-lg leading-relaxed">{INDUSTRIES.intro}</p>
+          </div>
+          <IsoShapes shape="ring" className="hidden lg:block w-48 shrink-0" />
         </div>
         <ul className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 border-l border-t border-white/15">
           {all.map((name) => (
@@ -102,9 +109,12 @@ export function Mistakes() {
   return (
     <section aria-labelledby="mistakes-heading" className="py-20 sm:py-28">
       <div className={`${wrap} space-y-12`}>
-        <div className="space-y-4 max-w-3xl">
-          <p className={eyebrow}>{MISTAKES.eyebrow}</p>
-          <h2 id="mistakes-heading" className={h2}>{MISTAKES.headline}</h2>
+        <div className="flex items-end justify-between gap-10">
+          <div className="space-y-4 max-w-3xl">
+            <p className={eyebrow}>{MISTAKES.eyebrow}</p>
+            <h2 id="mistakes-heading" className={h2}>{MISTAKES.headline}</h2>
+          </div>
+          <IsoShapes shape="tower" className="hidden lg:block w-40 shrink-0" />
         </div>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {MISTAKES.items.map((item) => (
@@ -155,6 +165,7 @@ export function Everywhere() {
         <div className="space-y-4">
           <p className={eyebrow}>{EVERYWHERE.eyebrow}</p>
           <h2 id="everywhere-heading" className={h2}>{EVERYWHERE.headline}</h2>
+          <IsoShapes shape="field" className="w-56 sm:w-72 pt-8" />
         </div>
         <div className="space-y-5 text-white/80 text-base sm:text-lg leading-relaxed">
           {EVERYWHERE.paragraphs.map((text) => (
