@@ -14,11 +14,11 @@ function renderAt(path: string) {
 describe('App routing', () => {
   it('renders the Axiom homepage at "/"', () => {
     renderAt('/');
-    expect(screen.getByRole('heading', { level: 1, name: /autonomous operations/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /companies that use AI/i })).toBeInTheDocument();
   });
 
   it('falls back to the homepage for unknown routes', () => {
     renderAt('/some/non-existent-route');
-    expect(screen.getByRole('heading', { level: 1, name: /autonomous operations/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /companies that use AI/i })).toBeInTheDocument();
   });
 });
