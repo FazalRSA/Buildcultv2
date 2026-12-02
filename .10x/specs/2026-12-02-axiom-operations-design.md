@@ -50,7 +50,7 @@ Rebuild the existing Axiom site around the new positioning:
 
 | Token | Value | Tailwind name |
 | --- | --- | --- |
-| Base background | `#000000` | `base` |
+| Base background | `#000000` | `black` (Tailwind's own; a `base` colour token would collide with the `text-base` font size) |
 | Card background | `#0A0A0A` | `card` |
 | Border | `#333333` | `line` |
 | Primary text | `#EDEDED` | `fg` |

@@ -23,7 +23,7 @@ describe('IsoShapes', () => {
   });
 
   it('draws farther and lower cubes first, so nearer ones cover them', () => {
-    const order = drawOrder([[1, 1, 0, 'bone'], [0, 0, 1, 'teal'], [0, 0, 0, 'teal']]);
+    const order = drawOrder([[1, 1, 0, 'grey'], [0, 0, 1, 'violet'], [0, 0, 0, 'violet']]);
     expect(order.map(([x, y, z]) => `${x}${y}${z}`)).toEqual(['000', '001', '110']);
   });
 

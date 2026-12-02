@@ -1,16 +1,16 @@
 /**
  * Abstract isometric shapes, drawn as vector cubes. Decoration only: hidden from assistive
- * technology, no text. Colours are the brand orange, a teal opposite it, and a warm off-white,
- * each as a light top face and two darker sides so the blocks read as solid on the black ground.
+ * technology, no text. Colours are cyan, violet and a neutral grey, each as a light top face and two
+ * darker sides so the blocks read as solid on the black ground.
  */
-type Hue = 'orange' | 'teal' | 'bone';
+export type Hue = 'cyan' | 'violet' | 'grey';
 /** One cube: grid position x, y, height level z, and its colour. */
 type Cube = [number, number, number, Hue];
 
 const FACES: Record<Hue, { top: string; left: string; right: string }> = {
-  orange: { top: '#ff3200', left: '#b82400', right: '#701600' },
-  teal: { top: '#2bb5a8', left: '#12786f', right: '#0a4a45' },
-  bone: { top: '#ece6dc', left: '#a39d92', right: '#5f5a52' },
+  cyan: { top: '#00DFD8', left: '#00928d', right: '#005a57' },
+  violet: { top: '#7928CA', left: '#561d90', right: '#361259' },
+  grey: { top: '#EDEDED', left: '#888888', right: '#333333' },
 };
 
 const HALF_W = 24;
@@ -20,29 +20,29 @@ const HEIGHT = 24;
 export const SHAPES = {
   /** Steps climbing to the right. */
   stairs: [
-    [0, 2, 0, 'bone'], [1, 2, 0, 'bone'], [2, 2, 0, 'teal'],
-    [1, 1, 0, 'bone'], [1, 1, 1, 'bone'], [2, 1, 0, 'teal'], [2, 1, 1, 'teal'],
-    [2, 0, 0, 'orange'], [2, 0, 1, 'orange'], [2, 0, 2, 'orange'],
+    [0, 2, 0, 'grey'], [1, 2, 0, 'grey'], [2, 2, 0, 'violet'],
+    [1, 1, 0, 'grey'], [1, 1, 1, 'grey'], [2, 1, 0, 'violet'], [2, 1, 1, 'violet'],
+    [2, 0, 0, 'cyan'], [2, 0, 1, 'cyan'], [2, 0, 2, 'cyan'],
   ],
   /** A tall block with two lower ones beside it. */
   tower: [
-    [0, 0, 0, 'teal'], [0, 0, 1, 'teal'], [0, 0, 2, 'teal'], [0, 0, 3, 'orange'],
-    [1, 0, 0, 'bone'], [1, 0, 1, 'bone'],
-    [0, 1, 0, 'bone'],
-    [2, 1, 0, 'orange'],
+    [0, 0, 0, 'violet'], [0, 0, 1, 'violet'], [0, 0, 2, 'violet'], [0, 0, 3, 'cyan'],
+    [1, 0, 0, 'grey'], [1, 0, 1, 'grey'],
+    [0, 1, 0, 'grey'],
+    [2, 1, 0, 'cyan'],
   ],
   /** Loose blocks on a floor, some stacked. */
   field: [
-    [0, 0, 0, 'bone'], [2, 0, 0, 'teal'], [2, 0, 1, 'teal'],
-    [1, 1, 0, 'orange'], [3, 1, 0, 'bone'],
-    [0, 2, 0, 'teal'], [2, 2, 0, 'bone'], [2, 2, 1, 'orange'],
-    [3, 3, 0, 'teal'],
+    [0, 0, 0, 'grey'], [2, 0, 0, 'violet'], [2, 0, 1, 'violet'],
+    [1, 1, 0, 'cyan'], [3, 1, 0, 'grey'],
+    [0, 2, 0, 'violet'], [2, 2, 0, 'grey'], [2, 2, 1, 'cyan'],
+    [3, 3, 0, 'violet'],
   ],
   /** A ring of blocks round an empty centre. */
   ring: [
-    [0, 0, 0, 'bone'], [1, 0, 0, 'teal'], [2, 0, 0, 'bone'],
-    [0, 1, 0, 'orange'], [2, 1, 0, 'orange'], [2, 1, 1, 'orange'],
-    [0, 2, 0, 'bone'], [0, 2, 1, 'teal'], [1, 2, 0, 'teal'], [2, 2, 0, 'bone'],
+    [0, 0, 0, 'grey'], [1, 0, 0, 'violet'], [2, 0, 0, 'grey'],
+    [0, 1, 0, 'cyan'], [2, 1, 0, 'cyan'], [2, 1, 1, 'cyan'],
+    [0, 2, 0, 'grey'], [0, 2, 1, 'violet'], [1, 2, 0, 'violet'], [2, 2, 0, 'grey'],
   ],
 } satisfies Record<string, Cube[]>;
 
@@ -78,7 +78,7 @@ export default function IsoShapes({ shape, className = '' }: { shape: ShapeName;
         const [cx, cy] = centres[i];
         const face = FACES[cube[3]];
         return (
-          <g key={`${cube[0]}-${cube[1]}-${cube[2]}`} stroke="#050505" strokeWidth="1" strokeLinejoin="round">
+          <g key={`${cube[0]}-${cube[1]}-${cube[2]}`} stroke="#000000" strokeWidth="1" strokeLinejoin="round">
             <polygon fill={face.left} points={points([[cx - HALF_W, cy], [cx, cy + HALF_H], [cx, cy + HALF_H + HEIGHT], [cx - HALF_W, cy + HEIGHT]])} />
             <polygon fill={face.right} points={points([[cx + HALF_W, cy], [cx, cy + HALF_H], [cx, cy + HALF_H + HEIGHT], [cx + HALF_W, cy + HEIGHT]])} />
             <polygon fill={face.top} points={points([[cx, cy - HALF_H], [cx + HALF_W, cy], [cx, cy + HALF_H], [cx - HALF_W, cy]])} />

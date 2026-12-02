@@ -5,65 +5,6 @@ import type { DeflectionInput } from '../lib/axiomRoi';
  * Calculator defaults are assumptions to be replaced with the client's own figures.
  */
 
-export interface ServiceDetail {
-  slug: 'automations-and-ai' | 'training' | 'talent-sourcing' | 'systems';
-  name: string;
-  /** Short label for the diagram on the homepage. */
-  label: string;
-  summary: string;
-  includes: string[];
-}
-
-/** The four things Axiom builds around a company. The homepage diagram draws these as its four nodes. */
-export const SERVICES: ServiceDetail[] = [
-  {
-    slug: 'automations-and-ai',
-    name: 'Automations and AI',
-    label: 'Automations and AI',
-    summary: 'We audit your workflows, show you how much time you could save, and build the automations that save it.',
-    includes: [
-      'A workflow audit, with the time each workflow could save',
-      'Automations built and run in production',
-      'Time saved tracked for every automation',
-      'A written baseline to measure against',
-    ],
-  },
-  {
-    slug: 'training',
-    name: 'Training',
-    label: 'Training',
-    summary: 'We train your people at every level, from heads of department to the teams doing the work.',
-    includes: [
-      'Training for heads of department',
-      'Training for the teams doing the work',
-      'A champion placed in each team',
-      'Knowledge seeded before we hand off',
-    ],
-  },
-  {
-    slug: 'talent-sourcing',
-    name: 'Talent sourcing',
-    label: 'Talent sourcing',
-    summary: 'We find tech talent suited to AI work and vet every candidate through our own industry experience.',
-    includes: [
-      'Roles defined for the AI department you need',
-      'Candidates sourced for those roles',
-      'Vetting by people who have built AI teams',
-    ],
-  },
-  {
-    slug: 'systems',
-    name: 'Internal and go-to-market systems',
-    label: 'Internal and go-to-market systems',
-    summary: 'We build the internal tools your teams work in and the systems that take your product to market.',
-    includes: [
-      'Internal tools for your teams',
-      'Go-to-market systems',
-      'Built to work with the automations already in place',
-    ],
-  },
-];
-
 export const GUARANTEE_STEPS = [
   {
     step: '01. Baseline',
@@ -88,11 +29,20 @@ export const GUARANTEE_STEPS = [
 ];
 
 export const ENGAGEMENTS = [
-  { name: 'Workflow audit', includes: 'How work gets done today, and how much time each workflow could save.' },
-  { name: 'Automation build', includes: 'Automations built, run in production and tracked by time saved.' },
-  { name: 'Training', includes: 'Training for heads of department and their teams, with a champion in each team.' },
-  { name: 'Talent sourcing', includes: 'Tech talent suited to AI work, vetted through our own industry experience.' },
+  { name: 'Stack audit', includes: 'A look at the software you pay for, how it connects and where the money leaks.' },
+  { name: 'Pipeline and automation build', includes: 'Automations and AI pipelines built, run in production and tracked by time saved.' },
+  { name: 'Training and change management', includes: 'Training for heads of department and their teams, so the new way of working sticks.' },
+  { name: 'Recruitment and handover', includes: 'Permanent AI hires found and vetted, then everything handed over so you own and run it.' },
 ];
+
+/** The line shown on every engagement card on /pricing. */
+export const PRICING_NOTE = 'Priced after scoping';
+
+/** The terms under the guarantee steps. The note is a draft and must stay visible. */
+export const GUARANTEE_TERMS: { body: string; draftNote: string } = {
+  body: 'If measured savings at month 12 fall short of the agreed baseline by the margin in the signed engagement, the shortfall is refunded.',
+  draftNote: 'Draft terms: to be confirmed with counsel before the guarantee is offered.',
+};
 
 export interface Scenario {
   id: string;

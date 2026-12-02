@@ -5,7 +5,6 @@
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-base: #000000;
   --color-card: #0a0a0a;
   --color-line: #333333;
   --color-fg: #ededed;
@@ -31,7 +30,7 @@
   }
 
   body {
-    background-color: var(--color-base);
+    background-color: #000000;
     color: var(--color-fg);
     font-family: var(--font-sans);
     overflow-x: hidden;
