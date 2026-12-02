@@ -2,7 +2,7 @@ import Navigation from './Navigation';
 import Hero from './Hero';
 import AxiomSavings from './AxiomSavings';
 import Footer from './Footer';
-import { ClosingCta, Everywhere, Faq, HiringStory, HowWeWork, Mistakes, Proof, ServicesGrid } from './axiom/HomeSections';
+import { ClosingCta, Everywhere, Faq, HiringStory, HowWeWork, Industries, Mistakes, Proof, ServicesGrid } from './axiom/HomeSections';
 
 export default function Home() {
   return (
@@ -13,6 +13,7 @@ export default function Home() {
         <Proof />
         <HowWeWork />
         <ServicesGrid />
+        <Industries />
         <Mistakes />
         <HiringStory />
         <Everywhere />

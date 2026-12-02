@@ -105,3 +105,43 @@ export const EVERYWHERE = {
     'A company that uses AI in one corner gets one corner’s worth of benefit. We build it into both sides of the business, from go-to-market to internal operations.',
   ],
 };
+
+/**
+ * The industries Axiom works in. `named` are the ones the business listed; `suggested` were added as
+ * relevant and should be removed if Axiom does not serve them.
+ */
+export const INDUSTRIES = {
+  eyebrow: 'Industries',
+  headline: 'Industries we work in.',
+  intro: 'The work is the same in each: audit how the company runs, build the automations, train the people and hand over.',
+  named: [
+    'Casinos',
+    'Start-ups',
+    'Logistics',
+    'Retail stores',
+    'Education',
+    'Banking and fintech',
+    'Construction',
+    'FMCG',
+    'Healthcare',
+    'Media',
+    'Telecoms',
+    'Government departments',
+    'Financial services',
+    'Private security',
+    'Manufacturing',
+    'OSINT',
+  ],
+  suggested: [
+    'Insurance',
+    'Mining',
+    'Energy and utilities',
+    'Hospitality and tourism',
+    'Agriculture',
+    'Legal services',
+    'Property',
+    'E-commerce',
+    'Automotive',
+    'Professional services',
+  ],
+};

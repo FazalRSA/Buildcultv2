@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Home from './Home';
+import { INDUSTRIES } from '../content/home';
 
 describe('Axiom homepage', () => {
   it('shows one h1, the savings section and the guarantee', () => {
@@ -43,6 +44,19 @@ describe('Axiom homepage', () => {
     expect(steps).toEqual(['HR writes a generic vacancy', 'An unskilled person gets hired', 'The full extent of AI is never harnessed']);
     expect(within(section).getByRole('link', { name: /how we source talent/i })).toHaveAttribute('href', '/talent-sourcing');
     expect(screen.getByRole('heading', { name: /woven through every touch point of the business/i })).toBeInTheDocument();
+  });
+
+  it('lists every industry once', () => {
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    );
+    const section = screen.getByRole('heading', { name: /industries we work in/i }).closest('section') as HTMLElement;
+    const shown = within(section).getAllByRole('listitem').map((li) => li.textContent);
+    expect(shown).toEqual([...INDUSTRIES.named, ...INDUSTRIES.suggested]);
+    expect(new Set(shown).size).toBe(shown.length);
+    for (const name of ['Casinos', 'Banking and fintech', 'Government departments', 'OSINT']) expect(shown).toContain(name);
   });
 
   it('publishes the questions it shows as structured data, and nothing else', () => {

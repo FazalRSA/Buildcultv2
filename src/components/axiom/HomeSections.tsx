@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { SERVICES } from '../../content/axiom';
-import { CLOSING, EVERYWHERE, FAQ, HIRING, MISTAKES, PROOF, STEPS } from '../../content/home';
+import { CLOSING, EVERYWHERE, FAQ, HIRING, INDUSTRIES, MISTAKES, PROOF, STEPS } from '../../content/home';
 
 const wrap = 'max-w-7xl mx-auto px-5 sm:px-8 lg:px-10';
 const eyebrow = 'font-mono text-[11px] uppercase tracking-[0.25em] text-accent';
@@ -68,6 +68,28 @@ export function ServicesGrid() {
                 <h3 className="font-sans font-black uppercase tracking-tight text-xl sm:text-2xl">{service.name}</h3>
                 <p className="text-white/75 leading-relaxed">{service.summary}</p>
               </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Industries() {
+  const all = [...INDUSTRIES.named, ...INDUSTRIES.suggested];
+  return (
+    <section aria-labelledby="industries-heading" className="py-20 sm:py-28">
+      <div className={`${wrap} space-y-12`}>
+        <div className="space-y-4 max-w-3xl">
+          <p className={eyebrow}>{INDUSTRIES.eyebrow}</p>
+          <h2 id="industries-heading" className={h2}>{INDUSTRIES.headline}</h2>
+          <p className="text-white/80 text-base sm:text-lg leading-relaxed">{INDUSTRIES.intro}</p>
+        </div>
+        <ul className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 border-l border-t border-white/15">
+          {all.map((name) => (
+            <li key={name} className="border-r border-b border-white/15 px-4 py-5 sm:px-6 font-sans font-bold uppercase tracking-tight text-sm sm:text-base">
+              {name}
             </li>
           ))}
         </ul>
