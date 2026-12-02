@@ -1,178 +1,248 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Fragment, useEffect, useId, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { CTA, NAV, type NavEntry, type NavLinkItem } from '../content/site';
+import { ButtonLink, Wordmark } from './ui';
+
+type MenuEntry = Extract<NavEntry, { kind: 'menu' }>;
+
+const triggerClass =
+  'inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 text-sm font-medium text-muted ' +
+  'transition-colors duration-150 ease-out-strong';
+const triggerHover = '[@media(hover:hover)_and_(pointer:fine)]:hover:text-fg';
+
+/** One link inside a dropdown or the mobile panel. Links with a hash are never marked as the current page. */
+function MenuLink({ item, onNavigate, showDescription = true }: { item: NavLinkItem; onNavigate: () => void; showDescription?: boolean }) {
+  const className = ({ isActive }: { isActive?: boolean }) =>
+    `block rounded-lg px-3 py-2.5 transition-colors duration-150 ease-out-strong ` +
+    `[@media(hover:hover)_and_(pointer:fine)]:hover:bg-black ${isActive ? 'bg-black' : ''}`;
+  const body = (
+    <>
+      <span className="block text-sm font-medium text-fg">{item.label}</span>
+      {showDescription && item.description && <span className="mt-0.5 block text-sm leading-snug text-muted">{item.description}</span>}
+    </>
+  );
+  if (item.to.includes('#')) {
+    return (
+      <Link to={item.to} onClick={onNavigate} className={className({})}>
+        {body}
+      </Link>
+    );
+  }
+  return (
+    <NavLink to={item.to} end onClick={onNavigate} className={className}>
+      {body}
+    </NavLink>
+  );
+}
+
+function Dropdown({
+  entry,
+  open,
+  onToggle,
+  onNavigate,
+  buttonRef,
+}: {
+  entry: MenuEntry;
+  open: boolean;
+  onToggle: () => void;
+  onNavigate: () => void;
+  buttonRef: (el: HTMLButtonElement | null) => void;
+}) {
+  const panelId = useId();
+  const reduce = useReducedMotion();
+  return (
+    <div className="relative" data-nav-menu>
+      <button
+        type="button"
+        ref={buttonRef}
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={onToggle}
+        className={`${triggerClass} ${triggerHover} ${open ? 'text-fg' : ''}`}
+      >
+        {entry.label}
+        <ChevronDown
+          aria-hidden="true"
+          size={16}
+          className={`transition-transform duration-150 ease-out-strong ${open ? 'rotate-180' : ''}`}
+        />
+      </button>
+      {open && (
+        <motion.div
+          id={panelId}
+          initial={reduce ? false : { opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduce ? 0 : 0.15, ease: [0.23, 1, 0.32, 1] }}
+          className="absolute left-0 top-full mt-2 w-[22rem] max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-card p-2 shadow-[0_16px_48px_rgba(0,0,0,0.6)]"
+        >
+          <ul className="m-0 list-none p-0">
+            {entry.items.map((item) => (
+              <li key={item.to}>
+                <MenuLink item={item} onNavigate={onNavigate} />
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+      )}
+    </div>
+  );
+}
 
 export default function Navigation() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
-  const isHome = location.pathname === '/';
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const buttons = useRef<Record<string, HTMLButtonElement | null>>({});
+  const menuButton = useRef<HTMLButtonElement | null>(null);
+  const mobileId = useId();
 
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname, location.hash]);
-
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [mobileMenuOpen]);
-
-  const handleBookAudit = () => {
-    setMobileMenuOpen(false);
-    if (location.pathname !== '/contact') {
-      navigate('/contact');
-    }
+  const closeAll = () => {
+    setOpenMenu(null);
+    setMobileOpen(false);
   };
 
-  const menuItems = [
-    { label: 'Services', path: '/services', type: 'link' },
-    { label: 'Calculators', path: '/calculators', type: 'link' },
-    { label: 'Case studies', path: '/case-studies', type: 'link' },
-    { label: 'Pricing', path: '/pricing', type: 'link' },
-    { label: 'About', path: '/about', type: 'link' },
-  ];
+  useEffect(() => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+  }, [location.pathname, location.search, location.hash]);
+
+  useEffect(() => {
+    if (!openMenu && !mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      if (openMenu) {
+        const button = buttons.current[openMenu];
+        setOpenMenu(null);
+        button?.focus();
+      } else {
+        setMobileOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    const onPointerDown = (event: Event) => {
+      if (openMenu && !(event.target as Element | null)?.closest?.('[data-nav-menu]')) setOpenMenu(null);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [openMenu, mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [mobileOpen]);
+
   return (
-    <>
-      <nav className="fixed top-0 left-0 w-full z-50 border-b border-white/5 bg-black/80 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-20 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-element Brand Wordmark */}
-          <Link to="/" onClick={() => setMobileMenuOpen(false)} className="shrink-0 whitespace-nowrap">
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="font-black text-sm tracking-[0.4em] uppercase select-none whitespace-nowrap"
-            >
-              AXIOM<span className="text-accent">™</span>
-            </motion.div>
-          </Link>
-          
-          {/* Zone 2: 5 Clean Single-Line Navigation Links */}
-          <motion.div 
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="hidden lg:flex items-center gap-8"
-          >
-            {menuItems.map((item) => (
-              item.type === 'link' ? (
-                <Link
-                  key={item.label}
-                  to={item.path}
-                  className={`text-xs font-medium uppercase tracking-[0.18em] transition-colors whitespace-nowrap shrink-0 ${
-                    location.pathname === item.path
-                      ? 'text-accent font-bold underline underline-offset-8 decoration-2'
-                      : 'text-white/70 hover:text-white hover:underline hover:underline-offset-8'
-                  }`}
-                >
-                  {item.label}
-                </Link>
+    <header className="glass fixed inset-x-0 top-0 z-50 h-16 border-x-0 border-t-0 border-b border-line">
+      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+        <Link to="/" aria-label="Axiom Operations, home" className="inline-flex min-h-11 items-center rounded-md" onClick={closeAll}>
+          <Wordmark className="text-2xl" />
+        </Link>
+
+        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-1 lg:flex">
+          {NAV.map((entry) =>
+            entry.kind === 'menu' ? (
+              <Fragment key={entry.label}>
+                <Dropdown
+                  entry={entry}
+                  open={openMenu === entry.label}
+                  onToggle={() => setOpenMenu(openMenu === entry.label ? null : entry.label)}
+                  onNavigate={closeAll}
+                  buttonRef={(el) => {
+                    buttons.current[entry.label] = el;
+                  }}
+                />
+              </Fragment>
+            ) : (
+              <NavLink
+                key={entry.label}
+                to={entry.to}
+                end
+                className={({ isActive }) =>
+                  `${triggerClass} ${triggerHover} ${isActive ? 'text-fg' : ''}`
+                }
+              >
+                {entry.label}
+              </NavLink>
+            ),
+          )}
+        </nav>
+
+        <div className="hidden items-center gap-3 lg:flex">
+          <ButtonLink to={CTA.login.to} variant="secondary">
+            {CTA.login.label}
+          </ButtonLink>
+          <ButtonLink to={CTA.audit.to} variant="primary">
+            {CTA.audit.label}
+          </ButtonLink>
+        </div>
+
+        <button
+          type="button"
+          ref={menuButton}
+          aria-expanded={mobileOpen}
+          aria-controls={mobileId}
+          aria-label={mobileOpen ? 'Close menu' : 'Menu'}
+          onClick={() => setMobileOpen((value) => !value)}
+          className="inline-flex size-11 items-center justify-center rounded-md border border-line text-fg transition-[background-color,transform] duration-150 ease-out-strong active:scale-[0.97] lg:hidden"
+        >
+          {mobileOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
+        </button>
+      </div>
+
+      {mobileOpen && (
+        <div
+          id={mobileId}
+          className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-black px-5 py-6 sm:px-8 lg:hidden"
+        >
+          <nav aria-label="Mobile" className="flex-1 space-y-8">
+            {NAV.map((entry) =>
+              entry.kind === 'menu' ? (
+                <div key={entry.label}>
+                  <h2 className="eyebrow mb-2 px-3">{entry.label}</h2>
+                  <ul className="m-0 list-none p-0">
+                    {entry.items.map((item) => (
+                      <li key={item.to}>
+                        <MenuLink item={item} onNavigate={closeAll} showDescription={false} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ) : (
-                <a 
-                  key={item.label} 
-                  href={isHome ? item.path : `/${item.path}`}
-                  className="text-xs font-medium uppercase tracking-[0.18em] text-white/70 hover:text-white hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
-                >
-                  {item.label}
-                </a>
-              )
-            ))}
-          </motion.div>
-
-          {/* Zone 3: Single Primary Action */}
-          <div className="hidden lg:flex items-center shrink-0">
-            <button 
-              onClick={handleBookAudit}
-              className="border border-white/30 bg-white text-black px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] font-black hover:bg-accent hover:text-white hover:border-accent transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Start AI Audit
-            </button>
-          </div>
-
-          {/* Mobile Actions */}
-          <div className="flex items-center gap-3 lg:hidden">
-            <button 
-              onClick={handleBookAudit}
-              className="border border-white/30 text-white px-3.5 py-2 text-[10px] uppercase tracking-[0.15em] font-medium hover:bg-white hover:text-black transition-all"
-            >
-              AI Audit
-            </button>
-
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 border border-white/20 text-white bg-white/5 hover:border-accent hover:text-accent transition-colors"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
+                <div key={entry.label}>
+                  <NavLink
+                    to={entry.to}
+                    end
+                    onClick={closeAll}
+                    className={({ isActive }) =>
+                      `block rounded-lg px-3 py-2.5 text-base font-medium ${isActive ? 'text-cyan' : 'text-fg'}`
+                    }
+                  >
+                    {entry.label}
+                  </NavLink>
+                </div>
+              ),
+            )}
+          </nav>
+          <div className="mt-8 flex flex-col gap-3 border-t border-line pt-6">
+            <ButtonLink to={CTA.login.to} variant="secondary" onClick={closeAll}>
+              {CTA.login.label}
+            </ButtonLink>
+            <ButtonLink to={CTA.audit.to} variant="primary" onClick={closeAll}>
+              {CTA.audit.label}
+            </ButtonLink>
           </div>
         </div>
-      </nav>
-
-      {/* Mobile Drawer Overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: '100vh' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 top-20 z-40 bg-black/95 backdrop-blur-2xl border-b border-white/10 lg:hidden overflow-y-auto px-6 py-8 flex flex-col justify-between"
-          >
-            <div className="space-y-6 pt-4">
-              <div className="font-mono text-[10px] text-accent uppercase tracking-[0.4em] mb-4">
-                NAVIGATION
-              </div>
-
-              <div className="flex flex-col space-y-3">
-                {menuItems.map((item, idx) => (
-                  item.type === 'link' ? (
-                    <Link
-                      key={item.label}
-                      to={item.path}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`text-xl sm:text-2xl font-black uppercase tracking-tight py-2 border-b border-white/10 flex items-center justify-between ${
-                        location.pathname === item.path ? 'text-accent pl-2 border-accent' : 'text-white/80 hover:text-white'
-                      }`}
-                    >
-                      <span>0{idx + 1}. {item.label}</span>
-                      <ArrowRight size={18} className="text-white/30" />
-                    </Link>
-                  ) : (
-                    <a
-                      key={item.label}
-                      href={isHome ? item.path : `/${item.path}`}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="text-xl sm:text-2xl font-black uppercase tracking-tight py-2 border-b border-white/10 text-white/80 hover:text-white flex items-center justify-between"
-                    >
-                      <span>0{idx + 1}. {item.label}</span>
-                      <ArrowRight size={18} className="text-white/30" />
-                    </a>
-                  )
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-8 pb-16 border-t border-white/10 mt-6 space-y-4">
-              <div className="font-mono text-[10px] text-white/40 uppercase tracking-widest">
-                AXIOM™ // AUTONOMOUS OPERATIONS
-              </div>
-              <a 
-                href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full bg-accent text-white py-4 font-sans font-black text-xs uppercase tracking-[0.3em] flex items-center justify-center gap-3 shadow-[4px_4px_0px_#ffffff]"
-              >
-                Get in Touch
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+      )}
+    </header>
   );
 }
