@@ -10,8 +10,8 @@ export function ServicesIndexPage() {
   return (
     <PageShell
       eyebrow="Services"
-      title="Four ways to put agents to work."
-      lede="Each service starts with a written baseline, so the result can be measured in rand, not in promises."
+      title="Four things we build around your company."
+      lede="Automations, training, talent and systems. Each one starts from an audit of how your company works today."
     >
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/15 border border-white/15">
         {SERVICES.map((service) => (
@@ -71,11 +71,11 @@ export function CaseStudiesPage() {
   return (
     <PageShell
       eyebrow="Case studies"
-      title="Client results, once they can be named."
-      lede="We publish a client's figures only with their permission and once they have been checked against the signed baseline."
+      title="We built the AI department at Hollywoodbets."
+      lede="We trained 100 heads of department to use AI in their own work and put automations into production."
     >
       <p className="max-w-3xl text-white/70 leading-relaxed">
-        There are no published case studies yet. When one is ready it will show the baseline, the deployment, and the measured saving at month 12.
+        We embedded in the company, audited its workflows, built the automations and trained its leaders before handing over. More detail will be published here as the client approves it.
       </p>
     </PageShell>
   );
@@ -129,14 +129,14 @@ export function AboutPage() {
   return (
     <PageShell
       eyebrow="About Axiom"
-      title="Autonomous operations that pay for themselves."
-      lede="Axiom sells one thing: work done by agents, measured against the cost it replaces, with a person in charge of every decision that cannot be undone."
+      title="We build AI departments inside large companies."
+      lede="We know what it takes to build AI at a large enterprise from the ground up: seeding teams, deploying champions, auditing workflows, building automations and tracking the time they save."
     >
       <ul className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/15 border border-white/15">
         {[
-          ['Show the sums', 'Every saving is calculated from inputs you can see and change, including the people who stay.'],
-          ['Governance first', 'Agents have explicit permissions, log every action, and wait for a human before anything irreversible.'],
-          ['Measured, not promised', 'Savings are certified against a baseline you sign, and the result is reported to your finance team.'],
+          ['We embed', 'We work inside your company, alongside your teams, until the department runs without us.'],
+          ['We measure', 'Every automation is tracked by the time it saves, so you can see what the programme returns.'],
+          ['We hand off', 'We seed AI knowledge at every level and leave once your company is well versed.'],
         ].map(([title, body]) => (
           <li key={title} className="bg-[#060606] p-6 sm:p-8 space-y-3">
             <h2 className="font-sans font-black uppercase tracking-tight text-lg">{title}</h2>
@@ -152,8 +152,8 @@ export function ContactPage() {
   return (
     <PageShell
       eyebrow="Contact"
-      title="Start with a baseline."
-      lede="Tell us how many people do the work, and what it costs. We will come back with a scope and a first savings estimate."
+      title="Start with a workflow audit."
+      lede="Tell us about your company and the work you want to speed up. We will show you how much time you could save."
     >
       <div className="max-w-3xl space-y-6 text-white/80 leading-relaxed">
         {CONTACT_EMAIL ? (

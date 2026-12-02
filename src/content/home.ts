@@ -1,0 +1,73 @@
+/**
+ * The words on the Axiom homepage. Edit copy here, not in the components.
+ * Every claim about client work must be one the client has agreed can be published.
+ */
+
+export const HERO = {
+  eyebrow: 'Axiom™ · AI departments, built inside your company',
+  headline: 'Companies that use AI will beat the ones that don’t.',
+  lede: 'Companies that approach AI timidly miss the wave. We embed in your company, build your AI department from the ground up, and hand it over once your people can run it.',
+  primaryCta: 'Book a workflow audit',
+  secondaryCta: 'See how we work',
+};
+
+export const PROOF = {
+  eyebrow: 'Proof',
+  headline: 'We built the AI department at Hollywoodbets.',
+  body: 'We know what it takes to build AI inside a large enterprise from the ground up, because we have done it. At Hollywoodbets we trained 100 heads of department to use AI in their own work and put automations into production.',
+  // Add a figure here only once its source is confirmed, e.g. { value: '100', label: 'heads of department trained' }.
+  stats: [{ value: '100', label: 'heads of department trained' }],
+};
+
+export const STEPS = [
+  { name: 'Audit the workflows', text: 'We map how work gets done today and show you how much time each workflow could save.' },
+  { name: 'Build the automations', text: 'We build the automations that save that time and run them in production.' },
+  { name: 'Seed teams and champions', text: 'We put AI knowledge where it is needed, from heads of department to the teams doing the work, and place a champion in each team.' },
+  { name: 'Source the talent', text: 'We find tech talent suited to AI work and vet every candidate through our own industry experience.' },
+  { name: 'Track time saved', text: 'Each automation is measured by the hours it saves, so you can see what the programme returns.' },
+  { name: 'Hand off', text: 'We stay until your company is well versed in AI, then hand the department to your people.' },
+];
+
+export const MISTAKES = {
+  eyebrow: 'Where enterprises go wrong',
+  headline: 'Two mistakes that are fatal.',
+  items: [
+    {
+      name: 'Approaching AI timidly',
+      text: 'A pilot in one team changes nothing. Companies that wait for certainty miss the wave, and competitors that committed early pull ahead.',
+    },
+    {
+      name: 'Hiring incorrectly',
+      text: 'The wrong hires for AI work are expensive to undo. We source talent suited to the work and vet it through our own industry experience.',
+    },
+  ],
+};
+
+export const FAQ = [
+  {
+    q: 'What does Axiom do?',
+    a: 'Axiom embeds in your company and builds its AI department from the ground up. We audit your workflows, build the automations, train your people, source tech talent and hand the department over once your teams can run it.',
+  },
+  {
+    q: 'How does an engagement start?',
+    a: 'With a workflow audit. We map how work gets done today, show you how much time each workflow could save, and then build the automations that save it.',
+  },
+  {
+    q: 'Who has Axiom done this for?',
+    a: 'We built the AI department at Hollywoodbets. We trained 100 heads of department to use AI and put automations into production.',
+  },
+  {
+    q: 'What happens after the build?',
+    a: 'We seed AI knowledge at every level of the company and stay until your teams are well versed. Then we hand the department to your people.',
+  },
+  {
+    q: 'Can Axiom help us hire for AI?',
+    a: 'Yes. We source tech talent suited to AI work and vet every candidate through our own industry experience.',
+  },
+];
+
+export const CLOSING = {
+  headline: 'Start with a workflow audit.',
+  body: 'We show you how much time your company could save before you commit to anything else.',
+  cta: 'Book a workflow audit',
+};

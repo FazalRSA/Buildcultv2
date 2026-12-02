@@ -13,7 +13,7 @@ function renderAt(path: string) {
   );
 }
 
-const ROUTES = ['/services', '/ai-audits', '/ai-implementation', '/ai-training', '/fractional-teams', '/calculators', '/case-studies', '/guarantee', '/pricing', '/about', '/contact'];
+const ROUTES = ['/services', '/automations-and-ai', '/training', '/talent-sourcing', '/systems', '/calculators', '/case-studies', '/guarantee', '/pricing', '/about', '/contact'];
 
 describe('Axiom pages', () => {
   it.each(ROUTES)('%s has exactly one level-1 heading and no homepage content', (path) => {
