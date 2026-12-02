@@ -15,6 +15,9 @@ export interface LeadEnv {
   email: string;
 }
 
+/** How long to wait for the endpoint before telling the visitor it failed. */
+const TIMEOUT_MS = 15_000;
+
 const defaultEnv = (): LeadEnv => ({ endpoint: FORM_ENDPOINT, email: CONTACT_EMAIL });
 
 /** How a form will deliver a request: to an endpoint, as an email draft, or not at all. */
@@ -53,12 +56,19 @@ export async function submitLead(
   try {
     const delivery = leadDelivery(env);
     if (delivery === 'endpoint') {
-      const response = await fetch(env.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      return { status: response.ok ? 'sent' : 'failed' };
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+      try {
+        const response = await fetch(env.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+        return { status: response.ok ? 'sent' : 'failed' };
+      } finally {
+        clearTimeout(timer);
+      }
     }
     if (delivery === 'email') {
       navigate(buildMailto(payload, env.email));

@@ -134,6 +134,7 @@ export function startCompanyGraph(
 
   let frame = 0;
   let running = false;
+  let contextLost = false;
   const start = performance.now();
   const loop = (now: number) => {
     draw((now - start) / 1000);
@@ -144,6 +145,10 @@ export function startCompanyGraph(
   resize.observe(container);
   const lost = (event: Event) => {
     event.preventDefault();
+    // Stop drawing first, so nothing keeps moving the labels once the caller has put them back.
+    contextLost = true;
+    running = false;
+    cancelAnimationFrame(frame);
     onLost();
   };
   canvas.addEventListener('webglcontextlost', lost);
@@ -151,7 +156,7 @@ export function startCompanyGraph(
 
   return {
     setRunning(next) {
-      if (next === running) return;
+      if (contextLost || next === running) return;
       running = next;
       cancelAnimationFrame(frame);
       if (running && animate) frame = requestAnimationFrame(loop);

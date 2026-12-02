@@ -15,7 +15,7 @@ const triggerHover = '[@media(hover:hover)_and_(pointer:fine)]:hover:text-fg';
 /** One link inside a dropdown or the mobile panel. Links with a hash are never marked as the current page. */
 function MenuLink({ item, onNavigate, showDescription = true }: { item: NavLinkItem; onNavigate: () => void; showDescription?: boolean }) {
   const className = ({ isActive }: { isActive?: boolean }) =>
-    `block rounded-lg px-3 py-2.5 transition-colors duration-150 ease-out-strong ` +
+    `flex min-h-11 flex-col justify-center rounded-lg px-3 py-2 transition-colors duration-150 ease-out-strong ` +
     `[@media(hover:hover)_and_(pointer:fine)]:hover:bg-black ${isActive ? 'bg-black' : ''}`;
   const body = (
     <>
@@ -58,7 +58,7 @@ function Dropdown({
         type="button"
         ref={buttonRef}
         aria-expanded={open}
-        aria-controls={panelId}
+        aria-controls={open ? panelId : undefined}
         onClick={onToggle}
         className={`${triggerClass} ${triggerHover} ${open ? 'text-fg' : ''}`}
       >
@@ -97,6 +97,7 @@ export default function Navigation() {
   const buttons = useRef<Record<string, HTMLButtonElement | null>>({});
   const menuButton = useRef<HTMLButtonElement | null>(null);
   const mobileId = useId();
+  const mobilePanel = useRef<HTMLDivElement | null>(null);
 
   const closeAll = () => {
     setOpenMenu(null);
@@ -136,13 +137,30 @@ export default function Navigation() {
     if (!mobileOpen) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    // The page behind the menu cannot be reached with Tab or a screen reader while it is open.
+    const behind = Array.from(document.querySelectorAll('main, footer'));
+    behind.forEach((el) => el.setAttribute('inert', ''));
+    mobilePanel.current?.querySelector<HTMLElement>('a')?.focus();
     return () => {
       document.body.style.overflow = previous;
+      behind.forEach((el) => el.removeAttribute('inert'));
     };
   }, [mobileOpen]);
 
+  // The menu is only for narrow screens: close it if the window grows past the point where it hides.
+  useEffect(() => {
+    if (!mobileOpen || typeof window.matchMedia !== 'function') return;
+    const query = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => {
+      if (query.matches) setMobileOpen(false);
+    };
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, [mobileOpen]);
+
   return (
-    <header className="glass fixed inset-x-0 top-0 z-50 h-16 border-x-0 border-t-0 border-b border-line">
+    <>
+      <header className="glass fixed inset-x-0 top-0 z-50 h-16 border-x-0 border-t-0 border-b border-line">
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link to="/" aria-label="Axiom Operations, home" className="inline-flex min-h-11 items-center rounded-md" onClick={closeAll}>
           <Wordmark className="text-2xl" />
@@ -190,19 +208,20 @@ export default function Navigation() {
           type="button"
           ref={menuButton}
           aria-expanded={mobileOpen}
-          aria-controls={mobileId}
+          aria-controls={mobileOpen ? mobileId : undefined}
           aria-label={mobileOpen ? 'Close menu' : 'Menu'}
           onClick={() => setMobileOpen((value) => !value)}
           className="inline-flex size-11 items-center justify-center rounded-md border border-line text-fg transition-[background-color,transform] duration-150 ease-out-strong active:scale-[0.97] lg:hidden"
         >
           {mobileOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
         </button>
-      </div>
-
+        </div>
+      </header>
       {mobileOpen && (
         <div
           id={mobileId}
-          className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-black px-5 py-6 sm:px-8 lg:hidden"
+          ref={mobilePanel}
+          className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto overscroll-contain bg-black px-5 py-6 sm:px-8 lg:hidden"
         >
           <nav aria-label="Mobile" className="flex-1 space-y-8">
             {NAV.map((entry) =>
@@ -224,7 +243,7 @@ export default function Navigation() {
                     end
                     onClick={closeAll}
                     className={({ isActive }) =>
-                      `block rounded-lg px-3 py-2.5 text-base font-medium ${isActive ? 'text-cyan' : 'text-fg'}`
+                      `flex min-h-11 items-center rounded-lg px-3 py-2 text-base font-medium ${isActive ? 'text-cyan' : 'text-fg'}`
                     }
                   >
                     {entry.label}
@@ -243,6 +262,6 @@ export default function Navigation() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

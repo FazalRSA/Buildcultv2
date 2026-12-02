@@ -8,6 +8,10 @@ const setup = (path = '/') =>
   render(
     <MemoryRouter initialEntries={[path]}>
       <Navigation />
+      <main>
+        <a href="/elsewhere">Page content</a>
+      </main>
+      <footer>Footer</footer>
     </MemoryRouter>,
   );
 
@@ -58,14 +62,59 @@ describe('Navigation', () => {
     expect(resources).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('opens the mobile menu with Menu / Close menu and locks scroll', async () => {
+  it('only points aria-controls at a dropdown that is open', async () => {
+    setup();
+    const button = screen.getByRole('button', { name: 'Services' });
+    expect(button).not.toHaveAttribute('aria-controls');
+    await userEvent.click(button);
+    expect(document.getElementById(button.getAttribute('aria-controls')!)).not.toBeNull();
+    expect(screen.getByRole('button', { name: 'Menu', hidden: true })).not.toHaveAttribute('aria-controls');
+  });
+
+  it('opens the mobile menu as a panel outside the header, with every link and both buttons', async () => {
     setup();
     const menu = screen.getByRole('button', { name: 'Menu' });
     await userEvent.click(menu);
-    expect(screen.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');
+    const close = screen.getByRole('button', { name: 'Close menu' });
+    expect(close).toHaveAttribute('aria-expanded', 'true');
+    const panel = document.getElementById(close.getAttribute('aria-controls')!)!;
+    // Inside a header with a backdrop filter a fixed panel collapses, so it must not be a child of one.
+    expect(panel.closest('header')).toBeNull();
+    const hrefs = within(panel)
+      .getAllByRole('link')
+      .map((link) => link.getAttribute('href'));
+    for (const href of ['/services', '/services/revops-gtm-automation', '/resources#blueprints', '/methodology', '/about', '/client-login', '/audit']) {
+      expect(hrefs).toContain(href);
+    }
+    expect(panel.className).toContain('overflow-y-auto');
     expect(document.body.style.overflow).toBe('hidden');
+  });
+
+  it('moves focus into the menu, makes the page inert, and undoes both on Escape', async () => {
+    setup();
+    await userEvent.click(screen.getByRole('button', { name: 'Menu' }));
+    const close = screen.getByRole('button', { name: 'Close menu' });
+    const panel = document.getElementById(close.getAttribute('aria-controls')!)!;
+    expect(panel.contains(document.activeElement)).toBe(true);
+    expect(document.activeElement?.tagName).toBe('A');
+    expect(document.querySelector('main')).toHaveAttribute('inert');
+    expect(document.querySelector('footer')).toHaveAttribute('inert');
+
     await userEvent.keyboard('{Escape}');
     expect(screen.getByRole('button', { name: 'Menu' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Menu' })).not.toHaveAttribute('aria-controls');
     expect(document.body.style.overflow).not.toBe('hidden');
+    expect(document.querySelector('main')).not.toHaveAttribute('inert');
+    expect(document.querySelector('footer')).not.toHaveAttribute('inert');
+  });
+
+  it('closes the mobile menu when a link in it is clicked', async () => {
+    setup();
+    await userEvent.click(screen.getByRole('button', { name: 'Menu' }));
+    const close = screen.getByRole('button', { name: 'Close menu' });
+    const panel = document.getElementById(close.getAttribute('aria-controls')!)!;
+    await userEvent.click(within(panel).getByRole('link', { name: 'About' }));
+    expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
+    expect(document.querySelector('main')).not.toHaveAttribute('inert');
   });
 });

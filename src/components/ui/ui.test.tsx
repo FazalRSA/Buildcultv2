@@ -77,6 +77,15 @@ describe('LeadForm', () => {
     expect(input).toHaveValue('a@b.co');
   });
 
+  it('says a draft may not have opened and shows the address as a mail link', async () => {
+    wrap(<LeadForm source="test" submitLabel="Send" successText="Thanks, we have it." env={{ endpoint: '', email: 'hello@axiom.test' }} />);
+    await userEvent.type(screen.getByLabelText('Work email'), 'a@b.co');
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('If nothing opened'));
+    expect(screen.getByRole('status')).not.toHaveTextContent('Thanks, we have it.');
+    expect(screen.getByRole('link', { name: 'hello@axiom.test' })).toHaveAttribute('href', 'mailto:hello@axiom.test');
+  });
+
   it('is disabled from the start when nothing is connected', () => {
     wrap(<LeadForm source="test" submitLabel="Send" successText="Thanks, we have it." env={{ endpoint: '', email: '' }} />);
     expect(screen.getByLabelText('Work email')).toBeDisabled();

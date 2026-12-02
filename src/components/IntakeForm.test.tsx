@@ -177,13 +177,74 @@ describe('IntakeForm step 2', () => {
     expect(screen.getByRole('link', { name: INTAKE.bookLabel })).toHaveAttribute('href', 'https://cal.example.test/axiom');
   });
 
-  it('opens the calendar without sending when there is a booking link but no delivery', async () => {
+  it('with a calendar and no delivery asks for no details and offers only the calendar link', async () => {
     const open = vi.fn();
     vi.stubGlobal('open', open);
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
     const user = setup({ env: NONE, bookingUrl: 'https://cal.example.test/axiom' });
+    await answer(user);
+    expect(screen.queryByLabelText(FORM_WORDS.name)).toBeNull();
+    expect(screen.queryByLabelText(FORM_WORDS.company)).toBeNull();
+    expect(screen.queryByLabelText(FORM_WORDS.email)).toBeNull();
+    expect(screen.queryByRole('button', { name: INTAKE.bookLabel })).toBeNull();
+    expect(screen.getByRole('heading', { level: 3, name: getPillar(bottleneck.pillar).name })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: INTAKE.bookLabel })).toHaveAttribute('href', 'https://cal.example.test/axiom');
+    expect(open).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('keeps the calendar link visible after a failed send, says so, does not open a tab and keeps the typing', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    const open = vi.fn();
+    vi.stubGlobal('open', open);
+    const user = setup({ env: ENDPOINT, bookingUrl: 'https://cal.example.test/axiom' });
     await answer(user);
     await fillDetails(user);
     await user.click(screen.getByRole('button', { name: INTAKE.bookLabel }));
-    await waitFor(() => expect(open).toHaveBeenCalledTimes(1));
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(FORM_WORDS.failed));
+    expect(open).not.toHaveBeenCalled();
+    expect(screen.getByRole('link', { name: INTAKE.bookLabel })).toHaveAttribute('href', 'https://cal.example.test/axiom');
+    expect(screen.getByLabelText(FORM_WORDS.name)).toHaveValue('Thandi Nkosi');
+    expect(screen.getByRole('button', { name: INTAKE.bookLabel })).toBeEnabled();
+  });
+
+  it('disables the button after a sent request so it cannot be sent twice', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('open', vi.fn());
+    const user = setup({ env: ENDPOINT, bookingUrl: 'https://cal.example.test/axiom' });
+    await answer(user);
+    await fillDetails(user);
+    await user.click(screen.getByRole('button', { name: INTAKE.bookLabel }));
+    await waitFor(() => expect(screen.getByRole('button', { name: INTAKE.bookLabel })).toBeDisabled());
+    await user.click(screen.getByRole('button', { name: INTAKE.bookLabel }));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('disables the button while sending', async () => {
+    let finish: (value: { ok: boolean }) => void = () => {};
+    vi.stubGlobal('fetch', vi.fn().mockReturnValue(new Promise((resolve) => (finish = resolve))));
+    const user = setup({ env: ENDPOINT, bookingUrl: '' });
+    await answer(user);
+    await fillDetails(user);
+    await user.click(screen.getByRole('button', { name: INTAKE.requestLabel }));
+    expect(screen.getByRole('button', { name: INTAKE.requestLabel })).toBeDisabled();
+    finish({ ok: true });
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(INTAKE.requestSent));
+  });
+
+  it('opens the calendar for an email draft and shows the address as a mail link', async () => {
+    const open = vi.fn();
+    vi.stubGlobal('open', open);
+    // submitLead assigns window.location.href for a draft; jsdom ignores navigation, which is fine here.
+    const user = setup({ env: { endpoint: '', email: 'hello@axiom.test' }, bookingUrl: 'https://cal.example.test/axiom' });
+    await answer(user);
+    await fillDetails(user);
+    await user.click(screen.getByRole('button', { name: INTAKE.bookLabel }));
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(FORM_WORDS.draft));
+    expect(open).toHaveBeenCalledWith('https://cal.example.test/axiom', '_blank', 'noopener');
+    expect(screen.getByRole('link', { name: 'hello@axiom.test' })).toHaveAttribute('href', 'mailto:hello@axiom.test');
   });
 });

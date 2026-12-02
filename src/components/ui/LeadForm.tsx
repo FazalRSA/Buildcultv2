@@ -1,5 +1,6 @@
 import { useId, useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { CONTACT_EMAIL } from '../../config';
 import { FORM_WORDS } from '../../content/site';
 import { leadDelivery, submitLead, type LeadEnv, type LeadStatus } from '../../lib/submitLead';
 import { Button } from './ButtonLink';
@@ -77,6 +78,7 @@ export function LeadForm({
             : state === 'failed'
               ? FORM_WORDS.failed
               : '';
+  const draftEmail = env?.email || CONTACT_EMAIL;
   const showContactLink = !onContactPage && (!connected || state === 'not-connected' || state === 'failed');
 
   return (
@@ -115,6 +117,15 @@ export function LeadForm({
       </div>
       <p role="status" className="min-h-5 text-sm text-muted">
         {message}
+        {state === 'draft' && draftEmail && (
+          <>
+            {' '}
+            <a href={`mailto:${draftEmail}`} className="text-cyan underline underline-offset-4">
+              {draftEmail}
+            </a>
+            .
+          </>
+        )}
         {message && showContactLink && (
           <>
             {' '}

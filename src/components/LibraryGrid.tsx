@@ -200,7 +200,7 @@ export default function LibraryGrid() {
                     {W.serviceLabel}{" "}
                     <Link
                       to={pillarPath(pillar.slug)}
-                      className="inline-flex min-h-11 items-center gap-1.5 font-medium text-cyan underline-offset-4 hover:underline"
+                      className="inline-flex min-h-11 items-center gap-1.5 font-medium text-cyan underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:underline"
                     >
                       {pillar.name}
                       <ArrowRight

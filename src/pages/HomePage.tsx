@@ -27,7 +27,7 @@ export default function HomePage() {
   usePageMeta({ path: '/', description: SITE.description });
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-black text-fg">
+    <div className="min-h-screen overflow-x-clip bg-black text-fg">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-fg focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-black"

@@ -82,7 +82,7 @@ export const FORM_WORDS = {
   sending: 'Sending your request.',
   sent: 'Your request has been sent.',
   draft:
-    'We opened an email draft in your mail app. Your request is not sent until you send that email.',
+    'An email draft should have opened in your mail app. Your request is not sent until you send that email. If nothing opened, you can write to us directly at',
   failed:
     'Your request did not go through. What you typed is still here. Try again, or use the contact page.',
   notConnected: 'Requests through this form are not switched on yet.',

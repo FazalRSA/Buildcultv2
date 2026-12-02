@@ -45,6 +45,34 @@ describe('submitLead', () => {
     expect(await submitLead(payload, { endpoint: 'https://x.test/f', email: '' })).toEqual({ status: 'failed' });
   });
 
+  it('gives up after 15 seconds and reports failed', async () => {
+    vi.useFakeTimers();
+    try {
+      // A fetch that never answers, and rejects only when it is aborted.
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(
+          (_url: string, init: RequestInit) =>
+            new Promise((_resolve, reject) => {
+              init.signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')));
+            }),
+        ),
+      );
+      const pending = submitLead(payload, { endpoint: 'https://x.test/f', email: '' });
+      await vi.advanceTimersByTimeAsync(14_999);
+      let settled = false;
+      void pending.then(() => {
+        settled = true;
+      });
+      await Promise.resolve();
+      expect(settled).toBe(false);
+      await vi.advanceTimersByTimeAsync(2);
+      expect(await pending).toEqual({ status: 'failed' });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('opens a mailto draft listing every field when only an email is set', async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);

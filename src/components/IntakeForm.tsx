@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
-import { BOOKING_URL } from '../config';
+import { BOOKING_URL, CONTACT_EMAIL } from '../config';
 import { INTAKE } from '../content/methodology';
 import { getPillar, pillarPath } from '../content/pillars';
 import { FORM_WORDS } from '../content/site';
@@ -128,26 +128,23 @@ export function IntakeForm({ env, bookingUrl = BOOKING_URL }: IntakeFormProps) {
     if (found.email) return emailRef.current?.focus();
 
     setSend('sending');
-    let status: LeadStatus | null = null;
-    if (delivery !== 'none') {
-      status = (
-        await submitLead(
-          {
-            source: 'stack-audit',
-            email: details.email.trim(),
-            name: details.name.trim(),
-            company: details.company.trim(),
-            fields: { stage: stage.label, bottleneck: bottleneck.label, sponsor: 'confirmed' },
-          },
-          env,
-        )
-      ).status;
-    }
-    if (bookingUrl) {
+    const { status } = await submitLead(
+      {
+        source: 'stack-audit',
+        email: details.email.trim(),
+        name: details.name.trim(),
+        company: details.company.trim(),
+        fields: { stage: stage.label, bottleneck: bottleneck.label, sponsor: 'confirmed' },
+      },
+      env,
+    );
+    // Only open the calendar for a request that was saved or drafted. After an await some browsers
+    // block a new tab anyway, so the calendar link below always stays on the page.
+    if (bookingUrl && (status === 'sent' || status === 'draft')) {
       window.open(bookingUrl, '_blank', 'noopener');
-      setBooked(true);
     }
-    setSend(status ?? 'idle');
+    setBooked(Boolean(bookingUrl));
+    setSend(status);
   };
 
   const described = (name: string, extra?: string) =>
@@ -268,6 +265,9 @@ export function IntakeForm({ env, bookingUrl = BOOKING_URL }: IntakeFormProps) {
   const match = getPillar(bottleneck!.pillar);
   const bookable = Boolean(bookingUrl);
   const notConnected = !bookable && delivery === 'none';
+  // A calendar and nowhere to send details: there is nothing to ask for, so only the calendar is offered.
+  const calendarOnly = bookable && delivery === 'none';
+  const draftEmail = env?.email || CONTACT_EMAIL;
   const message =
     send === 'sending'
       ? FORM_WORDS.sending
@@ -312,7 +312,12 @@ export function IntakeForm({ env, bookingUrl = BOOKING_URL }: IntakeFormProps) {
         </GlowCard>
       </div>
 
-      {notConnected ? (
+      {calendarOnly ? (
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href={bookingUrl}>{INTAKE.bookLabel}</ButtonLink>
+          {restart}
+        </div>
+      ) : notConnected ? (
         <div className="space-y-4">
           <p role="status" className="text-base text-fg">
             {FORM_WORDS.notConnected} {contactLink}
@@ -368,7 +373,7 @@ export function IntakeForm({ env, bookingUrl = BOOKING_URL }: IntakeFormProps) {
             />
           </Field>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button type="submit" disabled={sending || (send === 'sent' && !bookable)} className="w-full sm:w-auto">
+            <Button type="submit" disabled={sending || send === 'sent'} className="w-full sm:w-auto">
               {bookable ? INTAKE.bookLabel : INTAKE.requestLabel}
             </Button>
             {restart}
@@ -376,17 +381,17 @@ export function IntakeForm({ env, bookingUrl = BOOKING_URL }: IntakeFormProps) {
           <p role="status" className="min-h-5 text-sm text-muted">
             {message}
             {message && (send === 'failed' || send === 'not-connected') && <> {contactLink}</>}
+            {send === 'draft' && draftEmail && (
+              <>
+                {' '}
+                <a href={`mailto:${draftEmail}`} className="text-cyan underline underline-offset-4">
+                  {draftEmail}
+                </a>
+                .
+              </>
+            )}
           </p>
-          {booked && bookingUrl && (
-            <a
-              href={bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center text-cyan underline underline-offset-4"
-            >
-              {INTAKE.bookLabel}
-            </a>
-          )}
+          {booked && bookingUrl && <ButtonLink href={bookingUrl}>{INTAKE.bookLabel}</ButtonLink>}
         </form>
       )}
     </div>
