@@ -76,8 +76,8 @@ export interface ServicesTeaser {
 
 export const SERVICES_TEASER: ServicesTeaser = {
   eyebrow: 'Services',
-  headline: 'Six services, one aim: AI that earns its place on your balance sheet',
-  lede: 'Each service answers a problem we see in mid-market and enterprise companies. Start with the one that hurts most. The others connect to it.',
+  headline: 'Six services for mid-market and enterprise companies',
+  lede: 'Each service answers one problem. Start with the one that hurts most; the others connect to it.',
   allLabel: 'See all services',
 };
 
@@ -123,7 +123,7 @@ export const AUTHORITY: Authority = {
   proof: {
     eyebrow: 'Hollywoodbets',
     headline: 'We built the AI department at Hollywoodbets',
-    body: 'At Hollywoodbets we built the AI department from the ground up. We trained 100 heads of department to use AI in their own work and put automations into production.',
+    body: 'We built it from the ground up. We trained 100 heads of department to use AI in their own work and put automations into production.',
     stat: { value: '100', label: 'heads of department trained' },
   },
 };
@@ -138,7 +138,7 @@ export interface DeploymentsTeaser {
 export const DEPLOYMENTS_TEASER: DeploymentsTeaser = {
   eyebrow: 'Deployments',
   headline: 'What we have built',
-  lede: 'A reporting engine that replaced a 3-hour manual report. A competitor tracker that works in the background. A supply chain system we call a Phantom API, because the suppliers it reads from have no API.',
+  lede: 'A reporting engine that replaced a 3-hour manual report, a competitor tracker that works in the background, and a supply chain system we call a Phantom API, because the suppliers it reads from have no API.',
   linkLabel: 'See the deployments',
 };
 
@@ -168,7 +168,7 @@ export interface Hiring {
 export const HIRING: Hiring = {
   eyebrow: 'The standard approach',
   headline: 'The standard way to hire for AI, and why it fails',
-  intro: 'Many large companies follow the same three steps. Each looks sensible. Together they leave the company where it started.',
+  intro: 'Many large companies follow the same three steps. Each looks sensible, but together they leave the company where it started.',
   steps: [
     {
       name: 'HR writes a generic vacancy',
@@ -199,7 +199,7 @@ export const EVERYWHERE: Everywhere = {
   paragraphs: [
     'Our view is simple: companies that use AI will beat the ones that do not. Companies that approach it timidly will miss the wave while competitors that committed early pull ahead.',
     'AI has a role in how you go to market: how you find customers, answer them and follow up. It has the same role inside the company, in the admin, the reporting and the hand-offs between teams.',
-    'Use it in one corner and you get one corner of the benefit. We embed in your company, build it into both sides from the ground up, and hand it over once your people can run it.',
+    'Use it in one corner and you get one corner of the benefit. We embed in your company and build it into both sides from the ground up.',
   ],
 };
 
@@ -224,11 +224,11 @@ export const LEAD_MAGNET: LeadMagnetCopy = {
 export const FAQ: QuestionAnswer[] = [
   {
     q: 'What does Axiom Operations do?',
-    a: 'We connect the software you pay for and build the AI tools you need. We work inside your company for a set period, train your people and then hand everything over to you.',
+    a: 'We connect the software you pay for and build the AI tools you need. We work inside your company for a set period, alongside your people, on the work they do today.',
   },
   {
     q: 'What is a stack audit?',
-    a: 'A stack audit is a first look at the software your company pays for and how the pieces connect. We find where data is retyped by hand and where money leaks, and we tell you what to fix first.',
+    a: 'A stack audit is a first look at the software your company pays for and how the pieces connect. We find where data is retyped by hand and what each tool costs, and we tell you what to fix first.',
   },
   {
     q: 'Who is it for?',
@@ -240,11 +240,11 @@ export const FAQ: QuestionAnswer[] = [
   },
   {
     q: 'Who owns what you build?',
-    a: 'You do, from the day it is made. The 30-day sovereign handover moves the running of it to your own people, trained to look after it.',
+    a: 'You do, from the day it is made: documents, pipelines, accounts and code. The 30-day sovereign handover moves the running of it to your own people, trained to look after it.',
   },
   {
     q: 'Who has Axiom done this for?',
-    a: 'We built the AI department at Hollywoodbets. We trained 100 heads of department to use AI in their own work and put automations into production there.',
+    a: 'We built the AI department at Hollywoodbets, trained 100 heads of department to use AI in their own work and put automations into production there. We have also built three systems, described on the deployments page.',
   },
 ];
 

@@ -69,7 +69,7 @@ export const LIBRARY: LibraryItem[] = [
     kind: 'reference',
     title: 'Policy and procedures assistant',
     summary:
-      'Staff search long policy manuals, and answers vary from person to person. A RAG assistant looks up the firm’s own documents first, then answers from them and names its source. RAG is a way of making an AI tool look up your own documents before it answers. A compliance officer approves which documents it may read.',
+      'Staff search long policy manuals, and answers vary from person to person. A RAG assistant answers from the firm’s own documents and names its source; RAG makes an AI tool look up your own documents before it answers. A compliance officer approves which documents it may read.',
     industries: ['Financial Services', 'Law Firms'],
     tech: ['RAG'],
     stages: [
@@ -103,7 +103,7 @@ export const LIBRARY: LibraryItem[] = [
     kind: 'reference',
     title: 'Proof-of-delivery capture and exceptions',
     summary:
-      'Drivers send proof of delivery as photos and messages, and problems are found late. An n8n pipeline would read each proof, match it to the order and flag short or damaged deliveries. A dispatcher decides what happens with each exception.',
+      'Drivers send proof of delivery as photos and messages, and problems are found late. An n8n pipeline would read each proof, match it to the order and flag short or damaged deliveries for a dispatcher to decide.',
     industries: ['Logistics'],
     tech: ['n8n'],
     stages: [
@@ -137,7 +137,7 @@ export const LIBRARY: LibraryItem[] = [
     kind: 'reference',
     title: 'Citizen enquiry assistant',
     summary:
-      'Citizens ask the same questions about services and rules, and replies vary between officers. A RAG assistant would answer only from published policy and cite the page. An official signs off any answer that affects a person’s case.',
+      'Citizens ask the same questions about services and rules, and replies vary between officers. A RAG assistant would answer only from published policy and cite the page; an official signs off any answer that affects a person’s case.',
     industries: ['Government'],
     tech: ['RAG'],
     stages: [
@@ -188,7 +188,7 @@ export const LIBRARY: LibraryItem[] = [
     kind: 'reference',
     title: 'Lease and tenant enquiry handling',
     summary:
-      'Tenants ask about leases, charges and repairs by email and phone, and staff dig through files to answer. An n8n pipeline would sort each enquiry, and RAG would draft a reply from the lease and building records. A property manager approves replies that commit the landlord.',
+      'Tenants ask about leases, charges and repairs by email and phone, and staff dig through files to answer. An n8n pipeline would sort each enquiry. RAG would draft a reply from the lease and building records. A property manager approves replies that commit the landlord.',
     industries: ['Real Estate'],
     tech: ['n8n', 'RAG'],
     stages: [
@@ -271,7 +271,7 @@ export const LEAD_MAGNETS: LeadMagnet[] = [
     id: 'gtm-automation-playbook',
     title: 'The GTM Automation Playbook',
     summary:
-      'A guide to connecting sales, marketing and product tools so data moves without retyping. It shows where to start and what to check before you automate a step.',
+      'A guide to connecting sales, marketing and product tools so data moves without retyping, showing where to start and what to check before you automate a step.',
     contents: [
       'How to map the tools your teams use today',
       'Where hand-typed data usually causes errors',
@@ -284,7 +284,7 @@ export const LEAD_MAGNETS: LeadMagnet[] = [
     id: 'ai-skills-matrix',
     title: 'The Corporate AI Skills Matrix',
     summary:
-      'A grid for deciding which AI skills each role needs and how deep they should go. Use it to plan training that fits real work rather than a generic course.',
+      'A grid for deciding which AI skills each role needs and how deep they should go. Use it to plan training that fits real work.',
     contents: [
       'Roles listed against the AI skills they need',
       'Levels from awareness to hands-on use',
@@ -325,7 +325,7 @@ export const RESOURCES_PAGE: {
 } = {
   eyebrow: 'Resources',
   title: 'Architecture library',
-  lede: 'Browse how this kind of work is built. Each entry is a pipeline drawn as a step-by-step diagram. Three entries are things Axiom built. The rest are reference architectures: patterns we would build for the industry shown.',
+  lede: 'Browse how this kind of work is built. Each entry is a pipeline drawn as a step-by-step diagram. Three entries are things Axiom built. The rest are reference architectures: patterns we would build for the industry shown, with no client behind them.',
   seo: {
     title: 'Architecture library for AI and automation',
     description:
@@ -339,7 +339,7 @@ export const RESOURCES_PAGE: {
   kindLabels: { deployment: 'Deployed', reference: 'Reference architecture' },
   libraryHeading: 'The library',
   tagNote:
-    'Industry tags show where a pattern applies. Reference architectures are patterns we would build, and they claim no client. A deployment with no industry tag is one whose industry we have not confirmed. RAG means the AI looks up your own documents before it answers.',
+    'Industry tags show where a pattern applies. A deployment with no industry tag is one whose industry we have not confirmed. RAG means the AI looks up your own documents before it answers.',
   emptyTitle: 'Nothing matches those filters',
   emptyBody: 'Try a different industry or technology, or clear the filters to see every architecture.',
   stagesLabel: 'How it runs',

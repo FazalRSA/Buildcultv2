@@ -9,7 +9,7 @@ export const aiProductDevelopment: Pillar = {
   hero: {
     eyebrow: 'AI product development',
     headline: 'AI inside your product, doing real work for customers',
-    lede: 'We build AI into your software product, so it does a job inside the product. The feature looks up the right records in your own data before it answers, a method called RAG. It is a job your customers already pay for.',
+    lede: 'We build AI features into your software product. Each feature looks up the right records in your own data before it answers, a method called RAG, and does a job your customers already pay for.',
   },
   contrast: [
     {
@@ -20,7 +20,7 @@ export const aiProductDevelopment: Pillar = {
     {
       topic: 'Data',
       oldWay: 'A generic chat wrapper answers from general knowledge, so it knows nothing about the customer’s own records.',
-      axiom: 'The model looks up the customer’s own records before it answers, so every answer is specific to them.',
+      axiom: 'The model looks up the customer’s own records before it answers.',
     },
     {
       topic: 'Finding answers',
@@ -41,7 +41,7 @@ export const aiProductDevelopment: Pillar = {
   deliverables: [
     {
       title: 'Lookup before answering',
-      text: 'The lookup that finds the right passages in your data before the model answers. We build it, tune it and test it, so answers rest on your records.',
+      text: 'The lookup that finds the right passages in your data before the model answers. We build it, tune it and test it, so answers come from your records.',
     },
     {
       title: 'Search by meaning',
@@ -49,7 +49,7 @@ export const aiProductDevelopment: Pillar = {
     },
     {
       title: 'Cost per answer, capped',
-      text: 'We measure what each feature costs per call, set limits, and match the model to the task. You can see the cost beside the usage, so growth does not bring surprises.',
+      text: 'We measure what each feature costs per call, set limits, and match the model to the task. You can see cost beside usage as the feature grows.',
     },
     {
       title: 'Custom interfaces',
@@ -61,7 +61,7 @@ export const aiProductDevelopment: Pillar = {
     },
     {
       title: 'Handover to your engineers',
-      text: 'Your engineers are shown how the feature works and how to change it. You receive the code, the data pipeline and a written guide, and your team runs it from then on.',
+      text: 'We show your engineers how the feature works and how to change it. You receive the code, the data pipeline and a written guide, and your team runs it from then on.',
     },
   ],
   caseStudies: [
@@ -69,8 +69,8 @@ export const aiProductDevelopment: Pillar = {
       kind: 'deployment',
       title: 'Asynchronous Competitor Analysis',
       problem: 'Comparing competitors means visiting their pages, reading them and writing up the differences. It is slow work, and it tends to wait until someone has the time.',
-      build: 'A web scraper gathers competitor pages. A language model reads them and compares them. The team reads the result in a custom Streamlit front end. It runs asynchronously: in the background, so the analysis is waiting when someone needs it.',
-      result: 'A working internal tool. Competitor pages are gathered and compared in the background, and the analysis waits in a screen the team can open whenever they need it.',
+      build: 'A web scraper gathers competitor pages, a language model reads and compares them, and the team reads the result in a custom Streamlit front end. It runs asynchronously, meaning in the background, so the analysis is waiting when someone needs it.',
+      result: 'Axiom delivered a working internal tool: competitor pages are gathered and compared in the background, and the analysis waits in a screen the team can open whenever they need it.',
       stack: ['Web scraper', 'Language model', 'Streamlit'],
     },
   ],
@@ -81,11 +81,11 @@ export const aiProductDevelopment: Pillar = {
     },
     {
       q: 'Why not just add a chat assistant?',
-      a: 'A chat box answers from general knowledge and cannot see your customers’ records. A feature built on your product’s own data does a specific job inside the workflow, which is the work customers already pay you for.',
+      a: 'A chat box answers from general knowledge and cannot see your customers’ records. A feature built on your product’s own data does a specific job inside the workflow.',
     },
     {
       q: 'How do you keep model costs under control?',
-      a: 'We measure the cost of each call for each feature from the first prototype. Then we set limits, choose models to suit the task and report cost beside usage, so there are no surprises after launch.',
+      a: 'We measure the cost of each call for each feature from the first prototype. Then we set limits, choose models to suit the task and report cost beside usage.',
     },
     {
       q: 'Do you build in Streamlit or React?',

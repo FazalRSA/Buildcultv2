@@ -16,8 +16,8 @@ export interface ServicesIndex extends PageIntro {
 
 export const SERVICES_INDEX: ServicesIndex = {
   eyebrow: 'Services',
-  title: 'Six services for companies that want AI to pay its way',
-  lede: 'Each service answers one problem. Most companies start with one and add others as the first one pays off. Every engagement ends with you owning and running what we build.',
+  title: 'Six services for AI, automation and revenue operations',
+  lede: 'Each service answers one problem. You can start with one and add others later. Every engagement ends with you owning and running what we build.',
   seo: {
     title: 'Services: AI, automation and revenue operations',
     description:
@@ -83,7 +83,7 @@ export interface ContactPage extends PageIntro {
 export const CONTACT_PAGE: ContactPage = {
   eyebrow: 'Contact',
   title: 'Talk to Axiom Operations',
-  lede: 'Tell us what you are trying to fix. If you already know you want help with your software and AI, the stack audit is the quickest way to start.',
+  lede: 'Tell us what you are trying to fix. If you already know you want help with your software and AI, the stack audit is the place to start.',
   seo: {
     title: 'Contact Axiom Operations about AI and automation',
     description:
@@ -91,7 +91,7 @@ export const CONTACT_PAGE: ContactPage = {
   },
   emailLabel: 'Email us',
   noEmail: 'Our email address is being set up. Please check back soon.',
-  auditPrompt: 'For a first look at your systems and where money leaks, book a stack audit.',
+  auditPrompt: 'For a first look at your systems and where staff retype data, book a stack audit.',
   auditLabel: 'Book a Stack Audit',
   formHeading: 'Send us a message',
   submitLabel: 'Send message',
@@ -148,6 +148,6 @@ export const PRICING_PAGE: PageIntro = {
   seo: {
     title: 'Pricing: scoped first, then priced',
     description:
-      'Every Axiom Operations engagement starts with a baseline and a written scope. We price the work after it has been scoped, not before.',
+      'Every Axiom Operations engagement starts with a baseline and a written scope. We price the work after it has been scoped.',
   },
 };

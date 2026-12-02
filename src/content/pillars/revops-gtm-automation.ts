@@ -9,13 +9,13 @@ export const revopsGtmAutomation: Pillar = {
   hero: {
     eyebrow: 'RevOps and go-to-market',
     headline: 'Your tools share data, so nobody retypes it',
-    lede: 'Sales, marketing and product tools rarely share data, so people build reports by hand. Axiom connects them with small, replaceable links, built in tools such as n8n, Make or Power Automate. The numbers arrive on their own, and a vendor change breaks one link.',
+    lede: 'Sales, marketing and product tools rarely share data, so people build reports by hand. Axiom connects them with small, replaceable links, built in tools such as n8n, Make or Power Automate. The numbers arrive on their own, and a vendor change means replacing one link.',
   },
   contrast: [
     {
       topic: 'Reporting',
       oldWay: 'Someone exports three spreadsheets and stitches them together by hand whenever a report is due.',
-      axiom: 'Reports build themselves from the tools where the data already lives, ready for whoever needs them.',
+      axiom: 'Reports are generated from the tools where the data already lives, with no manual export.',
     },
     {
       topic: 'Connections',
@@ -45,7 +45,7 @@ export const revopsGtmAutomation: Pillar = {
     },
     {
       title: 'Decoupled links',
-      text: 'Decoupled means each tool connects through a small, replaceable link, built in n8n, Make or Power Automate. If a vendor changes, you replace one link.',
+      text: 'Each tool connects through a small, replaceable link, built in n8n, Make or Power Automate. When a vendor changes, you replace one link.',
     },
     {
       title: 'Automatic reporting',
@@ -76,9 +76,9 @@ export const revopsGtmAutomation: Pillar = {
     {
       kind: 'deployment',
       title: 'End-of-Day Reporting Engine',
-      problem: 'The end-of-day report was a manual job that took 3 hours. An end-of-day report sums up the day’s figures for the business, and a manual one is put together by hand.',
+      problem: 'The end-of-day report was a manual job that took 3 hours. An end-of-day report sums up the day’s figures for the business.',
       build: 'Axiom built the End-of-Day Reporting Engine with Power Automate, Microsoft’s tool for linking apps and running steps for you, and SharePoint, where Microsoft keeps shared files.',
-      result: 'The 3-hour manual report was replaced by the End-of-Day Reporting Engine, built with Power Automate and SharePoint. The report that took 3 hours by hand now comes from that engine.',
+      result: 'The End-of-Day Reporting Engine replaced the 3-hour manual report. The report now comes from Power Automate and SharePoint, with nobody putting it together by hand.',
       stack: ['Power Automate', 'SharePoint'],
     },
   ],
@@ -89,7 +89,7 @@ export const revopsGtmAutomation: Pillar = {
     },
     {
       q: 'Who owns it at the end?',
-      a: 'You do. Everything is documented and passes to your own people in a 30-day sovereign handover, which means you own and run all of it. After the 30-day handover, nothing depends on Axiom.',
+      a: 'You do. Everything is documented, and in the 30-day sovereign handover it passes to your own people, who then own and run all of it. After that nothing depends on Axiom.',
     },
     {
       q: 'What happens to our data?',
@@ -97,7 +97,7 @@ export const revopsGtmAutomation: Pillar = {
     },
     {
       q: 'How does it start?',
-      a: 'With a stack audit: we map your tools and where people retype data. If you go ahead, discovery runs in weeks 1 to 2 and we prototype the first pipelines in n8n, a tool that connects systems, from weeks 3 to 6. We ask for an executive sponsor on your side.',
+      a: 'With a stack audit: we map your tools and where people retype data. If you go ahead, discovery runs in weeks 1 to 2 and we prototype the first pipelines in n8n, a tool that connects systems, from weeks 3 to 6. You will need an executive sponsor on your side.',
     },
   ],
   seo: {

@@ -12,8 +12,8 @@ export const METHODOLOGY_PAGE: {
   rules: Array<{ title: string; text: string }>;
 } = {
   eyebrow: 'Methodology',
-  title: 'Four phases, then we leave',
-  lede: 'An engagement runs in four phases. Recruitment in phase four is optional. You can see what we do, what you hold at the end of each phase, and the point where your own people take over. Before week 1 comes the stack audit: a first look that tells us both whether to go ahead.',
+  title: 'How an engagement runs',
+  lede: 'An engagement has four phases, and recruitment in phase four is optional. Before week 1 comes the stack audit: a first look that tells us both whether to go ahead.',
   seo: {
     title: 'How an Axiom engagement runs, week by week',
     description:
@@ -44,7 +44,7 @@ export const PHASES: Phase[] = [
     weeks: 'Weeks 1–2',
     name: 'Discovery, governance and opportunity ranking',
     summary:
-      'We learn how your business runs and write the rules for how data and AI may be used. We also build the AI opportunity matrix: a ranked list of where AI would pay back, scored by value and effort.',
+      'We learn how your business runs and write the rules for how data and AI may be used. We also build the AI opportunity matrix: a ranked list of AI ideas, scored by value and effort.',
     activities: [
       'Interview department heads and your executive sponsor',
       'Map the software you use and how data moves between it',
@@ -95,7 +95,7 @@ export const PHASES: Phase[] = [
     weeks: 'Week 10+',
     name: 'Recruitment and the 30-day handover',
     summary:
-      'Where you choose to recruit, we help you hire the technical people who will run the systems, alongside the handover from week 10. In the sovereign handover, your own people run everything. Axiom stays on call for 30 days, then leaves.',
+      'Where you choose to recruit, we help you hire the technical people who will run the systems. In the sovereign handover from week 10, your own people run everything while Axiom stays on call for 30 days, then leaves.',
     activities: [
       'Write role descriptions and interview rubrics for technical roles',
       'Source and vet candidates for those roles',
@@ -216,7 +216,7 @@ export const AUDIT_PAGE: {
 } = {
   eyebrow: 'Stack audit',
   title: 'Book a stack audit',
-  lede: 'A stack audit looks at the software your company runs on and how work moves between it. You come away with a clear picture of where time is lost and what to fix first.',
+  lede: 'A stack audit looks at the software your company runs on and how work moves between the tools, to find where time is lost.',
   seo: {
     title: 'Book a stack audit for your software and AI use',
     description:

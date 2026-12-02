@@ -24,9 +24,9 @@ export const ABOUT: AboutPage = {
       'Axiom Operations does revenue operations and fractional AI engineering. We work inside your company for a set period, train your people, then hand over.',
   },
   story: [
-    'Axiom Operations does revenue operations and fractional AI engineering. That means we connect the software you pay for and build the AI tools you need.',
+    'We connect the software you pay for and build the AI tools you need.',
     'We believe that companies that use AI will beat the ones that do not. Companies that approach it timidly miss the wave, and the ones that committed early pull ahead. So we start with the work your people do today and build AI into it.',
-    'We embed in your company and build from the ground up. We train your people and then hand everything over, so you own it and run it yourselves.',
+    'We build from the ground up, and you own and run the result.',
   ],
   principles: [
     {
@@ -35,14 +35,14 @@ export const ABOUT: AboutPage = {
     },
     {
       title: 'We measure',
-      text: 'We write down how a process runs today, so any change can be checked against it. We agree that starting point in writing.',
+      text: 'Before changing a process, we write down how it runs today and agree that starting point with you, so every change can be checked against it.',
     },
     {
       title: 'We hand off',
       text: 'The aim is for you to need us less. We train your people, write down how it works and hand over ownership of everything we build.',
     },
   ],
-  industriesHeading: 'Industries we build for',
+  industriesHeading: 'Industries we design for',
   industriesIntro: 'Each of these has designs in the architecture library. Choose one to see them.',
   industries: [
     'Financial Services',

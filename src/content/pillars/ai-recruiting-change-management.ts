@@ -5,11 +5,11 @@ export const aiRecruitingChangeManagement: Pillar = {
   name: 'AI Recruiting & Change Management',
   short: 'Recruiting & Change',
   icon: 'Users',
-  teaser: 'We hire the right people for AI work, and run workshops so every department uses AI in its own work.',
+  teaser: 'We source and vet permanent AI hires, and run workshops so every department uses AI in its own work.',
   hero: {
     eyebrow: 'Recruiting and change',
     headline: 'The right AI hires, and every team using AI',
-    lede: 'Tools only change a company when people use them. We run workshops so each department adopts AI in its own work. We also write the role, test candidates on real tasks, then source and vet permanent Heads of AI and Automation Engineers.',
+    lede: 'We run workshops so each department adopts AI in its own work. We also write the role, test candidates on real tasks, then source and vet permanent Heads of AI and Automation Engineers.',
   },
   contrast: [
     {
@@ -34,7 +34,7 @@ export const aiRecruitingChangeManagement: Pillar = {
     },
     {
       topic: 'The outcome',
-      oldWay: 'One hire with the wrong skills cannot change how a company works, so the full extent of AI is never harnessed.',
+      oldWay: 'One hire with the wrong skills cannot change how a company works.',
       axiom: 'The right hire and trained departments together put AI to work across the whole business.',
     },
   ],
@@ -45,7 +45,7 @@ export const aiRecruitingChangeManagement: Pillar = {
     },
     {
       title: 'Technical interview rubric',
-      text: 'A scoring sheet of practical tasks, so the interview tests the work. Your interviewers get the tasks, a picture of a good answer and a way to score it.',
+      text: 'A scoring sheet of practical tasks for your interviewers. They get the tasks, a picture of a good answer and a way to score it, so candidates are judged on the same work.',
     },
     {
       title: 'Sourcing and vetting',
@@ -57,7 +57,7 @@ export const aiRecruitingChangeManagement: Pillar = {
     },
     {
       title: 'Adoption plan',
-      text: 'A plan for each department: who uses which tool, for which task, and who people ask when they are stuck. It turns a single workshop into a way of working.',
+      text: 'A plan for each department: who uses which tool, for which task, and who people ask when they are stuck.',
     },
     {
       title: 'Hiring guide for HR',
@@ -68,16 +68,16 @@ export const aiRecruitingChangeManagement: Pillar = {
     {
       kind: 'worked-example',
       title: 'Worked example: hiring a Head of AI',
-      problem: 'A company decides it needs a Head of AI. HR writes a generic vacancy, a candidate who talks well about AI is hired, and the full extent of AI is never harnessed.',
+      problem: 'A company decides it needs a Head of AI. HR writes a generic vacancy and hires the candidate who talks best about AI, and the hire cannot do the work the company needed.',
       build: 'Axiom writes the role from the work to be done and builds a rubric of practical tasks. It sources and vets candidates against the rubric, and runs workshops so each department is ready to work with the new hire.',
-      result: 'The client is left holding a tested role description, a reusable interview rubric, a vetted shortlist of candidates and a workshop plan for each department.',
+      result: 'At the end the client holds a tested role description, a reusable interview rubric, a vetted shortlist of candidates and a workshop plan for each department.',
       stack: [],
     },
   ],
   faq: [
     {
       q: 'Do you place permanent staff or contractors?',
-      a: 'Permanent. Axiom sources and vets permanent Heads of AI and Automation Engineers. Recruitment, where you choose it, runs alongside from week 10, so the role is written around the work your company needs done.',
+      a: 'Permanent. Axiom sources and vets permanent Heads of AI and Automation Engineers, and writes each role around the work your company needs done. Where you choose recruitment, it runs from week 10.',
     },
     {
       q: 'Why does our interview need a rubric?',
@@ -89,7 +89,7 @@ export const aiRecruitingChangeManagement: Pillar = {
     },
     {
       q: 'Can we reuse the rubric for later hires?',
-      a: 'Yes. It is yours at the sovereign handover, which means you own and run everything at the end. Your HR team can reuse the role and the rubric for the next hire, with or without Axiom.',
+      a: 'Yes. The role and the rubric are yours from the 30-day sovereign handover, when ownership of everything Axiom built passes to you. Your HR team can then reuse them for the next hire, with or without Axiom.',
     },
   ],
   seo: {

@@ -9,7 +9,7 @@ export const uiUxFrictionOverhaul: Pillar = {
   hero: {
     eyebrow: 'UI/UX and friction',
     headline: 'Find where users give up, then fix it',
-    lede: 'Axiom watches how real people use your product. Session recordings show what they do on screen, and funnels count how many people reach each step. We use tools such as Hotjar and LogRocket to find the exact steps where people give up. Then we modernise the old interface and rebuild onboarding.',
+    lede: 'Axiom watches how real people use your product. Session recordings show what they do on screen, and funnels count how many people reach each step. We use tools such as Hotjar and LogRocket to find the steps where people give up. Then we modernise the old interface and rebuild onboarding.',
   },
   contrast: [
     {
@@ -49,7 +49,7 @@ export const uiUxFrictionOverhaul: Pillar = {
     },
     {
       title: 'Prioritised fix list',
-      text: 'A ranked list of changes, ordered by how many users each one affects and how hard it is to build, so you fix the biggest leaks first.',
+      text: 'A ranked list of changes, ordered by how many users each one affects and how hard it is to build, so the biggest drop-offs get fixed first.',
     },
     {
       title: 'Modernised interface',
@@ -89,7 +89,7 @@ export const uiUxFrictionOverhaul: Pillar = {
     },
     {
       q: 'Who owns it at the end?',
-      a: 'You do. The designs, findings and measurement set-up pass to your team in the 30-day sovereign handover, which means you own and run everything we built.',
+      a: 'You do. The designs, findings and measurement set-up go to your team in the 30-day sovereign handover. From then on you own and run everything we built.',
     },
   ],
   seo: {

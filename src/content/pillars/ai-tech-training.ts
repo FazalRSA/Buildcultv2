@@ -15,12 +15,12 @@ export const aiTechTraining: Pillar = {
     {
       topic: 'Course content',
       oldWay: 'SETA-accredited courses, approved by a sector training authority, are generic by design, so they teach the tool in general.',
-      axiom: 'Training is built on your own tools, documents and procedures, so every exercise uses something your staff already touch.',
+      axiom: 'Training uses your own tools, documents and procedures, so each exercise is on something your staff already work with.',
     },
     {
       topic: 'Keeping current',
       oldWay: 'Accredited courses take a long time to update, so they trail the tools as those tools change.',
-      axiom: 'Training is built on the tools you run now, and is updated when they change.',
+      axiom: 'Material follows the tools you run now and is updated when they change.',
     },
     {
       topic: 'Your procedures',
@@ -30,7 +30,7 @@ export const aiTechTraining: Pillar = {
     {
       topic: 'Who is trained',
       oldWay: 'One or two people attend a course, and the rest of the team hears about it second-hand.',
-      axiom: 'Heads of department and their teams are trained together, with a champion in each team.',
+      axiom: 'Heads of department are trained first, then their teams, with a champion in each team.',
     },
     {
       topic: 'Academic',
@@ -41,11 +41,11 @@ export const aiTechTraining: Pillar = {
   deliverables: [
     {
       title: 'Skills assessment',
-      text: 'A look at who does what in your company and which AI skills each role needs. You receive a skills matrix: a plain grid of roles against the skills each one needs.',
+      text: 'A look at who does what in your company and which AI skills each role needs. You receive a skills matrix, a plain grid of roles against skills.',
     },
     {
       title: 'Custom curriculum',
-      text: 'Training material written from your own tools, documents and procedures, with exercises on real tasks. Nothing is taught in the abstract, so people can use it the next day.',
+      text: 'Training material written from your own tools, documents and procedures, with exercises on real tasks. Every exercise is a task people do in their own work.',
     },
     {
       title: 'Head of department training',
@@ -61,7 +61,7 @@ export const aiTechTraining: Pillar = {
     },
     {
       title: 'Trainer handover',
-      text: 'Your own trainers or champions are shown how to teach the material and receive the full course content, so training can continue after Axiom has left.',
+      text: 'We show your own trainers or champions how to teach the material and give them the full course content, so training can continue after Axiom has left.',
     },
   ],
   caseStudies: [
@@ -89,7 +89,7 @@ export const aiTechTraining: Pillar = {
     },
     {
       q: 'Can our own trainers carry on afterwards?',
-      a: 'Yes. At the 30-day sovereign handover, which means you own and run everything, your trainers or champions receive the course material and are shown how to teach it, so training continues without Axiom.',
+      a: 'Yes. In the 30-day sovereign handover, when everything Axiom built becomes yours to run, your trainers or champions get the course material and learn how to teach it, so training continues without Axiom.',
     },
   ],
   seo: {

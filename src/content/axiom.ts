@@ -13,8 +13,8 @@ export const GUARANTEE_STEPS = [
   },
   {
     step: '02. Deploy',
-    title: 'Agents go live in stages',
-    body: 'Each escalation path has a named person who owns it. Agents never take an irreversible action without human approval.',
+    title: 'AI agents go live in stages',
+    body: 'An AI agent is software that handles a task on its own. Each escalation path has a named person who owns it, and no agent takes an irreversible action without human approval.',
   },
   {
     step: '03. Measure',
@@ -29,9 +29,9 @@ export const GUARANTEE_STEPS = [
 ];
 
 export const ENGAGEMENTS = [
-  { name: 'Stack audit', includes: 'A look at the software you pay for, how it connects and where the money leaks.' },
-  { name: 'Pipeline and automation build', includes: 'Automations and AI pipelines built, run in production and tracked by time saved.' },
-  { name: 'Training and change management', includes: 'Training for heads of department and their teams, so the new way of working sticks.' },
+  { name: 'Stack audit', includes: 'A look at the software you pay for, how it connects and where staff retype data.' },
+  { name: 'Pipeline and automation build', includes: 'Automations and AI pipelines, built and then tracked by the time they save.' },
+  { name: 'Training and change management', includes: 'Training for heads of department and then their teams, on your own tools and procedures.' },
   { name: 'Recruitment and handover', includes: 'Permanent AI hires found and vetted, then everything handed over so you own and run it.' },
 ];
 

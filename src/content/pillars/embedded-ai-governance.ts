@@ -41,7 +41,7 @@ export const embeddedAiGovernance: Pillar = {
   deliverables: [
     {
       title: 'Company AI policy',
-      text: 'A written policy that says which AI tools are approved, what data may go into them and who decides. It is in plain language, so staff can follow it.',
+      text: 'A written policy that says which AI tools are approved, what data may go into them and who decides, in plain language that staff can follow.',
     },
     {
       title: 'Approved tools',

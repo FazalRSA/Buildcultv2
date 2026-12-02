@@ -61,7 +61,7 @@ export interface DeploymentsPage {
 export const DEPLOYMENTS_PAGE: DeploymentsPage = {
   eyebrow: 'Deployments',
   title: 'What we have built',
-  lede: 'Three systems we built, and the AI department we built at Hollywoodbets.',
+  lede: 'Three systems, and the AI department we built at Hollywoodbets.',
   seo: {
     title: 'Deployments: AI systems we have built',
     description:
