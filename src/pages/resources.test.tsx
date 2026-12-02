@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { AppRoutes } from '../App';
 import { DEPLOYMENTS, DEPLOYMENTS_PAGE, HOLLYWOODBETS } from '../content/deployments';
-import { LEAD_MAGNETS, LIBRARY, RESOURCES_PAGE } from '../content/resources';
+import { LEAD_MAGNETS, LIBRARY, RESOURCE_INDUSTRIES, RESOURCE_TECH, RESOURCES_PAGE } from '../content/resources';
 import { FORM_WORDS } from '../content/site';
 
 const renderAt = (path: string) =>
@@ -55,14 +55,25 @@ describe('/resources', () => {
   });
 
   it('combines the two filters with AND', async () => {
+    // Chosen from the data, so the test holds whichever entries the library carries: an industry and
+    // a technology where adding the technology leaves fewer entries than the industry alone.
+    const pair = RESOURCE_INDUSTRIES.flatMap((industry) => RESOURCE_TECH.map((tech) => ({ industry, tech }))).find(
+      ({ industry, tech }) => {
+        const inIndustry = LIBRARY.filter((i) => i.industries.includes(industry));
+        return inIndustry.filter((i) => i.tech.includes(tech)).length < inIndustry.length;
+      },
+    );
+    expect(pair).toBeDefined();
+    const { industry, tech } = pair!;
     const user = userEvent.setup();
     renderAt('/resources');
-    await user.click(group(RESOURCES_PAGE.industryLabel).getByRole('button', { name: 'Logistics' }));
-    const logistics = cardTitles().length;
-    await user.click(group(RESOURCES_PAGE.techLabel).getByRole('button', { name: 'n8n' }));
-    const both = LIBRARY.filter((i) => i.industries.includes('Logistics') && i.tech.includes('n8n'));
-    expect(cardTitles()).toEqual(both.map((i) => i.title));
-    expect(both.length).toBeLessThan(logistics);
+    await user.click(group(RESOURCES_PAGE.industryLabel).getByRole('button', { name: industry }));
+    const alone = cardTitles().length;
+    await user.click(group(RESOURCES_PAGE.techLabel).getByRole('button', { name: tech }));
+    const both = LIBRARY.filter((i) => i.industries.includes(industry) && i.tech.includes(tech));
+    if (both.length > 0) expect(cardTitles()).toEqual(both.map((i) => i.title));
+    else expect(screen.getByText(RESOURCES_PAGE.emptyTitle)).toBeInTheDocument();
+    expect(both.length).toBeLessThan(alone);
   });
 
   it('starts filtered from the query, and ignores unknown values', () => {
