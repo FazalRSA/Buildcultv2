@@ -6,87 +6,62 @@ import type { DeflectionInput } from '../lib/axiomRoi';
  */
 
 export interface ServiceDetail {
-  slug: 'ai-audits' | 'ai-implementation' | 'ai-training' | 'fractional-teams';
+  slug: 'automations-and-ai' | 'training' | 'talent-sourcing' | 'systems';
   name: string;
+  /** Short label for the diagram on the homepage. */
+  label: string;
   summary: string;
   includes: string[];
 }
 
+/** The four things Axiom builds around a company. The homepage diagram draws these as its four nodes. */
 export const SERVICES: ServiceDetail[] = [
   {
-    slug: 'ai-audits',
-    name: 'AI Audits',
-    summary: 'A clear picture of how AI is used today, where the risk sits, and which changes would pay back first.',
+    slug: 'automations-and-ai',
+    name: 'Automations and AI',
+    label: 'Automations and AI',
+    summary: 'We audit your workflows, show you how much time you could save, and build the automations that save it.',
     includes: [
-      'An inventory of the AI already in use, by team',
-      'A governance and risk review: who can act, and what is logged',
-      'A ranked list of opportunities, each with an estimated saving',
-      'A written baseline you can measure against later',
+      'A workflow audit, with the time each workflow could save',
+      'Automations built and run in production',
+      'Time saved tracked for every automation',
+      'A written baseline to measure against',
     ],
   },
   {
-    slug: 'ai-implementation',
-    name: 'Agentic Automation Implementation',
-    summary: 'Agents designed, built, deployed and governed for contact-centre deflection, admin operations, sales enablement and onboarding.',
+    slug: 'training',
+    name: 'Training',
+    label: 'Training',
+    summary: 'We train your people at every level, from heads of department to the teams doing the work.',
     includes: [
-      'Agent permissions and escalation paths, agreed before go-live',
-      'A staged go-live, with a named owner for each escalation path',
-      'Human approval before any irreversible action',
-      'An action log for every step an agent takes',
+      'Training for heads of department',
+      'Training for the teams doing the work',
+      'A champion placed in each team',
+      'Knowledge seeded before we hand off',
     ],
   },
   {
-    slug: 'ai-training',
-    name: 'AI Training and Upskilling',
-    summary: 'Teams learn how to work alongside agents, and leaders get a fractional AI role when they need one.',
+    slug: 'talent-sourcing',
+    name: 'Talent sourcing',
+    label: 'Talent sourcing',
+    summary: 'We find tech talent suited to AI work and vet every candidate through our own industry experience.',
     includes: [
-      'Role-based training for operators, managers and leaders',
-      'A fractional Chief AI Officer, for a set number of days a month',
-      'An AI Solutions Architect for hands-on design work',
-      'Playbooks that stay with the team after the engagement',
+      'Roles defined for the AI department you need',
+      'Candidates sourced for those roles',
+      'Vetting by people who have built AI teams',
     ],
   },
   {
-    slug: 'fractional-teams',
-    name: 'Fractional Teams and Talent',
-    summary: 'Hire a specialist for part of the week, or build a dedicated team on the Axiom platform.',
+    slug: 'systems',
+    name: 'Internal and go-to-market systems',
+    label: 'Internal and go-to-market systems',
+    summary: 'We build the internal tools your teams work in and the systems that take your product to market.',
     includes: [
-      'An AI Strategist, for planning and priorities',
-      'An Automation Workflow Consultant, for building and running workflows',
-      'A dedicated team on the Axiom platform',
-      'Scope and reporting agreed in writing before work starts',
+      'Internal tools for your teams',
+      'Go-to-market systems',
+      'Built to work with the automations already in place',
     ],
   },
-];
-
-export const GUARANTEE_STEPS = [
-  {
-    step: '01. Baseline',
-    title: 'We agree your starting point in writing',
-    body: 'Before anything changes, we document your current cost per contact, staff count and resolution time. You sign it off.',
-  },
-  {
-    step: '02. Deploy',
-    title: 'Agents go live in stages',
-    body: 'Each escalation path has a named person who owns it. Agents never take an irreversible action without human approval.',
-  },
-  {
-    step: '03. Measure',
-    title: 'Savings are tracked monthly',
-    body: 'Your finance team gets a dashboard against the agreed baseline, with every agent action logged and traceable.',
-  },
-  {
-    step: '04. Certify',
-    title: 'Month 12 reports the result',
-    body: 'Measured savings are compared with the agreed baseline, and the result is reported to your finance team.',
-  },
-];
-
-export const ENGAGEMENTS = [
-  { name: 'AI Audit', includes: 'Current AI use, governance review, ranked opportunities and a written baseline.' },
-  { name: 'Agent implementation', includes: 'Design, staged go-live, human approval points and monthly measurement.' },
-  { name: 'Training and upskilling', includes: 'Role-based training, playbooks, and optional fractional leadership.' },
-  { name: 'Fractional team', includes: 'A specialist or a dedicated team, with scope and reporting agreed up front.' },
 ];
 
 export interface Scenario {

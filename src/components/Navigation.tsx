@@ -34,9 +34,6 @@ export default function Navigation() {
   const menuItems = [
     { label: 'Services', path: '/services', type: 'link' },
     { label: 'Calculators', path: '/calculators', type: 'link' },
-    { label: 'Case studies', path: '/case-studies', type: 'link' },
-    { label: 'Pricing', path: '/pricing', type: 'link' },
-    { label: 'About', path: '/about', type: 'link' },
   ];
   return (
     <>
@@ -53,7 +50,7 @@ export default function Navigation() {
             </motion.div>
           </Link>
           
-          {/* Zone 2: 5 Clean Single-Line Navigation Links */}
+          {/* Zone 2: Clean Single-Line Navigation Links */}
           <motion.div 
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
