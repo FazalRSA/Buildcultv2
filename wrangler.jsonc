@@ -1,0 +1,12 @@
+{
+  // Must match the Worker's name in the Cloudflare dashboard, or Workers Builds will refuse to deploy.
+  "name": "axiom",
+  "compatibility_date": "2026-11-26",
+  "assets": {
+    "directory": "./dist",
+    // Single-page app: any path that is not a built file serves index.html, so /services and /training work on a direct visit.
+    "not_found_handling": "single-page-application"
+  },
+  // Required by `wrangler preview`, which Workers Builds runs for every branch that is not main.
+  "previews": {}
+}

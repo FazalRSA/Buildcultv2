@@ -50,3 +50,19 @@ Render settings:
 
 - Build command: `npm install && npm run build`
 - Publish directory: `dist`
+
+## Deployment
+
+Hosted on Cloudflare Workers as static assets, the same way the Build Cult site is. `wrangler.jsonc` serves `./dist` as a single-page app, so deep links such as `/training` work on a direct visit.
+
+Connect this repository in the Cloudflare dashboard through Workers Builds with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Worker name | `axiom` (must match `name` in `wrangler.jsonc`) |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Preview command (every other branch) | `npx wrangler preview` |
+
+After that, a push to `main` deploys. No environment variables are needed.
