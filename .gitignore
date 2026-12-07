@@ -9,3 +9,6 @@ coverage/
 
 # Local toolkit telemetry
 .cto-toolkit/
+
+# Wrangler local state
+.wrangler/
