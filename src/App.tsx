@@ -1,12 +1,8 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Home from './components/Home';
 import {
-  AboutPage,
   CalculatorsPage,
-  CaseStudiesPage,
   ContactPage,
-  GuaranteePage,
-  PricingPage,
   ServiceDetailPage,
   ServicesIndexPage,
 } from './components/axiom/Pages';
@@ -22,10 +18,6 @@ export function AppRoutes() {
       <Route path="/talent-sourcing" element={<ServiceDetailPage service={SERVICES[2]} />} />
       <Route path="/systems" element={<ServiceDetailPage service={SERVICES[3]} />} />
       <Route path="/calculators" element={<CalculatorsPage />} />
-      <Route path="/case-studies" element={<CaseStudiesPage />} />
-      <Route path="/guarantee" element={<GuaranteePage />} />
-      <Route path="/pricing" element={<PricingPage />} />
-      <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="*" element={<Home />} />
     </Routes>

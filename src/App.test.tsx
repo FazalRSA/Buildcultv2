@@ -21,4 +21,9 @@ describe('App routing', () => {
     renderAt('/some/non-existent-route');
     expect(screen.getByRole('heading', { level: 1, name: /companies that use AI/i })).toBeInTheDocument();
   });
+
+  it.each(['/case-studies', '/guarantee', '/pricing', '/about'])('falls back to the homepage for the removed page %s', (path) => {
+    renderAt(path);
+    expect(screen.getByRole('heading', { level: 1, name: /companies that use AI/i })).toBeInTheDocument();
+  });
 });

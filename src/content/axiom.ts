@@ -64,36 +64,6 @@ export const SERVICES: ServiceDetail[] = [
   },
 ];
 
-export const GUARANTEE_STEPS = [
-  {
-    step: '01. Baseline',
-    title: 'We agree your starting point in writing',
-    body: 'Before anything changes, we document your current cost per contact, staff count and resolution time. You sign it off.',
-  },
-  {
-    step: '02. Deploy',
-    title: 'Agents go live in stages',
-    body: 'Each escalation path has a named person who owns it. Agents never take an irreversible action without human approval.',
-  },
-  {
-    step: '03. Measure',
-    title: 'Savings are tracked monthly',
-    body: 'Your finance team gets a dashboard against the agreed baseline, with every agent action logged and traceable.',
-  },
-  {
-    step: '04. Certify',
-    title: 'Month 12 reports the result',
-    body: 'Measured savings are compared with the agreed baseline, and the result is reported to your finance team.',
-  },
-];
-
-export const ENGAGEMENTS = [
-  { name: 'Workflow audit', includes: 'How work gets done today, and how much time each workflow could save.' },
-  { name: 'Automation build', includes: 'Automations built, run in production and tracked by time saved.' },
-  { name: 'Training', includes: 'Training for heads of department and their teams, with a champion in each team.' },
-  { name: 'Talent sourcing', includes: 'Tech talent suited to AI work, vetted through our own industry experience.' },
-];
-
 export interface Scenario {
   id: string;
   title: string;
